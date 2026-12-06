@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오픽 패션 돌발주제 완벽 대비! AL 실전 공략 — OPIc Shadowing Trainer</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/shadowing_theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-bar">
+    <a class="nav-brand" href="../../index.html"><span class="nav-dot"></span> OPIc Study Hub</a>
+    <div class="nav-links">
+      <a href="../../../..">📚 Report Hub</a>
+      <a href="../../index.html">🎙️ 전체 OPIc 강의</a>
+      <a href="https://youtu.be/y1BwpQ-KRvM" target="_blank">🎬 원본 YouTube ↗</a>
+      <a href="notes.md" target="_blank">📄 마크다운 노트</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">해커스 임지혜 · 패션 (Fashion) · 돌발 주제 · IH ~ AL (38:52)</div>
+      <h1>오픽 패션 돌발주제 완벽 대비! AL 실전 공략</h1>
+      <p class="hero-sub">오픽 돌발 주제인 패션(Fashion)의 3단 콤보(스타일 묘사, 과거·현재 비교, 최근 쇼핑 경험)를 다루며, 지나치게 길게 말하려다 주저하지 않고 핵심 형용사와 조동사를 활용해 5~6문장 내외로 유창하게 답변하는 전략을 제시합니다. 시제 일치(현재, 비교급, 과거)와 정확한 발음(comfortable, bought 등)을 지켜 감점 요인을 피하고 고득점을 달성하는 비결을 배웁니다.</p>
+      <div class="hero-actions">
+        <a class="btn-pill primary" href="#trainer">🎙️ 쉐도잉 바로 시작</a>
+        <a class="btn-pill" href="https://youtu.be/y1BwpQ-KRvM" target="_blank">🎬 원본 영상 보기 ↗</a>
+        <a class="btn-pill" href="../../index.html">← 강의 목록</a>
+      </div>
+    </div>
+    <div class="stats-panel">
+      <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">실전 콤보 스크립트</div></div>
+      <div class="stat-box"><div class="stat-val">14</div><div class="stat-lbl">AL 치환 플래시카드</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-reps">0회</div><div class="stat-lbl">내 누적 쉐도잉</div></div>
+      <div class="stat-box"><div class="stat-val">IH ~ AL</div><div class="stat-lbl">목표 레벨</div></div>
+    </div>
+  </header>
+
+  <!-- Enhanced Shadowing Control Toolbar -->
+  <div class="toolbar" id="trainer">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>⏱️ 타이머:</strong>
+        <span class="timer-display" id="timer">01:15</span>
+        <button class="primary" onclick="OpicTrainer.startTimer()">시작</button>
+        <button onclick="OpicTrainer.pauseTimer()">일시정지</button>
+        <button onclick="OpicTrainer.resetTimer(75)">IH 75초</button>
+        <button onclick="OpicTrainer.resetTimer(95)">AL 95초</button>
+      </div>
+      <div class="btn-group">
+        <strong>🔊 속도:</strong>
+        <button data-rate="0.75" onclick="OpicTrainer.setRate(0.75)">0.75x</button>
+        <button data-rate="0.95" class="active" onclick="OpicTrainer.setRate(0.95)">0.95x</button>
+        <button data-rate="1.05" onclick="OpicTrainer.setRate(1.05)">1.05x</button>
+        <button data-rate="1.15" onclick="OpicTrainer.setRate(1.15)">1.15x</button>
+        <button onclick="OpicTrainer.stopAllAudio()">⏹ 정지</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>🧠 암기 모드:</strong>
+        <button data-blur="full" class="active" onclick="OpicTrainer.setBlurMode('full')">전체 보기</button>
+        <button data-blur="keywords" onclick="OpicTrainer.setBlurMode('keywords')">키워드만 보기 (클릭 확인)</button>
+        <button data-blur="blind" onclick="OpicTrainer.setBlurMode('blind')">🙈 Blind (한글만 보고 말하기)</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-into" class="active" onclick="OpicTrainer.toggleIntonation()">↘/↗ 억양·청크 표시</button>
+        <button id="btn-ko" onclick="OpicTrainer.toggleKo()">한글 숨기기</button>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="timer-bar"></div></div>
+  </div>
+
+  <!-- Live Echo Gap Status Banner -->
+  <div class="echo-banner" id="echo-status">
+    <span id="echo-text">🔊 에코 쉐도잉 진행 중...</span>
+    <button onclick="OpicTrainer.stopAllAudio()" style="background:#ef4444;color:#fff;border:none;">⏹ 에코 중지</button>
+  </div>
+
+  <!-- Section 1: 3-Combo Shadowing Scripts -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>1. 실전 콤보 스크립트 · 6대 강화 쉐도잉</h2>
+      <div class="btn-group" id="combo-tabs"></div>
+    </div>
+    <div id="combo-container"></div>
+  </section>
+
+  <!-- Section 2: Flashcards & Pronunciation -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>2. 콩글리시 ➔ AL 업그레이드 플래시카드</h2>
+      <div class="btn-group">
+        <button onclick="OpicTrainer.flipAll(true)">전체 정답 보기</button>
+        <button onclick="OpicTrainer.flipAll(false)">전체 가리기</button>
+      </div>
+    </div>
+    <div class="card-grid" id="card-grid"></div>
+    <h3 style="margin:24px 0 8px;font-size:16px;font-weight:600;">⚠️ 원어민 채점관 주의 발음 (클릭해 듣기)</h3>
+    <div class="pron-grid" id="pron-grid"></div>
+  </section>
+
+  <!-- Section 3: Quiz -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>3. 핵심 표현 & 시제 자가 점검 퀴즈</h2>
+      <span id="quiz-score" style="font-size:13px;color:var(--muted);">풀이 대기 중</span>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- Section 4: Checklist -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>4. 감점 회피 & 녹음 자가진단 체크리스트</h2>
+      <span style="font-size:13px;color:var(--muted);">🎙️ 녹음 후 내 목소리를 들으며 체크하세요</span>
+    </div>
+    <ul class="pen-list" id="pen-list"></ul>
+  </section>
+
+  <footer class="closing">
+    <div>
+      <h3>다른 OPIc 유튜브 강의도 바로 추가하고 싶으신가요?</h3>
+      <p>스마트폰 GitHub 앱에서 <code>[OPIc]</code> 이슈에 유튜브 링크만 붙여넣으면 1분 만에 이 쉐도잉 페이지가 자동 생성됩니다.</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 유튜브 강의 등록</a>
+      <a class="btn-pill" href="../../index.html" style="background:transparent;color:#fcfcfd;border-color:#3f3f46;">OPIc 허브로</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../../assets/shadowing_engine.js"></script>
+<script>
+var LESSON_DATA = {"slug_en": "fashion-al-jihye", "title": "오픽 패션 돌발주제 완벽 대비! AL 실전 공략", "topic": "패션 (Fashion) · 돌발 주제", "instructor": "해커스 임지혜", "target_level": "IH ~ AL", "duration": "38:52", "summary": "오픽 돌발 주제인 패션(Fashion)의 3단 콤보(스타일 묘사, 과거·현재 비교, 최근 쇼핑 경험)를 다루며, 지나치게 길게 말하려다 주저하지 않고 핵심 형용사와 조동사를 활용해 5~6문장 내외로 유창하게 답변하는 전략을 제시합니다. 시제 일치(현재, 비교급, 과거)와 정확한 발음(comfortable, bought 등)을 지켜 감점 요인을 피하고 고득점을 달성하는 비결을 배웁니다.", "combos": [{"id": "q1", "short_tab": "Q1. 한국인 패션 묘사", "badge": "Q1 · 묘사 (현재 시제)", "yt_start": 594, "question": "Please tell me about the fashion styles in your country. What kind of clothes do people wear when they go to work? What kind of clothes do people wear at home? Please tell me about the local attire in as much detail as possible.", "tip": "에바의 모든 세부 질문에 일일이 다 답하려 하지 말고, 출근 복장이나 전반적 스타일을 5~6문장 내외로 명확하게 묘사하세요. '무채색' 같은 어려운 단어를 떠올리려 멈추지 말고 simple colors나 neutral tones로 풀어서 표현하는 것이 핵심입니다.", "chunks": [{"label": "도입 · 전반적인 분위기", "en": "I think it might be similar to your country, so honestly, / [I'm not really sure where to start].", "ko": "너희 나라와 꽤 비슷할 것 같아서, 솔직히 어디서부터 시작해야 할지 잘 모르겠어."}, {"label": "TPO에 맞는 복장의 중요성", "en": "To be honest, I think dressing appropriately / depending on the time and place [really matters] in Korea.", "ko": "솔직히 한국에서는 때와 장소에 맞게 적절히 차려입는 것이 정말 중요하다고 생각해."}, {"label": "직장인 단정함 & 스타일", "en": "When it comes to work clothes, / people want to look [neat and professional], so that's why many go for business casual.", "ko": "출근 복장에 관해서라면, 사람들은 깔끔하고 전문적으로 보이길 원해서 비즈니스 캐주얼을 많이 선택해."}, {"label": "SNS 트렌드 & 튀지 않는 스타일 선호", "en": "Being trendy is popular on social media, / but at the same time, most people [don't want to stand out] too much.", "ko": "SNS에서는 트렌디한 게 인기지만, 동시에 대부분의 사람들은 너무 과하게 튀는 것을 원하지는 않아."}]}, {"id": "q2", "short_tab": "Q2. 과거 vs 현재 비교", "badge": "Q2 · 비교 (과거 & 현재 시제)", "yt_start": 1195, "question": "I'd like to know about the changes in fashion trends in your country. What kind of clothes did people wear in the past? What do people wear these days in your country? Please describe the similarities or differences.", "tip": "과거를 말할 때는 used to, were everywhere 같은 명확한 과거 시제를 쓰고, 현재를 말할 때는 vibe is totally different, comfort really matters 같은 비교급·현재 표현을 사용하세요. 질문을 듣자마자 튀어나오는 도입부 필러가 AL 평가의 중요한 포인트입니다.", "chunks": [{"label": "도입 · 질문에 대한 즉각적 반응", "en": "Honestly, [the first thing that came to mind] / was how different fashion used to be compared to now.", "ko": "솔직히 그 질문을 들었을 때 머릿속에 가장 먼저 떠오른 건 지금과 비교해 과거 패션이 얼마나 달랐는가였어."}, {"label": "과거 패션 (화려함 & 딱 붙는 옷)", "en": "Back in the day, everything felt more colorful and way tighter, / and [skinny jeans were everywhere].", "ko": "예전에는 모든 옷이 더 화려하고 훨씬 꽉 끼는 느낌이었고, 스키니진이 어디에나 널려 있었지."}, {"label": "불편해도 입었던 과거 요약", "en": "I mean, they were so uncomfortable, / but somehow we all wore them anyway. [That pretty much sums it up].", "ko": "정말 불편했지만 어쨌든 우리 모두 그걸 입고 다녔어. 그걸로 설명이 다 되지."}, {"label": "현재 패션 (편안함 추구 & 애슬레저)", "en": "These days, though, the vibe is totally different; / [comfort really matters now], so it's not unusual to see activewear like Lululemon as regular outfits.", "ko": "하지만 요즘은 분위기가 완전히 달라져서 이제는 편안함이 진짜 중요해졌고, 룰루레몬 같은 운동복을 일상복으로 입고 다니는 사람들을 보는 게 전혀 이상하지 않아."}]}, {"id": "q3", "short_tab": "Q3. 최근 옷 구매 경험", "badge": "Q3 · 경험 (과거 시제 집중)", "yt_start": 1679, "question": "Please tell me about the last time you went shopping. Where did you go? What did you get? Please tell me about your last shopping trip.", "tip": "경험 문제는 처음부터 끝까지 과거 시제(bought, ended up ordering, felt, turned out)를 유지해야 합니다. 상품 홍보나 브랜드 자랑으로 빠지지 말고, 내가 옷을 찾아보고 주문해서 입어본 '나의 구체적 쇼핑 경험'에 집중하세요.", "chunks": [{"label": "도입 · 온라인 쇼핑 계기", "en": "The last time I went shopping was about two weeks ago, / and [it was actually online on my phone].", "ko": "내가 마지막으로 쇼핑했던 건 약 2주 전이었는데, 사실 내 휴대폰으로 온라인 쇼핑을 한 거였어."}, {"label": "집콕 쇼핑 & 찾던 스타일", "en": "I didn't feel like going out, / so I scrolled through a shopping app looking for [comfy workout clothes].", "ko": "나가고 싶지 않아서 쇼핑 앱을 둘러보며 편안한 운동복을 찾고 있었지."}, {"label": "선택과 구매 (구동사 활용)", "en": "I wanted something stylish but practical, / so I [ended up ordering] a pair of sweatpants and a lightweight hoodie.", "ko": "스타일리시하면서도 실용적인 걸 원해서, 결국 트레이닝 바지 한 벌과 가벼운 후드티를 주문하게 되었어."}, {"label": "배송 후 착용 결과 및 총평", "en": "The delivery was super fast, / and [it turned out to be] way more comfortable than I expected, completely stress-free.", "ko": "배송이 정말 빨랐고, 기대했던 것보다 훨씬 편안해서 완벽하게 만족스럽고 스트레스 없는 쇼핑 경험이었어."}]}], "cards": [{"bad": "I like simple black and white color clothes.", "good": "I tend to prefer neutral-looking outfits / go for darker and simpler tones", "note": "'무채색'을 영어로 끙끙대지 말고 neutral-looking이나 simple tones로 자연스럽게 풀어 설명하세요."}, {"bad": "Dressing well is very important in Korea.", "good": "Dressing appropriately really matters / being well put-together really matters", "note": "very important의 무한 반복을 피하고 동사 matter와 well put-together(깔끔하게 잘 갖춰 입은)를 사용하세요."}, {"bad": "People don't want to show off too much.", "good": "Most people don't want to stand out too much", "note": "'튀고 싶지 않다'는 원어민 구동사 stand out을 쓰면 자연스럽습니다."}, {"bad": "When I talk about clothes...", "good": "When it comes to work clothes, / As for daily outfits,", "note": "화제를 특정 분야로 전환할 때 AL 필수 표현인 When it comes to ~를 활용하세요."}, {"bad": "In the past, people wore skinny jeans a lot.", "good": "Back in the day, skinny jeans were everywhere", "note": "a lot을 남발하지 말고 were everywhere(도처에 널려 있었다)로 유창성을 높이세요."}, {"bad": "That is all of my explanation.", "good": "That pretty much sums it up.", "note": "설명을 매듭지을 때 아주 유용하고 원어민다운 마무리 굳히기 표현입니다."}, {"bad": "Nowadays fashion changed a lot.", "good": "These days, though, the vibe is totally different / there has been a huge shift", "note": "단순 change 대신 분위기를 뜻하는 the vibe is totally different를 써보세요."}, {"bad": "I don't wanted to go out.", "good": "I didn't feel like going out", "note": "'~할 기분이 아니었다/~하고 싶지 않았다'를 표현하는 중학교 수준의 핵심 회화 표현 feel like -ing의 과거형입니다."}, {"bad": "training pants / gym wear", "good": "sweatpants / activewear / track pants", "note": "콩글리시 '츄리닝/트레이닝 바지' 대신 sweatpants, activewear를 사용하세요."}, {"bad": "I finally buyed a pair of pants.", "good": "I ended up ordering a pair of sweatpants", "note": "고민 끝에 결국 ~하게 되었다는 end up -ing 구동사를 과거형 ended up으로 활용하세요."}, {"bad": "The clothes were very comfortable.", "good": "The clothes were really comfy / lightweight and breathable", "note": "comfortable의 구어체 comfy와 기능성 의류를 설명하는 lightweight(가벼운), breathable(통기성 좋은)을 쓰세요."}, {"bad": "I choose that clothes.", "good": "I decided to go for it / I usually go for casual clothes", "note": "'선택하다/결정하다'의 자연스러운 구동사 go for it / go for something을 활용하세요."}, {"bad": "I care about fabric when shopping.", "good": "I pay close attention to the fabric / I check the size chart carefully", "note": "care about 대신 pay close attention to를 쓰면 정밀한 AL 어휘력을 보여줄 수 있습니다."}, {"bad": "It was good result.", "good": "It turned out to be really satisfying / It turned out great", "note": "결과가 어떻게 판명되었다고 말할 때 필수 구동사 turn out to be를 쓰세요."}], "pronunciations": [{"word": "comfortable", "ipa": "[ˈkʌmftəbl]", "tip": "'컴포어터블'이나 '컴포터블'이 아니라, 첫 음절에 강세를 두고 '컴프-터블'처럼 3음절로 부드럽게 발음해야 합니다."}, {"word": "bought", "ipa": "[bɔːt]", "tip": "buy의 과거형은 '바웃(X)'이나 '보우트(boat X)'가 아니라 입을 크게 벌려 '바-ㅌ'로 짧고 명확하게 소리 냅니다."}, {"word": "online", "ipa": "[ˈɑːnlaɪn]", "tip": "online은 그 자체로 부사 역할을 하므로 'in online', 'at online'처럼 전치사를 붙이지 않고 단독으로 씁니다."}, {"word": "purchased", "ipa": "[ˈpɜːrtʃəst]", "tip": "'퍼체이스(X)'가 아니라 강세를 앞에 두고 '퍼-쳐스트'로 발음해야 합니다. 발음이 불안하면 쉬운 단어 'bought'나 'got'을 쓰세요."}], "quiz": [{"q": "과거 패션과 현재 패션을 비교할 때, '옛날에는 스키니진이 어디에나 널려 있었다'를 가장 자연스럽게 표현한 것은?", "opts": ["In the past, skinny jeans were everywhere.", "Back in the day, skinny jeans were everywhere.", "At that time, skinny jeans are everywhere.", "Long ago, skinny jeans had everywhere."], "ans": 1, "exp": "영상에서 강사가 강조한 'Back in the day(옛날에는)'와 과거 복수 be동사 'were everywhere'의 조합이 AL 다운 자연스러운 표현입니다."}, {"q": "최근 쇼핑 경험을 말할 때 '온라인에서 휴대폰으로 샀다'의 전치사 사용으로 올바른 것은?", "opts": ["It was in online in my phone.", "It was at online by my phone.", "It was actually online on my phone.", "It was into online with my phone."], "ans": 2, "exp": "online은 부사이므로 앞에 전치사를 쓰지 않으며, 전자기기 화면/앱을 통한 것은 'on my phone'으로 표현합니다."}, {"q": "영상에서 강사가 '답변 길이와 점수의 상관관계'에 대해 조언한 내용으로 맞는 것은?", "opts": ["무조건 2분 이상 길게 채워서 답변해야 AL이 나온다.", "답변을 길게 늘리려다 음, 어 하면서 끊기지 말고 5~6문장 내외로 유창하고 깔끔하게 끊는 것이 좋다.", "에바가 물어본 모든 세부 질문(출근복, 집콕복 등)을 빠짐없이 세세하게 나열해야 한다.", "질문에서 물어본 단어를 똑같이 10번 이상 반복해서 말해야 한다."], "ans": 1, "exp": "답변이 무조건 길다고 점수가 나오는 것이 아니며, 5~6문장 정도로 형용사와 연결사를 살려 유창하게 말하고 끊는 것이 IH/AL에 훨씬 유리합니다."}, {"q": "다음 중 '결국 ~을 주문하게 되었다'라는 의미로 가장 적절한 구동사 표현은?", "opts": ["I ended up ordering a pair of sweatpants.", "I ended to order a pair of sweatpants.", "I was ended ordering a pair of sweatpants.", "I ended up to buy a pair of sweatpants."], "ans": 0, "exp": "'end up + 동명사(-ing)' 구조로 '결국 ~하게 되다'를 나타내며 과거형은 'ended up ordering'입니다."}], "penalties": ["답변을 무리하게 길게 늘리려다 '음... 어...' 하면서 침묵(Pause)을 길게 만들면 유창성 감점의 주원인이 됩니다.", "모르는 단어(예: 무채색, 발효식품 등)가 머릿속에 맴돌 때 한국어 단어를 영어로 번역하려 애쓰지 말고 쉬운 단어(simple colors)로 즉각 우회하세요.", "경험 문제(Q3)에서 과거 시제를 쓰지 않고 현재 시제를 뒤섞거나, buy의 과거형을 잘못 발음(바웃 등)하면 치명적인 감점을 받습니다.", "온라인 쇼핑을 말할 때 습관적으로 'in online', 'at online' 같은 잘못된 전치사를 붙이지 않도록 주의하세요 (online은 부사).", "설명 문제(Q1)에서 설명 대신 자신의 개인적인 쇼핑 경험담만 장황하게 늘어놓는 Off-topic 답변을 피하세요.", "very, important, change, so many 같은 기초 단어를 단조롭게 무한 반복하지 말고 matters, shift, were everywhere 등으로 다양화하세요."], "youtube_id": "y1BwpQ-KRvM", "youtube_url": "https://youtu.be/y1BwpQ-KRvM", "raw_title": "오픽 패션 주제 기출 문제 모음! 이걸로 연습하세요｜해커스 임지혜", "channel": "토익스피킹·오픽 해커스TV", "created": "2026-12-06"};
+OpicTrainer.init(LESSON_DATA, "2026-12-06_fashion-al-jihye");
+</script>
+</body>
+</html>
