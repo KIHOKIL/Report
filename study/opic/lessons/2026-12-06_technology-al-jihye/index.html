@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오픽 돌발 주제 &#x27;기술(Technology)&#x27; 완벽 대비! IH/AL 실전 공략 — OPIc Shadowing Trainer</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/shadowing_theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-bar">
+    <a class="nav-brand" href="../../index.html"><span class="nav-dot"></span> OPIc Study Hub</a>
+    <div class="nav-links">
+      <a href="../../../..">📚 Report Hub</a>
+      <a href="../../index.html">🎙️ 전체 OPIc 강의</a>
+      <a href="https://youtu.be/LuDMmBO_PdQ" target="_blank">🎬 원본 YouTube ↗</a>
+      <a href="notes.md" target="_blank">📄 마크다운 노트</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">해커스 임지혜 · 돌발주제: 기술 (Technology) · IH ~ AL (31:50)</div>
+      <h1>오픽 돌발 주제 &#x27;기술(Technology)&#x27; 완벽 대비! IH/AL 실전 공략</h1>
+      <p class="hero-sub">오픽 돌발 주제인 &#x27;기술(Technology)&#x27; 문제에 맞춰 인기 기술, 자주 사용하는 기기(스마트폰, 랩톱, 노이즈캔슬링 무선이어폰, ChatGPT 등)를 다양한 구동사와 감정 표현으로 유창하게 답변하는 AL/IH 핵심 전략을 전수합니다.</p>
+      <div class="hero-actions">
+        <a class="btn-pill primary" href="#trainer">🎙️ 쉐도잉 바로 시작</a>
+        <a class="btn-pill" href="https://youtu.be/LuDMmBO_PdQ" target="_blank">🎬 원본 영상 보기 ↗</a>
+        <a class="btn-pill" href="../../index.html">← 강의 목록</a>
+      </div>
+    </div>
+    <div class="stats-panel">
+      <div class="stat-box"><div class="stat-val">2</div><div class="stat-lbl">실전 콤보 스크립트</div></div>
+      <div class="stat-box"><div class="stat-val">14</div><div class="stat-lbl">AL 치환 플래시카드</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-reps">0회</div><div class="stat-lbl">내 누적 쉐도잉</div></div>
+      <div class="stat-box"><div class="stat-val">IH ~ AL</div><div class="stat-lbl">목표 레벨</div></div>
+    </div>
+  </header>
+
+  <!-- Enhanced Shadowing Control Toolbar -->
+  <div class="toolbar" id="trainer">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>⏱️ 타이머:</strong>
+        <span class="timer-display" id="timer">01:15</span>
+        <button class="primary" onclick="OpicTrainer.startTimer()">시작</button>
+        <button onclick="OpicTrainer.pauseTimer()">일시정지</button>
+        <button onclick="OpicTrainer.resetTimer(75)">IH 75초</button>
+        <button onclick="OpicTrainer.resetTimer(95)">AL 95초</button>
+      </div>
+      <div class="btn-group">
+        <strong>🔊 속도:</strong>
+        <button data-rate="0.75" onclick="OpicTrainer.setRate(0.75)">0.75x</button>
+        <button data-rate="0.95" class="active" onclick="OpicTrainer.setRate(0.95)">0.95x</button>
+        <button data-rate="1.05" onclick="OpicTrainer.setRate(1.05)">1.05x</button>
+        <button data-rate="1.15" onclick="OpicTrainer.setRate(1.15)">1.15x</button>
+        <button onclick="OpicTrainer.stopAllAudio()">⏹ 정지</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>🧠 암기 모드:</strong>
+        <button data-blur="full" class="active" onclick="OpicTrainer.setBlurMode('full')">전체 보기</button>
+        <button data-blur="keywords" onclick="OpicTrainer.setBlurMode('keywords')">키워드만 보기 (클릭 확인)</button>
+        <button data-blur="blind" onclick="OpicTrainer.setBlurMode('blind')">🙈 Blind (한글만 보고 말하기)</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-into" class="active" onclick="OpicTrainer.toggleIntonation()">↘/↗ 억양·청크 표시</button>
+        <button id="btn-ko" onclick="OpicTrainer.toggleKo()">한글 숨기기</button>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="timer-bar"></div></div>
+  </div>
+
+  <!-- Live Echo Gap Status Banner -->
+  <div class="echo-banner" id="echo-status">
+    <span id="echo-text">🔊 에코 쉐도잉 진행 중...</span>
+    <button onclick="OpicTrainer.stopAllAudio()" style="background:#ef4444;color:#fff;border:none;">⏹ 에코 중지</button>
+  </div>
+
+  <!-- Section 1: 3-Combo Shadowing Scripts -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>1. 실전 콤보 스크립트 · 6대 강화 쉐도잉</h2>
+      <div class="btn-group" id="combo-tabs"></div>
+    </div>
+    <div id="combo-container"></div>
+  </section>
+
+  <!-- Section 2: Flashcards & Pronunciation -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>2. 콩글리시 ➔ AL 업그레이드 플래시카드</h2>
+      <div class="btn-group">
+        <button onclick="OpicTrainer.flipAll(true)">전체 정답 보기</button>
+        <button onclick="OpicTrainer.flipAll(false)">전체 가리기</button>
+      </div>
+    </div>
+    <div class="card-grid" id="card-grid"></div>
+    <h3 style="margin:24px 0 8px;font-size:16px;font-weight:600;">⚠️ 원어민 채점관 주의 발음 (클릭해 듣기)</h3>
+    <div class="pron-grid" id="pron-grid"></div>
+  </section>
+
+  <!-- Section 3: Quiz -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>3. 핵심 표현 & 시제 자가 점검 퀴즈</h2>
+      <span id="quiz-score" style="font-size:13px;color:var(--muted);">풀이 대기 중</span>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- Section 4: Checklist -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>4. 감점 회피 & 녹음 자가진단 체크리스트</h2>
+      <span style="font-size:13px;color:var(--muted);">🎙️ 녹음 후 내 목소리를 들으며 체크하세요</span>
+    </div>
+    <ul class="pen-list" id="pen-list"></ul>
+  </section>
+
+  <footer class="closing">
+    <div>
+      <h3>다른 OPIc 유튜브 강의도 바로 추가하고 싶으신가요?</h3>
+      <p>스마트폰 GitHub 앱에서 <code>[OPIc]</code> 이슈에 유튜브 링크만 붙여넣으면 1분 만에 이 쉐도잉 페이지가 자동 생성됩니다.</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 유튜브 강의 등록</a>
+      <a class="btn-pill" href="../../index.html" style="background:transparent;color:#fcfcfd;border-color:#3f3f46;">OPIc 허브로</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../../assets/shadowing_engine.js"></script>
+<script>
+var LESSON_DATA = {"slug_en": "technology-al-jihye", "title": "오픽 돌발 주제 '기술(Technology)' 완벽 대비! IH/AL 실전 공략", "topic": "돌발주제: 기술 (Technology)", "instructor": "해커스 임지혜", "target_level": "IH ~ AL", "duration": "31:50", "summary": "오픽 돌발 주제인 '기술(Technology)' 문제에 맞춰 인기 기술, 자주 사용하는 기기(스마트폰, 랩톱, 노이즈캔슬링 무선이어폰, ChatGPT 등)를 다양한 구동사와 감정 표현으로 유창하게 답변하는 AL/IH 핵심 전략을 전수합니다.", "combos": [{"id": "q1", "short_tab": "Q1. 인기 기술", "badge": "Q1 · 설명/묘사 (현재 시제)", "yt_start": 122, "question": "Technology has advanced a lot these days. What is the most popular technology in your country? What makes it special, and why do people enjoy using it?", "tip": "한국에서 가장 인기 있는 기술을 묻는 질문입니다. 특정 기기 하나만 줄줄 말하기보다 스마트폰, 가전제품, AI(ChatGPT) 등 최신 기술 동향을 나열하며 고득점 패턴과 부사를 적극적으로 활용하세요.", "chunks": [{"label": "도입 · 기술 발전 현황", "en": "Yeah, technology is [growing like crazy] these days. / In my country, [I'd say] smartphones are definitely the most popular.", "ko": "네, 요즘 기술이 미친 듯이 발전하고 있어요. 우리나라에서는 스마트폰이 단연 가장 인기 있다고 말씀드릴 수 있겠네요."}, {"label": "스마트폰 및 가전제품 소개", "en": "Almost everyone has one, and people use them for [literally everything]—calling, texting, watching videos, and shopping. / Another technology that [just popped into my mind] is home appliances. / Home appliances made by Korean companies are [super sleek] and really popular worldwide.", "ko": "거의 모든 사람이 스마트폰을 가지고 있고, 전화, 문자, 동영상 시청, 쇼핑 등 말 그대로 모든 것에 사용합니다. 방금 제 머릿속에 떠오른 또 다른 기술은 가전제품인데요, 한국 기업이 만든 가전제품은 아주 매끈하고 세련되어 전 세계적으로 인기가 많습니다."}, {"label": "AI(ChatGPT) 및 마무리", "en": "[When it comes to] technology these days, you really [can't leave out] AI. / Honestly, it kind of [freaks me out] how fast this tech is developing. / [Anyway], I guess I talked too much and it's kind of hard to [wrap it all up]. / A lot of technologies, including AI, are being used in Korea, and I think Koreans are pretty [tech-savvy].", "ko": "요즘 기술에 관한 한, AI를 절대 빼놓을 수 없죠. 솔직히 기술이 이렇게 빨리 발전하는 걸 보면 약간 소름이 돋기도 해요. 어쨌든 제가 말을 너무 많이 해서 다 마무리하기가 좀 힘들 정도네요. 한국에서는 AI를 포함한 많은 기술이 활용되고 있고, 한국인들은 기술에 상당히 능통하다고 생각합니다."}]}, {"id": "q2", "short_tab": "Q2. 자주 쓰는 기술", "badge": "Q2 · 설명/경험 (현재/일상 시제)", "yt_start": 211, "question": "I'd like to know about a piece of technology you often use. Why do you usually use it? Is it helpful? Please explain in as much detail as you can about what technology you use and for what purpose.", "tip": "본인이 자주 사용하는 기술 제품(랩톱, 블루투스 이어폰, 생성형 AI 등)을 구체적인 용도와 함께 설명합니다. 구동사(rely on, deal with, look up)와 시간 절약 효과(saves me time) 표현을 사용해 디테일을 살리세요.", "chunks": [{"label": "도입 · 랩톱(Laptop)", "en": "[The first thing I thought of] is my laptop. / I use it [mostly] for work, studying, and sometimes watching Netflix when I need a break. / I think I really [rely on] it. / It's like my main tool for getting things done, whether I'm [working from home] or at a cafe.", "ko": "가장 먼저 떠오른 것은 제 노트북입니다. 주로 업무, 공부, 그리고 휴식이 필요할 때 넷플릭스를 보는 용도로 사용해요. 저는 노트북에 정말 많이 의존하는 것 같아요. 재택근무를 하든 카페에서 일하든 일을 처리하는 제 주요 도구입니다."}, {"label": "블루투스 이어폰", "en": "Another technology I use [all the time] is my Bluetooth earphones. / I use them pretty much every day, especially when I'm [on the go]. / They're super convenient because I don't have to [deal with] tangled wires, and [what I also love is that] they connect super easily to both my phone and laptop.", "ko": "제가 항상 사용하는 또 다른 기술은 블루투스 이어폰입니다. 특히 이동 중일 때 거의 매일 써요. 꼬인 선을 다룰 필요가 없어서 너무 편리하고, 제 휴대폰과 노트북 둘 다에 아주 쉽게 연결된다는 점도 정말 마음에 듭니다."}, {"label": "ChatGPT 및 생산성 향상", "en": "[On top of that], I think I should talk about ChatGPT. / I started using it just to [look things up] or get quick answers, but now I use it for way more—like summarizing articles and brainstorming ideas. / It really [saves me time] and helps me be more [productive].", "ko": "게다가 ChatGPT에 대해서도 이야기해야 할 것 같아요. 처음에는 그저 정보 검색이나 빠른 답변을 얻으려고 쓰기 시작했지만, 지금은 기사 요약이나 아이디어 구상 등 훨씬 더 많은 용도로 사용합니다. 진짜 시간을 아껴주고 더 생산적이 되도록 도와줍니다."}]}], "cards": [{"bad": "I think ~", "good": "I'd say / I'd have to say", "note": "단조로운 'I think' 대신 자연스럽게 의견을 밝힐 때 사용하는 고급 패턴"}, {"bad": "very / really", "good": "literally / mostly / super", "note": "단조로운 강조어 대신 문장에 생동감을 주는 부사 표현"}, {"bad": "It is special because ~", "good": "What makes them special is ~", "note": "특징을 강조하는 AL 수준의 관계대명사 구문"}, {"bad": "I like ~ very much", "good": "What I also love is that ~", "note": "좋아하는 점을 디테일하게 덧붙이는 문장 패턴"}, {"bad": "I remembered another technology", "good": "Another technology that just popped into my mind is ~", "note": "갑자기 머릿속에 떠오른 생각을 자연스럽게 연출하는 표현"}, {"bad": "First, I think about laptop", "good": "The first thing I thought of is ~ / The first thing that comes to mind is ~", "note": "답변 첫 머리를 시작할 때 매우 유용한 서두 패턴"}, {"bad": "modern and good looking", "good": "sleek and advanced", "note": "최신 기술 및 매끈하고 세련된 가전제품 디자인을 묘사하는 형용사"}, {"bad": "when I move or travel", "good": "on the go", "note": "이동 중이거나 바쁘게 다니는 상황을 나타내는 원어민 관용구"}, {"bad": "search information", "good": "look up information / look things up", "note": "검색하다/찾아보다를 회화체 구동사(Phrasal verb)로 표현"}, {"bad": "think of an idea", "good": "come up with ideas", "note": "아이디어를 떠올리거나 제안할 때 필수적인 구동사"}, {"bad": "I was surprised / scared", "good": "It freaks me out", "note": "기술의 급격한 발전에 기절할 듯 놀라거나 소름 돋는 감정을 표현"}, {"bad": "finish speaking", "good": "wrap it all up", "note": "답변을 종합하고 마무리할 때 사용하는 원어민 구동사"}, {"bad": "solve tangled line problems", "good": "deal with tangled wires", "note": "이어폰 선이 꼬이는 문제 등을 처리하고 해결할 때 쓰는 표현"}, {"bad": "good at technology", "good": "tech-savvy", "note": "최신 기기나 기술에 능통하고 잘 다루는 사람을 뜻하는 형용사"}], "pronunciations": [{"word": "technology", "ipa": "[tekˈnɑːlədʒi]", "tip": "강세는 두 번째 음절 'no[nɑː]'에 있습니다. '테크놀로지'가 아닌 '텍나-러지'처럼 발음하세요."}, {"word": "appliances", "ipa": "[əˈplaɪənsɪz]", "tip": "두 번째 음절 'pli[plaɪ]'에 강세를 주고, 복수형 어미 '-ces'는 '시즈'로 정확히 발음합니다."}, {"word": "tech-savvy", "ipa": "[tek ˈsævi]", "tip": "'savvy'의 v발음은 앞니로 아랫입술을 살짝 물고 진동을 주며 '태크 새비'로 발음하세요."}, {"word": "literally", "ipa": "[ˈlɪtərəli]", "tip": "미국식 발음에서는 t가 플랩화되어 '리터럴리'보다는 '리더럴리'에 가깝게 부드럽게 연음됩니다."}], "quiz": [{"q": "1. 강사가 강조한 'I think ~'를 대체하여 의견을 자연스럽게 전달하는 AL 표현은?", "opts": ["In my opinionation", "I'd say / I'd have to say", "My head says that", "I strongly command"], "ans": 1, "exp": "'I'd say' 또는 'I'd have to say'는 오픽 시험에서 무뚝뚝하지 않고 자연스럽게 자신의 견해를 밝히는 고득점 패턴입니다."}, {"q": "2. '바쁘게 이동 중일 때'를 뜻하는 원어민 관용 표현으로 올바른 것은?", "opts": ["in the move", "on the go", "under running", "over walking"], "ans": 1, "exp": "'on the go'는 바쁘게 돌아다니거나 이동 중인 상태를 나타내는 표현입니다."}, {"q": "3. 정보를 인터넷 등에서 검색하거나 찾아볼 때 사용하는 필수 구동사(Phrasal Verb)는?", "opts": ["look up", "take down", "give in", "put off"], "ans": 0, "exp": "'look up information' 또는 'look things up'은 검색하다, 찾아보다라는 뜻의 대표 구동사입니다."}, {"q": "4. 이전 답변 내용과 중복되는 질문이 연속해서 나왔을 때 감점을 피하는 전략은?", "opts": ["아까 한 말을 그대로 똑같이 반복하여 2분 동안 말한다.", "답변을 완전히 포기하고 Silent 처리한다.", "했던 말을 반복하기보다 이미 앞선 문제에서 다루었음을 언급하고 짧고 깔끔하게 마무리(wrap up)한다.", "다른 문제의 스크립트를 외워서 아무 관련 없는 이야기를 한다."], "ans": 2, "exp": "동일한 내용의 반복 암기 답변은 오픽에서 가장 큰 감점 요소입니다. 패러프레이징을 하거나 '앞서 말씀드렸듯~'으로 짧게 응대 후 넘어가는 것이 유리합니다."}], "penalties": ["질문을 듣자마자 1초의 망설임도 없이 외운 스크립트를 기계처럼 쏟아내지 마세요. (Well, Yeah, I'd say 등 자연스러운 추임새 활용)", "단순 나열(calling, texting, shopping...)을 할 때는 휴식 타임(Pause) 없이 빠른 속도로 읊조리면 암기한 티가 나서 감점됩니다.", "앞선 Combo 문제에서 이미 말했던 내용을 다음 문제에서 똑같은 문장 구조로 복사·붙여넣기하듯 반복하면 고득점이 불가능합니다.", "형용사와 부사(literally, mostly, super, sleek, tech-savvy 등) 없이 단조로운 기본 문장(S+V+O)만 반복하면 IH 레벨에 정체됩니다.", "너무 길게 말하려고 개요(Outline)를 과도하게 짜다 보면 문장이 꼬이고 유창성이 떨어지므로, 4~6문장 내외로 짧고 명확하게 소화하세요."], "youtube_id": "LuDMmBO_PdQ", "youtube_url": "https://youtu.be/LuDMmBO_PdQ", "raw_title": "오픽 돌발 주제에 답변이 막혔다면? 이것부터 써보세요 | 해커스 임지혜", "channel": "토익스피킹·오픽 해커스TV", "created": "2026-12-06"};
+OpicTrainer.init(LESSON_DATA, "2026-12-06_technology-al-jihye");
+</script>
+</body>
+</html>
