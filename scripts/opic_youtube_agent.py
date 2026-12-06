@@ -27,6 +27,7 @@ import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OPIC_ROOT = REPO_ROOT / "study" / "opic"
+LESSONS_ROOT = OPIC_ROOT / "lessons"
 CATALOG_PATH = OPIC_ROOT / "catalog.json"
 
 GEMINI_MODEL_CANDIDATES = [
@@ -338,15 +339,15 @@ def render_lesson_html(data: Dict[str, Any], folder_name: str) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/shadowing_theme.css">
+<link rel="stylesheet" href="../../assets/shadowing_theme.css">
 </head>
 <body>
 <div class="wrap">
   <nav class="nav-bar">
-    <a class="nav-brand" href="../index.html"><span class="nav-dot"></span> OPIc Study Hub</a>
+    <a class="nav-brand" href="../../index.html"><span class="nav-dot"></span> OPIc Study Hub</a>
     <div class="nav-links">
-      <a href="../../..">📚 Report Hub</a>
-      <a href="../index.html">🎙️ 전체 OPIc 강의</a>
+      <a href="../../../..">📚 Report Hub</a>
+      <a href="../../index.html">🎙️ 전체 OPIc 강의</a>
       <a href="{yt_url}" target="_blank">🎬 원본 YouTube ↗</a>
       <a href="notes.md" target="_blank">📄 마크다운 노트</a>
     </div>
@@ -360,7 +361,7 @@ def render_lesson_html(data: Dict[str, Any], folder_name: str) -> str:
       <div class="hero-actions">
         <a class="btn-pill primary" href="#trainer">🎙️ 쉐도잉 바로 시작</a>
         <a class="btn-pill" href="{yt_url}" target="_blank">🎬 원본 영상 보기 ↗</a>
-        <a class="btn-pill" href="../index.html">← 강의 목록</a>
+        <a class="btn-pill" href="../../index.html">← 강의 목록</a>
       </div>
     </div>
     <div class="stats-panel">
@@ -460,12 +461,12 @@ def render_lesson_html(data: Dict[str, Any], folder_name: str) -> str:
     </div>
     <div class="btn-group">
       <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 유튜브 강의 등록</a>
-      <a class="btn-pill" href="../index.html" style="background:transparent;color:#fcfcfd;border-color:#3f3f46;">OPIc 허브로</a>
+      <a class="btn-pill" href="../../index.html" style="background:transparent;color:#fcfcfd;border-color:#3f3f46;">OPIc 허브로</a>
     </div>
   </footer>
 </div>
 
-<script src="../shared/shadowing_engine.js"></script>
+<script src="../../assets/shadowing_engine.js"></script>
 <script>
 var LESSON_DATA = {data_json};
 OpicTrainer.init(LESSON_DATA, "{html.escape(folder_name)}");
@@ -547,7 +548,7 @@ def render_opic_hub_html(catalog: Dict[str, Any]) -> str:
             </div>
           </div>
           <div class="card-btns">
-            <a class="btn-pill primary" href="{html.escape(l['folder'])}/index.html">🎙️ 쉐도잉 훈련 시작</a>
+            <a class="btn-pill primary" href="lessons/{html.escape(l['folder'])}/index.html">🎙️ 쉐도잉 훈련 시작</a>
             <a class="btn-pill" href="{html.escape(l.get('youtube_url', '#'))}" target="_blank">🎬 영상 ↗</a>
           </div>
         </article>
@@ -690,11 +691,79 @@ def sync_root_index_opic_count(lesson_count: int, total_combos: int):
     root_idx.write_text(txt, encoding="utf-8")
 
 
-def register_and_render_lesson(data: Dict[str, Any], folder_name: Optional[str] = None) -> Dict[str, Any]:
+def safe_instructor_folder(instructor: str) -> str:
+    raw = (instructor or "기타강사").strip()
+    raw = re.sub(r"\([^)]*\)", "", raw).strip()
+    raw = re.sub(r"^(해커스|해커스어학원|YBM|파고다|시원스쿨|에듀윌)\s*", "", raw).strip()
+    raw = re.sub(r"\s*(선생님|강사|쌤)$", "", raw).strip()
+    raw = re.sub(r'[\\/*?:"<>|]', "", raw).strip()
+    return raw or "기타강사"
+
+
+def render_obsidian_markdown(data: Dict[str, Any], pages_url: str) -> str:
+    created = data.get("created") or datetime.date.today().strftime("%Y-%m-%d")
+    title = (data.get("title") or "OPIc Study Notes").replace('"', "'")
+    summary = (data.get("summary") or "").replace('"', "'")
+    instructor = data.get("instructor") or "OPIc"
+    topic_tag = slugify_ascii(data.get("slug_en") or data.get("topic") or "opic", "opic")
+    body = render_lesson_markdown(data)
+    fm = [
+        "---",
+        f'title: "{title}"',
+        "category: study",
+        "tags:",
+        "  - opic",
+        "  - english",
+        "  - speaking",
+        f"  - {topic_tag}",
+        "sources:",
+        f'  - "{data.get("youtube_url", "")}"',
+        f'  - "{pages_url}"',
+        f"created: {created}",
+        f"updated: {created}",
+        f'summary: "{summary}"',
+        "---",
+        "",
+        f"> 🌐 **실시간 6대 강화 쉐도잉 웹앱 (GitHub Pages):** [{pages_url}]({pages_url})  ",
+        f"> 🎙️ **OPIc Study Hub:** [https://kihokil.github.io/Report/study/opic/](https://kihokil.github.io/Report/study/opic/)  ",
+        f"> 👤 **강사:** {instructor}",
+        "",
+    ]
+    return "\n".join(fm) + body
+
+
+def export_lesson_to_mywiki(data: Dict[str, Any], folder_name: str, mywiki_root: Path) -> str:
+    """Writes an Obsidian-formatted study note into `MyWiki/_sources/Study/Opic/<강사>/<YYYYMMDD>/`."""
+    created = data.get("created") or datetime.date.today().strftime("%Y-%m-%d")
+    date_compact = created.replace("-", "")
+    inst_folder = safe_instructor_folder(data.get("instructor", ""))
+    slug = slugify_ascii(data.get("slug_en") or folder_name, "opic-lesson")
+    pages_url = f"https://kihokil.github.io/Report/study/opic/lessons/{folder_name}/"
+
+    target_dir = mywiki_root / "_sources" / "Study" / "Opic" / inst_folder / date_compact
+    target_dir.mkdir(parents=True, exist_ok=True)
+    note_file = target_dir / f"오픽_{slug}.md"
+    note_file.write_text(render_obsidian_markdown(data, pages_url), encoding="utf-8")
+
+    # Also update instructor README.md if not already listed
+    readme_p = mywiki_root / "_sources" / "Study" / "Opic" / inst_folder / "README.md"
+    rel_link = f"{date_compact}/{note_file.name}"
+    entry_line = f"- **[{created}] {data.get('title', slug)}** — [마크다운 노트]({rel_link}) · [🎙️ 쉐도잉 웹앱]({pages_url})"
+    if readme_p.exists():
+        rtxt = readme_p.read_text(encoding="utf-8")
+        if rel_link not in rtxt and pages_url not in rtxt:
+            readme_p.write_text(rtxt.rstrip() + "\n" + entry_line + "\n", encoding="utf-8")
+    else:
+        readme_p.write_text(f"# {inst_folder} OPIc 강의 아카이브\n\n{entry_line}\n", encoding="utf-8")
+
+    return note_file.relative_to(mywiki_root).as_posix()
+
+
+def register_and_render_lesson(data: Dict[str, Any], folder_name: Optional[str] = None, mywiki_root: Optional[Path] = None) -> Dict[str, Any]:
     created = data.get("created") or datetime.date.today().strftime("%Y-%m-%d")
     slug = slugify_ascii(data.get("slug_en") or data.get("topic") or data.get("youtube_id") or "lesson")
     final_folder = folder_name or f"{created}_{slug}"
-    lesson_dir = OPIC_ROOT / final_folder
+    lesson_dir = LESSONS_ROOT / final_folder
     lesson_dir.mkdir(parents=True, exist_ok=True)
 
     (lesson_dir / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -725,28 +794,35 @@ def register_and_render_lesson(data: Dict[str, Any], folder_name: Optional[str] 
     total_combos = sum(l.get("combo_count", 0) for l in lessons)
     sync_root_index_opic_count(len(lessons), total_combos)
 
+    mywiki_rel = ""
+    if mywiki_root and mywiki_root.exists():
+        mywiki_rel = export_lesson_to_mywiki(data, final_folder, mywiki_root)
+
     return {
         "folder": final_folder,
-        "pages_url": f"https://kihokil.github.io/Report/study/opic/{final_folder}/",
+        "pages_url": f"https://kihokil.github.io/Report/study/opic/lessons/{final_folder}/",
         "hub_url": "https://kihokil.github.io/Report/study/opic/",
         "title": entry["title"],
+        "mywiki_path": mywiki_rel,
     }
 
 
-def rebuild_all_from_disk():
+def rebuild_all_from_disk(mywiki_root: Optional[Path] = None):
     """Re-renders every lesson HTML from its data.json and refreshes study/opic/index.html."""
     catalog = load_catalog()
     updated_lessons = []
     for item in catalog.get("lessons", []):
         f = item["folder"]
-        dp = OPIC_ROOT / f / "data.json"
+        dp = LESSONS_ROOT / f / "data.json"
         if dp.exists():
             data = json.loads(dp.read_text(encoding="utf-8"))
-            (OPIC_ROOT / f / "index.html").write_text(render_lesson_html(data, f), encoding="utf-8")
-            (OPIC_ROOT / f / "notes.md").write_text(render_lesson_markdown(data), encoding="utf-8")
+            (LESSONS_ROOT / f / "index.html").write_text(render_lesson_html(data, f), encoding="utf-8")
+            (LESSONS_ROOT / f / "notes.md").write_text(render_lesson_markdown(data), encoding="utf-8")
             item["combo_count"] = len(data.get("combos", []))
             item["card_count"] = len(data.get("cards", []))
             updated_lessons.append(item)
+            if mywiki_root and mywiki_root.exists():
+                export_lesson_to_mywiki(data, f, mywiki_root)
     catalog["lessons"] = updated_lessons
     save_catalog(catalog)
     (OPIC_ROOT / "index.html").write_text(render_opic_hub_html(catalog), encoding="utf-8")
@@ -762,11 +838,28 @@ def main():
     parser.add_argument("--body", type=str, default="", help="GitHub Issue body")
     parser.add_argument("--actor", type=str, default="", help="GitHub event actor")
     parser.add_argument("--rebuild", action="store_true", help="Re-render all existing lessons from data.json")
+    parser.add_argument("--mywiki-root", type=str, default="", help="Optional path to MyWiki repo to mirror Obsidian markdown note")
+    parser.add_argument("--sync-folder", type=str, default="", help="Export an existing lesson folder to --mywiki-root without calling Gemini")
     parser.add_argument("--output-json", type=str, default="", help="Optional path to write result JSON for Actions comment")
     args = parser.parse_args()
 
+    mywiki_p = Path(args.mywiki_root) if args.mywiki_root else None
+
+    if args.sync_folder and mywiki_p:
+        dp = LESSONS_ROOT / args.sync_folder / "data.json"
+        if not dp.exists():
+            raise FileNotFoundError(f"Lesson data.json not found: {dp}")
+        data = json.loads(dp.read_text(encoding="utf-8"))
+        rel = export_lesson_to_mywiki(data, args.sync_folder, mywiki_p)
+        print(f"[MyWiki Sync] Exported -> {rel}", flush=True)
+        if args.output_json and Path(args.output_json).exists():
+            res = json.loads(Path(args.output_json).read_text(encoding="utf-8"))
+            res["mywiki_path"] = rel
+            Path(args.output_json).write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        return
+
     if args.rebuild:
-        rebuild_all_from_disk()
+        rebuild_all_from_disk(mywiki_root=mywiki_p)
         return
 
     if not is_allowed_actor(args.actor):
@@ -786,7 +879,7 @@ def main():
     meta = fetch_youtube_metadata_and_transcript(yt_url, yt_id)
     user_note = re.sub(r"<!--.*?-->", "", args.body or "", flags=re.DOTALL).strip()
     data = synthesize_opic_lesson_data(meta, user_note=user_note)
-    result = register_and_render_lesson(data)
+    result = register_and_render_lesson(data, mywiki_root=mywiki_p)
     print(f"[OK] Generated OPIc Lesson: {result['title']} -> {result['pages_url']}", flush=True)
 
     if args.output_json:

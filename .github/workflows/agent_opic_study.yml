@@ -1,4 +1,4 @@
-name: "OPIc YouTube Study & Shadowing Page Agent (IssueOps)"
+name: "OPIc YouTube Study & Shadowing Page Agent (IssueOps + MyWiki Sync)"
 
 on:
   issues:
@@ -38,7 +38,7 @@ jobs:
       )
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Report repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -77,35 +77,62 @@ jobs:
           subprocess.run(cmd, check=True)
           PY
 
-      - name: Commit and Push Generated OPIc Shadowing Page
+      - name: Commit and Push Generated OPIc Shadowing Page to Report
         run: |
           git config user.name "KIHOKIL"
           git config user.email "129119428+KIHOKIL@users.noreply.github.com"
           git add study/opic index.html
           if git diff --staged --quiet; then
-            echo "No changes to commit."
+            echo "No changes to commit in Report."
           else
             git commit -m "feat(study-opic): auto-generate OPIc shadowing page from Issue #${{ github.event.issue.number || 'dispatch' }}"
             git pull --rebase origin main
             git push origin main
           fi
 
-      - name: Comment GitHub Pages URL & Close Issue
+      - name: Mirror Obsidian Markdown Note to KIHOKIL/MyWiki
+        if: secrets.MYWIKI_PAT != ''
+        env:
+          MYWIKI_PAT: ${{ secrets.MYWIKI_PAT }}
+        run: |
+          git clone "https://x-access-token:${MYWIKI_PAT}@github.com/KIHOKIL/MyWiki.git" /tmp/mywiki
+          FOLDER=$(python -c "import json; print(json.load(open('/tmp/opic_result.json'))['folder'])")
+          python scripts/opic_youtube_agent.py --sync-folder "$FOLDER" --mywiki-root /tmp/mywiki --output-json /tmp/opic_result.json
+          if [ -f /tmp/mywiki/scripts/generate_index.py ]; then
+            (cd /tmp/mywiki && PYTHONIOENCODING=utf-8 python scripts/generate_index.py || true)
+          fi
+          cd /tmp/mywiki
+          git config user.name "KIHOKIL"
+          git config user.email "129119428+KIHOKIL@users.noreply.github.com"
+          git add _sources/Study/Opic _sources/_index.md _sources/Study/_index.md || true
+          if git diff --staged --quiet; then
+            echo "No new changes to push to MyWiki."
+          else
+            git commit -m "docs(study-opic): auto-mirror OPIc note (${FOLDER}) from KIHOKIL/Report IssueOps"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Comment GitHub Pages URL & MyWiki Sync Status, then Close Issue
         if: github.event_name == 'issues' && success()
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            let res = { title: 'OPIc 강의', pages_url: 'https://kihokil.github.io/Report/study/opic/', hub_url: 'https://kihokil.github.io/Report/study/opic/' };
+            let res = { title: 'OPIc 강의', pages_url: 'https://kihokil.github.io/Report/study/opic/', hub_url: 'https://kihokil.github.io/Report/study/opic/', mywiki_path: '' };
             if (fs.existsSync('/tmp/opic_result.json')) {
               res = JSON.parse(fs.readFileSync('/tmp/opic_result.json', 'utf8'));
             }
+            const wikiLine = res.mywiki_path
+              ? `- **📘 Obsidian MyWiki 자동 저장:** \`${res.mywiki_path}\` (자동 미러링 완료!)`
+              : `- **📘 Obsidian MyWiki:** 로컬에서 \`python scripts/sync_report_opic_to_wiki.py\` 실행 시 동기화`;
             const body = [
               `🎙️ **OPIc 강의 정리 및 강화 쉐도잉 웹페이지가 자동 생성되었습니다!**`,
               ``,
               `- **강의명:** ${res.title}`,
               `- **🚀 쉐도잉 연습 바로가기 (GitHub Pages):** ${res.pages_url}`,
               `- **📚 OPIc Study Hub 전체 목록:** ${res.hub_url}`,
+              wikiLine,
               ``,
               `> ⏱️ *GitHub Pages 반영까지 약 30~60초 소요됩니다. 스마트폰 브라우저에서 위 링크를 열면 TTS · 에코 반복 · 마이크 녹음 A/B 비교 · AI 발음 채점(STT)을 바로 사용하실 수 있습니다.*`
             ].join('\n');
