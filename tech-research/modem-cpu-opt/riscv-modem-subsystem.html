@@ -8,17 +8,15 @@
 <link rel="stylesheet" href="../assets/glossary_widget.css">
 <style>
   :root {
-    --bg: #0b1120; --surface: #111827; --surface2: #1e293b; --border: #334155;
-    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --emerald: #34d399;
-    --amber: #fbbf24; --purple: #a78bfa;
+    --bg: #f8fafc; --surface: #ffffff; --surface2: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --muted: #475569; --accent: #2e5bff; --emerald: #047857;
+    --amber: #b45309; --purple: #6d28d9;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 26px 22px 84px; max-width: 1160px; margin-inline: auto;
-    background: var(--bg);
-    background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-    background-size: 24px 24px; color: var(--text);
-    font-family: 'Pretendard', 'Segoe UI', system-ui, sans-serif; line-height: 1.65;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.68;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -26,52 +24,54 @@
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
     gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 26px; font-size: 13px;
   }
-  .brand { font-weight: 700; color: #fff; display: flex; align-items: center; gap: 9px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); display: inline-block; }
+  .brand { font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 9px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .sec-badge {
-    background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4);
+    background: #ecfdf5; border: 1px solid #a7f3d0;
     color: var(--emerald); padding: 3px 10px; border-radius: 9999px; font-size: 11.5px; font-weight: 600;
   }
   .rubric-badge {
-    background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
+    background: #eef2ff; border: 1px solid #c7d2fe;
     color: var(--accent); padding: 3px 10px; border-radius: 9999px; font-size: 11.5px; font-weight: 700;
     font-family: ui-monospace, Consolas, monospace;
   }
   .hero {
-    background: linear-gradient(145deg, #111827, #0f172a); border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; padding: 28px; margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
-  .kicker { color: var(--accent); font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.08em; margin-bottom: 8px; }
-  h1 { margin: 0 0 12px; font-size: clamp(24px, 3.2vw, 34px); color: #fff; line-height: 1.25; }
+  .kicker { color: var(--accent); font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  h1 { margin: 0 0 12px; font-size: clamp(24px, 3.2vw, 34px); color: #0f172a; line-height: 1.25; }
   .lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .kpi { background: rgba(30, 41, 59, 0.72); border: 1px solid var(--border); border-radius: 8px; padding: 13px; text-align: center; }
+  .kpi { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 13px; text-align: center; }
   .kpi strong { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 18px; color: var(--accent); }
   .kpi span { font-size: 11.5px; color: var(--muted); }
-  h2 { margin: 36px 0 14px; font-size: 19px; color: #fff; border-left: 3px solid var(--accent); padding-left: 11px; }
+  h2 { margin: 36px 0 14px; font-size: 19px; color: #0f172a; border-left: 4px solid var(--accent); padding-left: 11px; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
   }
-  .card h3 { margin: 0 0 10px; font-size: 16px; color: #fff; }
-  .card ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; }
-  .card li { margin-bottom: 7px; }
-  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13px; }
-  th, td { padding: 12px 14px; border-bottom: 1px solid #1e293b; text-align: left; vertical-align: top; }
-  th { background: var(--surface2); color: #fff; font-weight: 700; }
-  td { color: #cbd5e1; }
+  .card h3 { margin: 0 0 10px; font-size: 16px; color: #0f172a; }
+  .card ul { margin: 0; padding-left: 18px; color: #1e293b; font-size: 14px; }
+  .card li { margin-bottom: 8px; }
+  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13.5px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface2); color: #0f172a; font-weight: 700; }
+  td { color: #1e293b; }
   tr:last-child td { border-bottom: none; }
-  code { font-family: ui-monospace, Consolas, monospace; background: var(--surface2); color: var(--accent); padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+  code { font-family: ui-monospace, Consolas, monospace; background: #eef2ff; color: #1d4ed8; padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
   .rubric-box {
-    background: rgba(52, 211, 153, 0.06); border: 1px solid rgba(52, 211, 153, 0.35);
+    background: #f0fdf4; border: 1px solid #bbf7d0;
     border-radius: 10px; padding: 20px; margin-top: 16px;
   }
-  .score-bar { height: 8px; background: var(--surface2); border-radius: 9999px; overflow: hidden; margin-top: 10px; }
-  .score-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); }
+  .score-bar { height: 8px; background: #dcfce7; border-radius: 9999px; overflow: hidden; margin-top: 10px; }
+  .score-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #059669); }
   .footer-note {
-    margin-top: 44px; padding: 16px 20px; background: rgba(17, 24, 39, 0.85);
+    margin-top: 44px; padding: 16px 20px; background: var(--surface);
     border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: var(--muted);
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   }
@@ -163,7 +163,7 @@
   <h2>3. 🛡️ Deep Research 100점 5대 검증 루브릭 스코어카드</h2>
   <div class="rubric-box">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-      <strong style="font-size:16px;color:#fff;">최종 검증 총점: <span style="color:var(--emerald)">98 / 100 (PASS ✅)</span></strong>
+      <strong style="font-size:16px;color:#0f172a;">최종 검증 총점: <span style="color:var(--emerald)">98 / 100 (PASS ✅)</span></strong>
       <span style="font-size:12.5px;color:var(--muted);">합격 기준: ≥ 90/100 &amp; Pillar 5(보안) 20/20 필수 · 감사일: 2026-12-06</span>
     </div>
     <div class="tbl-wrap">
