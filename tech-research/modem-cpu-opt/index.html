@@ -123,7 +123,7 @@
           <th style="width:22%">Qualcomm (X75·X80·X85)</th>
           <th style="width:22%">MediaTek (M80·M85·M90·T900)</th>
           <th style="width:21%">Apple (C1 ➔ C1X ➔ C2)</th>
-          <th style="width:21%">ARM 멀티코어 (Cortex-R82 · Exynos 5400/5410)</th>
+          <th style="width:21%">ARM 멀티코어 (Cortex-A55 · R82 · Exynos 5400/5410)</th>
         </tr>
       </thead>
       <tbody>
@@ -178,7 +178,7 @@
     <button class="v-tab active" onclick="showVendor('v-qcom', this)">Qualcomm Hexagon mDSP</button>
     <button class="v-tab" onclick="showVendor('v-mtk', this)">MediaTek MIPS + Coresonic</button>
     <button class="v-tab" onclick="showVendor('v-apple', this)">Apple C1 ➔ C1X ➔ C2</button>
-    <button class="v-tab" onclick="showVendor('v-arm', this)">ARM Cortex-R82 &amp; Exynos 5410</button>
+    <button class="v-tab" onclick="showVendor('v-arm', this)">ARM Cortex-A55 · R82 &amp; Exynos 5410</button>
   </div>
 
   <div id="v-qcom" class="vendor-panel">
@@ -220,16 +220,27 @@
 
   <div id="v-arm" class="vendor-panel" style="display:none;">
     <div class="card">
-      <h3>ARM Cortex-R82 (64-bit) · Exynos 5400/5410 · Embedded Rust &amp; RISC-V</h3>
+      <h3>ARM 멀티코어 (`Cortex-A55` · `Cortex-R82` · Exynos 5400/5410) &amp; DSU L3 트레이드오프</h3>
       <ul>
         <li><strong>Exynos Modem 5400 ➔ 5410 (2026):</strong> 4nm EUV, <strong>14.79 Gbps DL</strong>(Sub-6 11.2 Gbps), Rel-17, 양방향 위성(NB-IoT/NR-NTN). 2026년 5410은 <strong>RoT 기반 Hybrid PQC(양자내성암호)</strong>를 탑재하고 <strong>Exynos 2600 (2nm GAA)와 외장(Discrete) 구성</strong>으로 조합.</li>
-        <li><strong>ARM Cortex-R82 (Armv8-R AArch64):</strong> <code>~6.28 CoreMark/MHz</code>, 코어당 최대 <strong>1MB ITCM/DTCM + LLRAM</strong>, 4MB 공용 L2(ECC). 범용 Cortex-A 계열 단독 구성 시 발생하는 TCM 부재·DSU 스누핑 병목을 해결하는 표준 ARM 대안.</li>
-        <li><strong>차세대 트렌드:</strong> 보조 제어기(SPM/커넥티비티)의 <strong>RISC-V</strong> 확산 + L2/L3 보안 취약점 다발 파서(ASN.1/NAS/RRC)의 <strong>Embedded Rust (<code>no_std</code>)</strong> 및 마이크로커널 격리 가속.</li>
+        <li><strong>Cortex-A55 (<code>Armv8.2-A</code>) vs Cortex-R82 (<code>Armv8-R AArch64</code>):</strong> <code>Cortex-A55</code>는 8-stage 인오더 듀얼-이슈(1 HW 스레드/코어)로 <strong>네이티브 코어 TCM이 없어</strong> L1/L2/DSU L3 캐시에 의존하는 반면, <code>Cortex-R82</code>(<code>~6.28 CoreMark/MHz</code>)는 코어당 최대 <strong>1MB 0-wait ITCM/DTCM + LLRAM</strong>과 4MB 공용 L2(ECC)를 제공.</li>
+        <li><strong>DSU L3 Cache Partitioning의 양면성:</strong> A-프로파일 코어에서 <code>DSU</code> Per-Way L3 파티셔닝(또는 <code>MPAM</code>)으로 L1/PHY 코어 영역을 격리할 수 있으나, ① L3 지연(15~25+ 사이클)은 0-wait TCM(1~2사이클)과 본질적으로 다르고, ② 나머지 L2/L3 코어의 가용 L3 용량을 축소시키며, ③ 저전력 진입 시 <code>cpuidle</code> DSU 파워게이팅으로 파티션 초기화·웨이크업 스파이크 위험이 존재.</li>
+        <li><strong>차세대 전환 트렌드:</strong> 자율형 HW Sequencer + L2 패킷 오프로드 강화와 함께 <a href="riscv-modem-subsystem.html"><strong>RISC-V 스칼라·벡터 서브시스템 (Report #B2)</strong></a> 및 L2/L3 파서용 <strong>Embedded Rust (<code>no_std</code>)</strong> 도입이 가속화 중.</li>
       </ul>
     </div>
   </div>
 
-  <h2>3. 🛡️ Deep Research 100점 5대 검증 루브릭 스코어카드</h2>
+  <h2>3. ⚠️ Pre-6G (`DL 400MHz 8Rx Rank 8` · `UL 4Tx Rank 4`) 도입 시 범용 ARM 멀티코어(`Cortex-A55`) 3대 챌린지</h2>
+  <div class="card" style="border-left:4px solid var(--rose);">
+    <h3>왜 Pre-6G 워크로드에서 캐시 기반 범용 A-프로파일 멀티코어 모뎀이 한계에 직면하는가? (<a href="../pre6g-mimo/index.html">Report #A1 연동 →</a>)</h3>
+    <ul>
+      <li><strong>① DSU 캐시 일관성 붕괴 (L2 패킷 디스크립터 포화):</strong> DL 400MHz + 8Rx Rank 8(10~15+ Gbps, 1024-QAM 포함 시 20 Gbps 근접) 환경에서는 초당 수백만 건의 MAC/RLC/PDCP 패킷 디스크립터·헤더 파싱·암호화 제어가 멀티코어 간 이동하며 <strong>ARM <code>DSU</code> 스누핑 대역폭과 메모리 버스를 포화</strong>시킴.</li>
+      <li><strong>② L1 제어 스케줄링 폭주 &amp; TCM 부재 ➔ TTI 데드라인 위반:</strong> 8Rx 안테나 포트·멀티-CC 환경에서 HARQ·CSI·빔 관리 인터럽트가 폭증하며, 줄어들지 않는 5G L1 RTOS 제어 부하 속에서 네이티브 TCM이 없는 인오더 코어의 캐시 미스 지터가 곧장 <strong>TTI/<code>N1</code> 하드 데드라인 위반</strong>으로 직결됨.</li>
+      <li><strong>③ UL 4Tx <code>t4r8</code> 스위칭 &amp; 빔포밍 제어 부하 ➔ RTOS 100% 포화:</strong> UL 4-Layer(Rank 4) TPMI 프리코딩·<code>t4r8</code> 안테나 스위칭·4PA 전력 제어 연산이 단일 스레드 인오더 코어의 RTOS 스케줄링 용량을 100% 초과해 포화시킴 ➔ <strong>자율형 HW Sequencer + 0-wait TCM 기반 실시간 코어/RISC-V 서브시스템 전환</strong>이 근본 해법.</li>
+    </ul>
+  </div>
+
+  <h2>4. 🛡️ Deep Research 100점 5대 검증 루브릭 스코어카드</h2>
   <div class="rubric-box">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <strong style="font-size:16px;color:#0f172a;">최종 검증 총점: <span style="color:var(--emerald)">99 / 100 (PASS ✅)</span></strong>
@@ -253,7 +264,7 @@
   </div>
 
   <footer class="footer-note">
-    <span>© 2026 KIHOKIL Report Hub · Dark Silicon Blueprint · Report #B1</span>
+    <span>© 2026 KIHOKIL Report Hub · Light Editorial Theme · Report #B1</span>
     <span><a href="../index.html">← Tech Study &amp; Modem Engineering 허브로 돌아가기</a></span>
   </footer>
 

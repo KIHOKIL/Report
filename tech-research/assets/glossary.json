@@ -619,7 +619,7 @@
       "CLIC"
     ],
     "full": "Core-Local Interrupt Controller (`Smclic`)",
-    "desc": "RISC-V 코어 내부에 직결되어 하드웨어 벡터링(SHV)·다단계 선점·mnxti Tail-Chaining을 제공하는 ARM NVIC급 실시간 컨트롤러",
+    "desc": "RISC-V 코어 파이프라인 내부에 직결되어 하드웨어 벡터링(SHV)·다단계 선점·mnxti Tail-Chaining을 제공하는 ARM NVIC급 실시간 컨트롤러",
     "cat": "RTOS · IPC",
     "vendor": "RISC-V"
   },
@@ -640,7 +640,7 @@
       "AIA"
     ],
     "full": "Advanced Interrupt Architecture",
-    "desc": "멀티코어·가상화 환경을 위한 RISC-V 고급 인터럽트 규격 (실시간 확장 RTIA 등과 병행 발전)",
+    "desc": "MSI(메시지 기반 인터럽트)와 가상화를 지원하는 차세대 RISC-V 인터럽트 아키텍처 (실시간 확장 RTIA 논의 병행)",
     "cat": "RTOS · IPC",
     "vendor": "RISC-V"
   },
@@ -651,9 +651,19 @@
       "E-Trace"
     ],
     "full": "Nexus Trace (IEEE-5001) / Efficient Trace",
-    "desc": "실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행 흐름·WCET를 추적하는 RISC-V 비준 하드웨어 트레이스 양대 표준",
+    "desc": "실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행 흐름·WCET를 추적하는 RISC-V 공식 비침습 하드웨어 트레이스 양대 표준",
     "cat": "RTOS · IPC",
     "vendor": "RISC-V 프로파일링"
+  },
+  {
+    "term": "no_std",
+    "aliases": [
+      "no_std"
+    ],
+    "full": "Rust Core-Only Bare-Metal Mode",
+    "desc": "OS 표준 라이브러리와 힙 할당 없이도 임베디드 펌웨어·모뎀 코어에서 안전하게 실행되는 Embedded Rust 모드",
+    "cat": "RTOS · IPC",
+    "vendor": "Embedded Rust"
   },
   {
     "term": "Embassy / RTIC",
@@ -717,148 +727,15 @@
     "vendor": "ARM / Qualcomm"
   },
   {
-    "term": "PLIC",
+    "term": "DSU / MPAM",
     "aliases": [
-      "PLIC"
+      "DSU",
+      "MPAM"
     ],
-    "full": "Platform-Level Interrupt Controller",
-    "desc": "코어 외부 버스에 부착되는 기본 RISC-V 인터럽트 컨트롤러. MMIO claim 지연·Tail-Chaining 부재로 Hard-RT에 불리",
+    "full": "DynamIQ Shared Unit / Memory System Resource Partitioning & Monitoring",
+    "desc": "ARM Cortex-A 클러스터의 공용 L3 캐시·스누프 제어 유닛(DSU)과 코어/태스크별 L3 캐시 Way 및 메모리 대역폭을 하드웨어로 격리하는 확장 규격(MPAM)",
     "cat": "RTOS · IPC",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "CLIC",
-    "aliases": [
-      "CLIC"
-    ],
-    "full": "Core-Local Interrupt Controller",
-    "desc": "코어 파이프라인에 직결되어 다단계 선점·하드웨어 벡터링(SHV)·Tail-Chaining(mnxti)을 지원하는 실시간 RISC-V 인터럽트 컨트롤러(Smclic)",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V Real-Time"
-  },
-  {
-    "term": "SHV",
-    "aliases": [
-      "SHV"
-    ],
-    "full": "Selective Hardware Vectoring",
-    "desc": "CLIC에서 소프트웨어 분기 없이 하드웨어가 곧장 해당 ISR 벡터 주소로 점프하게 하는 초저지연 기능",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V CLIC"
-  },
-  {
-    "term": "mnxti",
-    "aliases": [
-      "mnxti"
-    ],
-    "full": "Machine Next Interrupt",
-    "desc": "ISR 종료 시 스택 복원 없이 대기 중인 다음 인터럽트로 즉각 연결(Tail-Chaining)하는 CLIC 전용 CSR/메커니즘",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V CLIC"
-  },
-  {
-    "term": "AIA",
-    "aliases": [
-      "AIA"
-    ],
-    "full": "Advanced Interrupt Architecture",
-    "desc": "MSI(메시지 기반 인터럽트)와 가상화를 지원하는 RISC-V 차세대 인터럽트 아키텍처 표준",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "N-Trace / E-Trace",
-    "aliases": [
-      "N-Trace",
-      "E-Trace"
-    ],
-    "full": "Nexus Trace / Efficient Trace",
-    "desc": "실시간 실행을 멈추지 않고 풀스피드로 명령어 흐름을 기록하는 RISC-V 양대 비준 하드웨어 트레이스 표준",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V 디버깅"
-  },
-  {
-    "term": "Embassy / RTIC",
-    "aliases": [
-      "Embassy",
-      "RTIC"
-    ],
-    "full": "Embedded Async / Real-Time Interrupt-driven Concurrency",
-    "desc": "no_std Embedded Rust의 양대 실시간 프레임워크 (Embassy: async/await, RTIC: 컴파일 타임 정적 우선순위·제로 오버헤드)",
-    "cat": "RTOS · IPC",
-    "vendor": "Embedded Rust"
-  },
-  {
-    "term": "CLIC",
-    "aliases": [
-      "CLIC"
-    ],
-    "full": "Core-Local Interrupt Controller",
-    "desc": "RISC-V 코어 파이프라인 내부에 직결되어 하드웨어 벡터링(SHV)과 초저지연 선점을 제공하는 실시간 인터럽트 컨트롤러(Smclic)",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "PLIC",
-    "aliases": [
-      "PLIC"
-    ],
-    "full": "Platform-Level Interrupt Controller",
-    "desc": "RISC-V 코어 외부 시스템 버스에 위치해 MMIO Claim/Complete가 필요한 레거시 플랫폼 인터럽트 컨트롤러 (Tail-Chaining 미지원)",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "AIA",
-    "aliases": [
-      "AIA"
-    ],
-    "full": "Advanced Interrupt Architecture",
-    "desc": "메시지 신호 인터럽트(MSI)와 가상화를 지원하는 차세대 RISC-V 인터럽트 아키텍처 (실시간 확장 RTIA 논의 병행)",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "mnxti",
-    "aliases": [
-      "mnxti"
-    ],
-    "full": "Machine Next Interrupt",
-    "desc": "RISC-V CLIC에서 ISR 종료 시 스택 복원 없이 다음 대기 인터럽트로 즉시 연쇄 점프(Tail-Chaining)하는 특수 CSR/메커니즘",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V CLIC"
-  },
-  {
-    "term": "N-Trace / E-Trace",
-    "aliases": [
-      "N-Trace",
-      "E-Trace"
-    ],
-    "full": "Nexus Trace / Efficient Trace",
-    "desc": "실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행·WCET를 추적하는 RISC-V 공식 비침습 하드웨어 트레이스 표준",
-    "cat": "RTOS · IPC",
-    "vendor": "RISC-V 디버깅"
-  },
-  {
-    "term": "no_std",
-    "aliases": [
-      "no_std"
-    ],
-    "full": "Rust Core-Only Bare-Metal Mode",
-    "desc": "OS 표준 라이브러리 없이 힙 할당 없이도 임베디드 펌웨어·모뎀 코어에서 안전하게 실행되는 Embedded Rust 모드",
-    "cat": "RTOS · IPC",
-    "vendor": "Embedded Rust"
-  },
-  {
-    "term": "RTIC / Embassy",
-    "aliases": [
-      "RTIC",
-      "Embassy"
-    ],
-    "full": "Real-Time Interrupt-driven Concurrency / Embassy",
-    "desc": "RTIC은 컴파일 타임 정적 우선순위 Hard-RT 프레임워크, Embassy는 async/await 기반 경량 비동기 Embedded Rust 프레임워크",
-    "cat": "RTOS · IPC",
-    "vendor": "Embedded Rust"
+    "vendor": "ARM Cortex-A"
   },
   {
     "term": ":---",
@@ -953,5 +830,118 @@
     "desc": "하드웨어 신뢰 기반(RoT) 위에서 양자컴퓨터 공격에도 안전한 양자내성암호(PQC)로 IMEI·통신 키를 보호하는 보안 기술",
     "cat": "MIMO · 보안",
     "vendor": "Exynos 5410 / 보안"
+  },
+  {
+    "term": "ELAA",
+    "aliases": [
+      "ELAA"
+    ],
+    "full": "Extremely Large Aperture Array",
+    "desc": "FR3(7~24GHz) 및 6G 기지국에서 고이득 빔포밍과 근거리(Near-Field) 구면파 공간 다중화를 구현하는 초대형 안테나 배열",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP Rel-19/20 FR3"
+  },
+  {
+    "term": "STxMP",
+    "aliases": [
+      "STxMP"
+    ],
+    "full": "Simultaneous Transmission across Multi-Panel",
+    "desc": "단말의 다중 안테나 패널(예: 2개 패널 × 2Tx)에서 동시에 상향링크를 송신해 UL 처리량과 커버리지를 높이는 기법",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP Rel-18/19 UL"
+  },
+  {
+    "term": "eDMRS",
+    "aliases": [
+      "eDMRS"
+    ],
+    "full": "Enhanced Demodulation Reference Signal",
+    "desc": "Rel-18에서 FD-OCC 길이 4 확장을 통해 최대 24개 직교 DMRS 포트를 지원하는 고밀도 MU-MIMO/8-Layer 기준 신호",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP Rel-18 MIMO"
+  },
+  {
+    "term": "MMSE-IRC",
+    "aliases": [
+      "MMSE-IRC"
+    ],
+    "full": "Minimum Mean Square Error - Interference Rejection Combining",
+    "desc": "간섭 공분산 행렬 역연산($O(N^3)$)으로 인접 셀·레이어 간섭을 억제하는 선형 MIMO 검출기",
+    "cat": "MIMO · 보안",
+    "vendor": "8Rx DL PHY"
+  },
+  {
+    "term": "K-Best SD",
+    "aliases": [
+      "K-Best SD"
+    ],
+    "full": "K-Best Sphere Decoding",
+    "desc": "QR 분해 후 트리 탐색으로 상위 $K$개 후보만 유지해 고상관 채널에서 선형 MMSE 대비 Rank 8 성능을 높이는 비선형 검출기",
+    "cat": "MIMO · 보안",
+    "vendor": "8Rx DL PHY"
+  },
+  {
+    "term": "LBRM",
+    "aliases": [
+      "LBRM"
+    ],
+    "full": "Limited Buffer Rate Matching",
+    "desc": "단말의 HARQ Soft Buffer 크기 한계에 맞춰 코드블록당 저장 비트 수를 제한하는 3GPP 레이트 매칭 규격",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP TS 38.212"
+  },
+  {
+    "term": "SRI",
+    "aliases": [
+      "SRI"
+    ],
+    "full": "SRS Resource Indicator",
+    "desc": "Non-Codebook 기반 UL MIMO에서 기지국이 단말의 프리코딩된 SRS 리소스 조합을 지시하는 DCI 필드",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP UL MIMO"
+  },
+  {
+    "term": "Full-Power UL Mode 1/2",
+    "aliases": [
+      "Full-Power UL Mode 1",
+      "2"
+    ],
+    "full": "Uplink Full Power Transmission Mode 1 / Mode 2",
+    "desc": "Rel-16에 도입된 4Tx UL 최대 출력 보장 규격. 비대칭 PA·비코히런트 단말의 3~6 dB 출력 손실을 방지(s=1)",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP Rel-16 4Tx UL"
+  },
+  {
+    "term": "N1 / N2",
+    "aliases": [
+      "N1",
+      "N2"
+    ],
+    "full": "PDSCH Decoding Time (`N1`) / PUSCH Prep Time (`N2`)",
+    "desc": "N1: PDSCH 수신 후 HARQ-ACK 송신까지 최소 처리 시간, N2: UL Grant 수신 후 PUSCH 송신까지 최소 준비 시간(심볼 단위)",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP TS 38.214"
+  },
+  {
+    "term": "PHR",
+    "aliases": [
+      "PHR"
+    ],
+    "full": "Power Headroom Report",
+    "desc": "단말의 4PA 동시 송신 시 잔여 전력 여유($P_{\\text{CMAX}}$ 대비)를 기지국 MAC 스케줄러에 보고하는 제어 요소(MAC CE)",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP L2 MAC"
+  },
+  {
+    "term": "DPD / CFR",
+    "aliases": [
+      "DPD",
+      "CFR"
+    ],
+    "full": "Digital Pre-Distortion / Crest Factor Reduction",
+    "desc": "4PA 동시 고출력 송신 시 PA 비선형성(ACLR/EVM)을 디지털 역보상(DPD)하고 PAPR을 억제(CFR)하는 송신 신호처리 블록",
+    "cat": "MIMO · 보안",
+    "vendor": "RF / Baseband"
   }
 ]
