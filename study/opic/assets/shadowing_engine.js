@@ -136,6 +136,7 @@
   function stopAllAudio() {
     state.echoRunning = false;
     clearInterval(state.echoTimerId);
+    clearTimeout(state.echoTimerId);
     state.echoTimerId = null;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     var st = document.getElementById("echo-status");
@@ -416,17 +417,66 @@
     return m + ":" + s;
   }
 
+  function cleanForTts(expr) {
+    return (expr || "")
+      .replace(/\([^)]*\)/g, " ")      // remove Korean/parenthetical notes like (육체), (감정)
+      .replace(/[~～]/g, " ")          // remove tilde placeholders
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function splitExpressions(goodStr) {
+    return String(goodStr || "")
+      .split(/\s*\/\s*/)
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+  }
+
+  function speakSequence(exprList) {
+    if (!("speechSynthesis" in window)) {
+      alert("이 브라우저는 Web Speech TTS를 지원하지 않습니다.");
+      return;
+    }
+    stopAllAudio();
+    var cleaned = exprList.map(cleanForTts).filter(Boolean);
+    if (!cleaned.length) return;
+    var idx = 0;
+    function next() {
+      if (idx >= cleaned.length) return;
+      var u = new SpeechSynthesisUtterance(cleaned[idx]);
+      u.lang = "en-US";
+      u.rate = state.ttsRate;
+      var v = pickEnglishVoice();
+      if (v) u.voice = v;
+      idx++;
+      u.onend = function () {
+        if (idx < cleaned.length) {
+          state.echoTimerId = setTimeout(next, 420);
+        }
+      };
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+
   function renderCards() {
     var g = document.getElementById("card-grid");
     if (!g || !state.data) return;
     g.innerHTML = (state.data.cards || []).map(function (c, i) {
+      var exprs = splitExpressions(c.good);
+      var exprBtns = exprs.map(function (ex, ei) {
+        return '<button class="expr-audio-btn" onclick="event.stopPropagation();OpicTrainer.speakCardExpr(' + i + ',' + ei + ')" title="이 표현 발음 듣기">🔊 ' + escapeHtml(ex) + '</button>';
+      }).join("");
+      var allBtn = exprs.length > 1
+        ? '<button class="expr-audio-btn expr-all-btn" onclick="event.stopPropagation();OpicTrainer.speakCardAll(' + i + ')">🔊 전체 순서대로 듣기</button>'
+        : "";
       return '<div class="flip-card" id="fc-' + i + '" onclick="OpicTrainer.flipCard(' + i + ')">' +
-        '<div class="fc-tag">Tap to Reveal AL #' + (i + 1) + '</div>' +
+        '<div class="fc-tag">Tap to Reveal AL #' + (i + 1) + (exprs.length > 1 ? ' · ' + exprs.length + '개 표현' : '') + '</div>' +
         '<div class="fc-bad">' + escapeHtml(c.bad) + '</div>' +
-        '<div class="fc-good">✅ ' + escapeHtml(c.good) + '</div>' +
-        '<div class="fc-note">' + escapeHtml(c.note) +
-          ' <button class="mini-btn" onclick="event.stopPropagation();OpicTrainer.speakRaw(\'' + escapeHtml(c.good.split("/")[0]).replace(/'/g, "\\'") + '\')">🔊</button>' +
-        '</div></div>';
+        '<div class="fc-good">' +
+          '<div class="expr-btn-wrap">' + exprBtns + allBtn + '</div>' +
+        '</div>' +
+        '<div class="fc-note">' + escapeHtml(c.note) + '</div></div>';
     }).join("");
   }
 
@@ -503,7 +553,18 @@
       if (btn) btn.classList.toggle("active", state.showIntonation);
       renderCombo();
     },
-    speakRaw: function (txt) { speakText(txt); },
+    speakRaw: function (txt) { speakText(cleanForTts(txt)); },
+    speakCardExpr: function (cardIdx, exprIdx) {
+      var c = (state.data && state.data.cards) ? state.data.cards[cardIdx] : null;
+      if (!c) return;
+      var exprs = splitExpressions(c.good);
+      if (exprs[exprIdx]) speakText(cleanForTts(exprs[exprIdx]));
+    },
+    speakCardAll: function (cardIdx) {
+      var c = (state.data && state.data.cards) ? state.data.cards[cardIdx] : null;
+      if (!c) return;
+      speakSequence(splitExpressions(c.good));
+    },
     speakQuestion: function () { var c = getCurrentCombo(); if (c) speakText(c.question); },
     speakChunk: function (idx) {
       var c = getCurrentCombo();
