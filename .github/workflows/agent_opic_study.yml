@@ -2,7 +2,7 @@ name: "OPIc YouTube Study & Shadowing Page Agent (IssueOps + MyWiki Sync)"
 
 on:
   issues:
-    types: [opened]
+    types: [opened, reopened]
   workflow_dispatch:
     inputs:
       youtube_url:
@@ -91,10 +91,13 @@ jobs:
           fi
 
       - name: Mirror Obsidian Markdown Note to KIHOKIL/MyWiki
-        if: secrets.MYWIKI_PAT != ''
         env:
           MYWIKI_PAT: ${{ secrets.MYWIKI_PAT }}
         run: |
+          if [ -z "$MYWIKI_PAT" ]; then
+            echo "[INFO] MYWIKI_PAT secret not configured; skipping cloud mirror to MyWiki."
+            exit 0
+          fi
           git clone "https://x-access-token:${MYWIKI_PAT}@github.com/KIHOKIL/MyWiki.git" /tmp/mywiki
           FOLDER=$(python -c "import json; print(json.load(open('/tmp/opic_result.json'))['folder'])")
           python scripts/opic_youtube_agent.py --sync-folder "$FOLDER" --mywiki-root /tmp/mywiki --output-json /tmp/opic_result.json
