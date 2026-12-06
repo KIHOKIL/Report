@@ -161,6 +161,180 @@ window.TECH_GLOSSARY = [
     "vendor": "공통"
   },
   {
+    "term": "RVV",
+    "aliases": [
+      "RVV"
+    ],
+    "full": "RISC-V Vector Extension (v1.0)",
+    "desc": "벡터 레지스터 길이에 독립적인(VLA) RISC-V 공식 벡터 연산 확장. OFDM FFT·MIMO 행렬·복소수 MAC 가속의 표준 기반",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "VLEN",
+    "aliases": [
+      "VLEN"
+    ],
+    "full": "Vector Register Length",
+    "desc": "RVV 하드웨어 구현에서 단일 벡터 레지스터의 비트 폭(128/256/512-bit 등). 바이너리 재컴파일 없이 성능 확장 가능",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V RVV"
+  },
+  {
+    "term": "VCIX",
+    "aliases": [
+      "VCIX"
+    ],
+    "full": "Vector Coprocessor Interface Extension",
+    "desc": "SiFive RISC-V 코어가 외부 전용 가속기(FFT/필터/NPU)를 초저지연으로 직접 제어하기 위한 코프로세서 인터페이스",
+    "cat": "CPU · DSP",
+    "vendor": "SiFive / RISC-V"
+  },
+  {
+    "term": "ACE",
+    "aliases": [
+      "ACE"
+    ],
+    "full": "Andes Custom Extension",
+    "desc": "Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크",
+    "cat": "CPU · DSP",
+    "vendor": "Andes / RISC-V"
+  },
+  {
+    "term": "Zcb / Zcmp / Zcmt",
+    "aliases": [
+      "Zcb",
+      "Zcmp",
+      "Zcmt"
+    ],
+    "full": "RISC-V Code Size Reduction Extensions (`Zce`)",
+    "desc": "16-bit 빈번 연산(Zcb), 함수 Push/Pop 블록(Zcmp), 점프 테이블(Zcmt)로 ARM Thumb-2급 코드 밀도를 달성하는 비준 확장",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "RVV",
+    "aliases": [
+      "RVV"
+    ],
+    "full": "RISC-V Vector Extension",
+    "desc": "벡터 길이에 독립적인(VLA) RISC-V 공식 표준 벡터 확장(v1.0). 5G FFT·MIMO 행렬 연산에 활용",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V / PHY"
+  },
+  {
+    "term": "VLEN",
+    "aliases": [
+      "VLEN"
+    ],
+    "full": "Vector Register Length",
+    "desc": "RVV 벡터 레지스터 1개의 비트 폭(128/256/512-bit 등). 동일 바이너리로 하드웨어 병렬도 확장 가능",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V RVV"
+  },
+  {
+    "term": "VCIX",
+    "aliases": [
+      "VCIX"
+    ],
+    "full": "Vector Coprocessor Interface Extension",
+    "desc": "SiFive RISC-V 코어에서 전용 FFT/필터 HW 가속기를 초저지연으로 제어하는 커스텀 벡터 인터페이스",
+    "cat": "CPU · DSP",
+    "vendor": "SiFive / RISC-V"
+  },
+  {
+    "term": "ACE",
+    "aliases": [
+      "ACE"
+    ],
+    "full": "Andes Custom Extension",
+    "desc": "Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 프레임워크",
+    "cat": "CPU · DSP",
+    "vendor": "Andes / RISC-V"
+  },
+  {
+    "term": "Zcb",
+    "aliases": [
+      "Zcb"
+    ],
+    "full": "Basic Code Size Reduction Extension",
+    "desc": "12개 빈번한 연산을 16-bit 압축 명령어로 제공하는 RISC-V 확장 (RVA23 포함, 평균 0.5~6% 코드 절감)",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "Zcmp",
+    "aliases": [
+      "Zcmp"
+    ],
+    "full": "Push/Pop & Stack Code Size Extension",
+    "desc": "함수 진입·복귀(프롤로그/에필로그)의 다중 레지스터 Push/Pop을 단일 명령어로 압축하는 RISC-V 확장",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "Zcmt",
+    "aliases": [
+      "Zcmt"
+    ],
+    "full": "Table Jump Code Size Extension",
+    "desc": "switch/점프 테이블을 16-bit 인덱스(cm.jt/cm.jalt)로 매핑해 프로토콜 코드 크기를 줄이는 RISC-V 확장",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "RVV",
+    "aliases": [
+      "RVV"
+    ],
+    "full": "RISC-V Vector Extension",
+    "desc": "5G/Pre-6G FFT·MIMO 행렬 연산을 벡터 길이 비종속(VLA) 방식으로 가속하는 RISC-V 공식 벡터 확장 규격(RVV 1.0)",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "VLEN",
+    "aliases": [
+      "VLEN"
+    ],
+    "full": "Vector Register Length",
+    "desc": "RVV 하드웨어 벡터 레지스터의 비트 폭(128~1024-bit). 바이너리 호환성을 깨지 않고 하드웨어 병렬도만 확장 가능",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "VCIX",
+    "aliases": [
+      "VCIX"
+    ],
+    "full": "Vector Coprocessor Interface Xtension",
+    "desc": "SiFive RISC-V 코어에서 모뎀 전용 하드웨어 가속기(FFT/LDPC/필터)를 초저지연으로 직결 제어하는 코프로세서 인터페이스",
+    "cat": "CPU · DSP",
+    "vendor": "SiFive / RISC-V"
+  },
+  {
+    "term": "ACE",
+    "aliases": [
+      "ACE"
+    ],
+    "full": "Andes Custom Extension",
+    "desc": "표준 RISC-V ISA 위에 3GPP 비트 조작·채널 추정 등 도메인 특화 명령어를 추가하는 Andes 커스텀 확장 프레임워크",
+    "cat": "CPU · DSP",
+    "vendor": "Andes / RISC-V"
+  },
+  {
+    "term": "Zcb / Zcmp / Zcmt",
+    "aliases": [
+      "Zcb",
+      "Zcmp",
+      "Zcmt"
+    ],
+    "full": "RISC-V Code-Size Reduction Extensions",
+    "desc": "16-bit 압축 연산(Zcb), 다중 레지스터 push/pop(Zcmp), 점프 테이블(Zcmt)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장",
+    "cat": "CPU · DSP",
+    "vendor": "RISC-V"
+  },
+  {
     "term": ":---",
     "aliases": [
       ":---"
@@ -431,6 +605,69 @@ window.TECH_GLOSSARY = [
     "vendor": "MediaTek"
   },
   {
+    "term": "PLIC",
+    "aliases": [
+      "PLIC"
+    ],
+    "full": "Platform-Level Interrupt Controller",
+    "desc": "RISC-V 시스템 버스에 부착되는 외부 인터럽트 컨트롤러. MMIO claim/complete 지연과 Tail-Chaining 부재로 Hard-RT PHY에는 부적합",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "CLIC",
+    "aliases": [
+      "CLIC"
+    ],
+    "full": "Core-Local Interrupt Controller (`Smclic`)",
+    "desc": "RISC-V 코어 내부에 직결되어 하드웨어 벡터링(SHV)·다단계 선점·mnxti Tail-Chaining을 제공하는 ARM NVIC급 실시간 컨트롤러",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "SHV / mnxti",
+    "aliases": [
+      "SHV",
+      "mnxti"
+    ],
+    "full": "Selective Hardware Vectoring / Machine Next Interrupt",
+    "desc": "CLIC에서 ISR 분기를 하드웨어가 직접 점프(SHV)하고, 종료 시 스택 복원 없이 다음 대기 ISR로 즉시 연결(mnxti)하는 기능",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V CLIC"
+  },
+  {
+    "term": "AIA",
+    "aliases": [
+      "AIA"
+    ],
+    "full": "Advanced Interrupt Architecture",
+    "desc": "멀티코어·가상화 환경을 위한 RISC-V 고급 인터럽트 규격 (실시간 확장 RTIA 등과 병행 발전)",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "N-Trace / E-Trace",
+    "aliases": [
+      "N-Trace",
+      "E-Trace"
+    ],
+    "full": "Nexus Trace (IEEE-5001) / Efficient Trace",
+    "desc": "실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행 흐름·WCET를 추적하는 RISC-V 비준 하드웨어 트레이스 양대 표준",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V 프로파일링"
+  },
+  {
+    "term": "Embassy / RTIC",
+    "aliases": [
+      "Embassy",
+      "RTIC"
+    ],
+    "full": "Embedded Rust Async / Real-Time Interrupt-driven Concurrency",
+    "desc": "no_std 환경에서 메모리 안전성을 보장하며 비동기(Embassy) 또는 컴파일 타임 정적 우선순위 실시간 제어(RTIC)를 구현하는 Rust 프레임워크",
+    "cat": "RTOS · IPC",
+    "vendor": "Embedded Rust"
+  },
+  {
     "term": "DPMAIF",
     "aliases": [
       "DPMAIF"
@@ -479,6 +716,150 @@ window.TECH_GLOSSARY = [
     "desc": "CPU 외에 모뎀·DMA·가속기가 시스템 메모리에 접근할 때 가상 주소를 물리 주소로 변환·격리하는 IOMMU",
     "cat": "RTOS · IPC",
     "vendor": "ARM / Qualcomm"
+  },
+  {
+    "term": "PLIC",
+    "aliases": [
+      "PLIC"
+    ],
+    "full": "Platform-Level Interrupt Controller",
+    "desc": "코어 외부 버스에 부착되는 기본 RISC-V 인터럽트 컨트롤러. MMIO claim 지연·Tail-Chaining 부재로 Hard-RT에 불리",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "CLIC",
+    "aliases": [
+      "CLIC"
+    ],
+    "full": "Core-Local Interrupt Controller",
+    "desc": "코어 파이프라인에 직결되어 다단계 선점·하드웨어 벡터링(SHV)·Tail-Chaining(mnxti)을 지원하는 실시간 RISC-V 인터럽트 컨트롤러(Smclic)",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V Real-Time"
+  },
+  {
+    "term": "SHV",
+    "aliases": [
+      "SHV"
+    ],
+    "full": "Selective Hardware Vectoring",
+    "desc": "CLIC에서 소프트웨어 분기 없이 하드웨어가 곧장 해당 ISR 벡터 주소로 점프하게 하는 초저지연 기능",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V CLIC"
+  },
+  {
+    "term": "mnxti",
+    "aliases": [
+      "mnxti"
+    ],
+    "full": "Machine Next Interrupt",
+    "desc": "ISR 종료 시 스택 복원 없이 대기 중인 다음 인터럽트로 즉각 연결(Tail-Chaining)하는 CLIC 전용 CSR/메커니즘",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V CLIC"
+  },
+  {
+    "term": "AIA",
+    "aliases": [
+      "AIA"
+    ],
+    "full": "Advanced Interrupt Architecture",
+    "desc": "MSI(메시지 기반 인터럽트)와 가상화를 지원하는 RISC-V 차세대 인터럽트 아키텍처 표준",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "N-Trace / E-Trace",
+    "aliases": [
+      "N-Trace",
+      "E-Trace"
+    ],
+    "full": "Nexus Trace / Efficient Trace",
+    "desc": "실시간 실행을 멈추지 않고 풀스피드로 명령어 흐름을 기록하는 RISC-V 양대 비준 하드웨어 트레이스 표준",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V 디버깅"
+  },
+  {
+    "term": "Embassy / RTIC",
+    "aliases": [
+      "Embassy",
+      "RTIC"
+    ],
+    "full": "Embedded Async / Real-Time Interrupt-driven Concurrency",
+    "desc": "no_std Embedded Rust의 양대 실시간 프레임워크 (Embassy: async/await, RTIC: 컴파일 타임 정적 우선순위·제로 오버헤드)",
+    "cat": "RTOS · IPC",
+    "vendor": "Embedded Rust"
+  },
+  {
+    "term": "CLIC",
+    "aliases": [
+      "CLIC"
+    ],
+    "full": "Core-Local Interrupt Controller",
+    "desc": "RISC-V 코어 파이프라인 내부에 직결되어 하드웨어 벡터링(SHV)과 초저지연 선점을 제공하는 실시간 인터럽트 컨트롤러(Smclic)",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "PLIC",
+    "aliases": [
+      "PLIC"
+    ],
+    "full": "Platform-Level Interrupt Controller",
+    "desc": "RISC-V 코어 외부 시스템 버스에 위치해 MMIO Claim/Complete가 필요한 레거시 플랫폼 인터럽트 컨트롤러 (Tail-Chaining 미지원)",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "AIA",
+    "aliases": [
+      "AIA"
+    ],
+    "full": "Advanced Interrupt Architecture",
+    "desc": "메시지 신호 인터럽트(MSI)와 가상화를 지원하는 차세대 RISC-V 인터럽트 아키텍처 (실시간 확장 RTIA 논의 병행)",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V"
+  },
+  {
+    "term": "mnxti",
+    "aliases": [
+      "mnxti"
+    ],
+    "full": "Machine Next Interrupt",
+    "desc": "RISC-V CLIC에서 ISR 종료 시 스택 복원 없이 다음 대기 인터럽트로 즉시 연쇄 점프(Tail-Chaining)하는 특수 CSR/메커니즘",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V CLIC"
+  },
+  {
+    "term": "N-Trace / E-Trace",
+    "aliases": [
+      "N-Trace",
+      "E-Trace"
+    ],
+    "full": "Nexus Trace / Efficient Trace",
+    "desc": "실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행·WCET를 추적하는 RISC-V 공식 비침습 하드웨어 트레이스 표준",
+    "cat": "RTOS · IPC",
+    "vendor": "RISC-V 디버깅"
+  },
+  {
+    "term": "no_std",
+    "aliases": [
+      "no_std"
+    ],
+    "full": "Rust Core-Only Bare-Metal Mode",
+    "desc": "OS 표준 라이브러리 없이 힙 할당 없이도 임베디드 펌웨어·모뎀 코어에서 안전하게 실행되는 Embedded Rust 모드",
+    "cat": "RTOS · IPC",
+    "vendor": "Embedded Rust"
+  },
+  {
+    "term": "RTIC / Embassy",
+    "aliases": [
+      "RTIC",
+      "Embassy"
+    ],
+    "full": "Real-Time Interrupt-driven Concurrency / Embassy",
+    "desc": "RTIC은 컴파일 타임 정적 우선순위 Hard-RT 프레임워크, Embassy는 async/await 기반 경량 비동기 Embedded Rust 프레임워크",
+    "cat": "RTOS · IPC",
+    "vendor": "Embedded Rust"
   },
   {
     "term": ":---",
