@@ -31,10 +31,9 @@ LESSONS_ROOT = OPIC_ROOT / "lessons"
 CATALOG_PATH = OPIC_ROOT / "catalog.json"
 
 GEMINI_MODEL_CANDIDATES = [
-    "gemini-3.8-flash",
     "gemini-3.5-flash",
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
 ]
 
 
@@ -125,16 +124,33 @@ def parse_vtt_to_clean_lines(vtt_text: str) -> List[str]:
 
 
 def fetch_youtube_metadata_and_transcript(video_url: str, video_id: str) -> Dict[str, Any]:
+    watch_url = f"https://www.youtube.com/watch?v={video_id}"
     meta: Dict[str, Any] = {
         "youtube_id": video_id,
         "youtube_url": f"https://youtu.be/{video_id}",
+        "watch_url": watch_url,
         "raw_title": f"OPIc YouTube Lecture ({video_id})",
         "channel": "YouTube",
         "duration": "-",
         "transcript": "",
     }
 
-    # 1. Try yt-dlp for metadata & VTT subtitles
+    # 1. Official YouTube oEmbed API (works reliably from cloud/GitHub Actions IPs!)
+    try:
+        r_oe = requests.get(
+            "https://www.youtube.com/oembed",
+            params={"url": watch_url, "format": "json"},
+            timeout=10,
+        )
+        if r_oe.status_code == 200:
+            oe = r_oe.json()
+            meta["raw_title"] = oe.get("title") or meta["raw_title"]
+            meta["channel"] = oe.get("author_name") or meta["channel"]
+            print(f"[oEmbed] Title='{meta['raw_title']}' | Channel='{meta['channel']}'", flush=True)
+    except Exception as e:
+        print(f"[WARN] oEmbed check failed: {e}", flush=True)
+
+    # 2. Optional yt-dlp metadata/subtitles (great on residential IP; may be skipped on datacenter IP)
     try:
         import yt_dlp
         with tempfile.TemporaryDirectory() as tmpd:
@@ -149,7 +165,7 @@ def fetch_youtube_metadata_and_transcript(video_url: str, video_id: str) -> Dict
                 "no_warnings": True,
             }
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                info = ydl.extract_info(video_url, download=True)
+                info = ydl.extract_info(watch_url, download=True)
                 meta["raw_title"] = info.get("title") or meta["raw_title"]
                 meta["channel"] = info.get("channel") or info.get("uploader") or meta["channel"]
                 meta["duration"] = info.get("duration_string") or str(info.get("duration") or "-")
@@ -160,34 +176,30 @@ def fetch_youtube_metadata_and_transcript(video_url: str, video_id: str) -> Dict
                 meta["transcript"] = "\n".join(clean_lines)
                 print(f"[yt-dlp] Extracted {len(clean_lines)} transcript lines from {chosen.name}", flush=True)
     except Exception as e:
-        print(f"[WARN] yt-dlp extraction partial/failed: {e}", flush=True)
-
-    # 2. Fallback: youtube-transcript-api if transcript empty
-    if not meta["transcript"]:
-        try:
-            from youtube_transcript_api import YouTubeTranscriptApi
-            api = YouTubeTranscriptApi()
-            fetched = api.fetch(video_id, languages=["ko", "en"])
-            lines = []
-            for item in fetched:
-                sec = int(getattr(item, "start", 0))
-                txt = getattr(item, "text", "").replace("\n", " ").strip()
-                mm, ss = divmod(sec, 60)
-                if txt:
-                    lines.append(f"[{mm:02d}:{ss:02d}] {txt}")
-            meta["transcript"] = "\n".join(lines)
-            print(f"[youtube-transcript-api] Extracted {len(lines)} lines", flush=True)
-        except Exception as e:
-            print(f"[WARN] youtube-transcript-api fallback failed: {e}", flush=True)
+        print(f"[INFO] yt-dlp skipped/blocked on this IP (will use Gemini direct YouTube multimodal): {str(e)[:140]}", flush=True)
 
     return meta
 
 
-def call_gemini_rest_json(api_key: str, prompt_text: str) -> Dict[str, Any]:
+def call_gemini_rest_json(
+    api_key: str,
+    prompt_text: str,
+    youtube_watch_url: str = "",
+) -> Dict[str, Any]:
+    """
+    Calls Gemini REST API directly.
+    When `youtube_watch_url` is supplied, uses Google's official multimodal `file_data.file_uri`
+    so Gemini watches/listens to the actual YouTube video directly without datacenter IP blocks!
+    """
+    parts: List[Dict[str, Any]] = []
+    if youtube_watch_url:
+        parts.append({"file_data": {"file_uri": youtube_watch_url}})
+    parts.append({"text": prompt_text})
+
     payload = {
-        "contents": [{"parts": [{"text": prompt_text}]}],
+        "contents": [{"parts": parts}],
         "generationConfig": {
-            "temperature": 0.25,
+            "temperature": 0.2,
             "responseMimeType": "application/json",
         },
     }
@@ -200,17 +212,19 @@ def call_gemini_rest_json(api_key: str, prompt_text: str) -> Dict[str, Any]:
         if r_list.status_code == 200:
             for m in r_list.json().get("models", []):
                 mn = m.get("name", "").replace("models/", "")
-                if "gemini" in mn and "flash" in mn and mn not in candidates:
+                if "gemini" in mn and "flash" in mn and "2.5" not in mn and "2.0" not in mn and mn not in candidates:
                     candidates.append(mn)
     except Exception as e:
         print(f"[WARN] Model discovery skipped: {e}", flush=True)
 
+    timeout_sec = 180 if youtube_watch_url else 60
     last_err = ""
     for model_name in candidates:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
         try:
-            print(f"[Gemini REST] Calling {model_name} (timeout=45s)...", flush=True)
-            resp = requests.post(url, json=payload, timeout=45)
+            mode = "YouTube Multimodal" if youtube_watch_url else "Text Transcript"
+            print(f"[Gemini REST] Calling {model_name} ({mode}, timeout={timeout_sec}s)...", flush=True)
+            resp = requests.post(url, json=payload, timeout=timeout_sec)
             if resp.status_code != 200:
                 last_err = f"HTTP {resp.status_code}: {resp.text[:220]}"
                 print(f"[WARN] {model_name} failed: {last_err}", flush=True)
@@ -226,67 +240,70 @@ def call_gemini_rest_json(api_key: str, prompt_text: str) -> Dict[str, Any]:
             if si != -1 and ei != -1:
                 raw_text = raw_text[si : ei + 1]
             data = json.loads(raw_text)
-            print(f"[Gemini REST] Success with {model_name}!", flush=True)
+            print(f"[Gemini REST] Success with {model_name} ({mode})!", flush=True)
             return data
         except Exception as e:
             last_err = str(e)
             print(f"[WARN] {model_name} exception: {e}", flush=True)
 
-    raise RuntimeError(f"All Gemini REST models failed: {last_err}")
+    raise RuntimeError(f"All Gemini REST models failed ({'multimodal' if youtube_watch_url else 'text'}): {last_err}")
 
 
 def synthesize_opic_lesson_data(meta: Dict[str, Any], user_note: str = "") -> Dict[str, Any]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    transcript = meta.get("transcript", "")
-    # Keep up to 55,000 chars of transcript for rich AL extraction
-    transcript_excerpt = transcript[:55000] if transcript else "(자막 미확보 — 영상 제목과 주제 기반으로 실전 AL/IH 3단 콤보 및 쉐도잉 자료 생성)"
-
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY environment variable is required for YouTube synthesis.")
 
+    transcript = meta.get("transcript", "").strip()
+    watch_url = meta.get("watch_url") or f"https://www.youtube.com/watch?v={meta['youtube_id']}"
+
+    transcript_section = (
+        f"\n[보조 자막 텍스트]\n{transcript[:45000]}\n"
+        if transcript
+        else "\n[안내] 첨부된 YouTube 영상의 음성과 화면 슬라이드를 직접 시청·청취하여 실제 강의 내용만 정확히 정리하세요. 영상에 없는 가짜 주제를 절대 지어내지 마세요!\n"
+    )
+
     prompt = f"""당신은 OPIc(오픽) AL/IH 최고 전문 튜터이자 영어 쉐도잉 커리큘럼 설계자입니다.
-아래 유튜브 OPIc 강의 메타데이터와 자막 전문을 꼼꼼히 분석하여, 학습자가 웹앱에서 바로 **원어민 TTS 섀도잉 · 에코 반복 · 녹음 A/B 비교 · STT 발음 채점 · 플래시카드 · 퀴즈**를 훈련할 수 있는 고밀도 JSON 데이터를 생성하세요.
+첨부된 YouTube OPIc 강의 영상의 실제 내용(강사 설명, 기출 질문, 모범 답변, 화면 슬라이드 표현, 발음·억양 팁, 감점 주의사항)을 빠짐없이 분석하여, 학습자가 웹앱에서 바로 **원어민 TTS 섀도잉 · 에코 반복 · 녹음 A/B 비교 · STT 발음 채점 · 플래시카드 · 퀴즈**를 훈련할 수 있는 고밀도 JSON 데이터를 생성하세요.
 
 [영상 메타데이터]
-- 제목: {meta['raw_title']}
+- 공식 제목: {meta['raw_title']}
 - 채널: {meta['channel']}
 - 길이: {meta['duration']}
 - URL: {meta['youtube_url']}
 - 사용자 추가 요청: {user_note or '없음'}
-
-[자막 전문]
-{transcript_excerpt}
-
-[작성 규칙]
-1. `combos`: 강의에서 다룬 기출 질문(최소 1개, 3단 콤보면 3개)을 각각 `chunks` 3~4개 문단으로 나누어 자연스러운 AL/IH 원어민 영어 스크립트로 정리하세요.
-   - `en` 문장 안의 핵심 AL 표현은 `[대괄호]`로 감싸고 (예: `[incredibly relaxing]`), 호흡을 끊어 읽을 곳에 ` / `를 1~2군데 넣어 섀도잉하기 좋게 만드세요.
-   - 자막에 나온 타임스탬프가 있으면 `yt_start`(초 단위 정수)를 기록하세요.
-2. `cards`: 강의에서 다룬 콩글리시/반복표현 → AL 업그레이드 핵심 표현 8~16개.
-3. `pronunciations`: 강의에서 강조한 발음/억양 주의 단어 3~5개 (`word`, `ipa`, `tip`).
-4. `quiz`: 불규칙 과거동사, 핵심 표현, 고득점 전략 자가점검 객관식 4~5문항 (`ans`는 0-based index).
-5. `penalties`: 강의에서 강조한 감점 회피 법칙 / 핵심 체크리스트 5~7개.
-6. `slug_en`: 영문 소문자 하이픈 슬러그 (예: `free-time-al-jihye`).
+{transcript_section}
+[엄격 작성 규칙]
+1. 반드시 **실제 영상에서 다룬 정확한 주제·강사명·기출 콤보·표현**만 정리하세요!
+2. `combos`: 영상에서 다룬 기출 질문(3단 콤보면 3개, 2문제면 2개)을 각각 `chunks` 3~4개 문단으로 나누어 영상 속 강사의 핵심 표현이 녹아든 AL/IH 모범 영어 스크립트로 정리하세요.
+   - `en` 문장 안의 핵심 AL 표현은 `[대괄호]`로 감싸고 (예: `[pay close attention to]`), 호흡을 끊어 읽을 곳에 ` / `를 1~2군데 넣어 섀도잉하기 좋게 만드세요.
+   - 영상에서 해당 문제가 시작되는 대략적인 초 단위 시간(`yt_start`, 정수)을 기록하세요.
+3. `cards`: 영상에서 강사가 다룬 콩글리시/단조 표현 → AL 원어민 업그레이드 표현 10~16개. (표현이 여러 개면 `/`로 구분 — 예: `get some rest / take a break`)
+4. `pronunciations`: 영상에서 강조한 발음/억양 주의 단어 3~5개 (`word`, `ipa`, `tip`).
+5. `quiz`: 영상 속 핵심 표현·시제·전략 자가점검 객관식 4~5문항 (`ans`는 0-based index).
+6. `penalties`: 영상에서 강사가 강조한 감점 회피 법칙 / 핵심 체크리스트 5~7개.
+7. `slug_en`: 실제 주제와 강사명이 드러나는 영문 소문자 하이픈 슬러그 (예: `fashion-al-jihye`).
 
 반드시 아래 JSON 스키마로만 응답하세요:
 {{
   "slug_en": "topic-al-instructor",
-  "title": "오픽 '주제명' 완벽 대비! AL 실전 공략",
-  "topic": "주제명 (예: 자유시간 / Free Time)",
+  "title": "오픽 '실제주제' 완벽 대비! AL 실전 공략",
+  "topic": "실제주제 (예: 패션 / Fashion)",
   "instructor": "강사명 (예: 해커스 임지혜)",
   "target_level": "IH ~ AL",
   "duration": "{meta['duration']}",
-  "summary": "강의 핵심 요약 2문장",
+  "summary": "실제 영상 내용 기반 핵심 요약 2문장",
   "combos": [
     {{
       "id": "q1",
       "short_tab": "Q1. 묘사",
       "badge": "Q1 · 묘사 (현재 시제)",
-      "yt_start": 98,
-      "question": "English interview question by Eva",
-      "tip": "이 문제의 핵심 평가 포인트와 한국어 공략 팁",
+      "yt_start": 60,
+      "question": "Actual interview question from the video",
+      "tip": "영상 속 강사의 핵심 평가 포인트와 한국어 공략 팁",
       "chunks": [
         {{
-          "label": "도입 · 필러",
+          "label": "도입 · 핵심 답변",
           "en": "Natural English chunk with [key AL expression] / and pause marker.",
           "ko": "자연스러운 한글 해석"
         }}
@@ -294,10 +311,10 @@ def synthesize_opic_lesson_data(meta: Dict[str, Any], user_note: str = "") -> Di
     }}
   ],
   "cards": [
-    {{"bad": "피해야 할 콩글리시/단조 표현", "good": "AL 원어민 업그레이드 표현", "note": "활용 팁"}}
+    {{"bad": "피해야 할 콩글리시/단조 표현", "good": "AL 표현 1 / AL 표현 2", "note": "활용 팁"}}
   ],
   "pronunciations": [
-    {{"word": "especially", "ipa": "[ɪˈspeʃəli]", "tip": "발음 주의 팁"}}
+    {{"word": "word", "ipa": "[ipa]", "tip": "발음 주의 팁"}}
   ],
   "quiz": [
     {{"q": "1. 질문", "opts": ["보기1", "보기2", "보기3", "보기4"], "ans": 1, "exp": "정답 해설"}}
@@ -307,7 +324,19 @@ def synthesize_opic_lesson_data(meta: Dict[str, Any], user_note: str = "") -> Di
   ]
 }}"""
 
-    data = call_gemini_rest_json(api_key, prompt)
+    # Primary: Official Gemini YouTube URL direct multimodal watching (immune to datacenter IP blocks!)
+    try:
+        data = call_gemini_rest_json(api_key, prompt, youtube_watch_url=watch_url)
+    except Exception as e:
+        print(f"[WARN] Gemini direct YouTube multimodal failed: {e}", flush=True)
+        if not transcript:
+            raise RuntimeError(
+                f"Both Gemini direct YouTube multimodal AND transcript extraction failed for {watch_url}. "
+                "Aborting to prevent hallucinated content!"
+            ) from e
+        print("[Fallback] Falling back to extracted transcript text...", flush=True)
+        data = call_gemini_rest_json(api_key, prompt, youtube_watch_url="")
+
     data["youtube_id"] = meta["youtube_id"]
     data["youtube_url"] = meta["youtube_url"]
     data["raw_title"] = meta["raw_title"]
