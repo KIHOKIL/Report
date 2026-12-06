@@ -1,4 +1,8 @@
-# Sensitive raw interview files (Strictly Local Only)
+# Sensitive raw interview & internal engineering files (Strictly Local Only — NEVER upload to GitHub)
+_local_only/
+**/internal_only/
+*_internal.*
+*.internal.*
 **/*.xlsx
 **/*.xls
 **/*.csv
