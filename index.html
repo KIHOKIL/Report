@@ -139,6 +139,7 @@
   .pill.culture { background: #fee2e2; color: #b91c1c; }
   .pill.ai { background: #e0e7ff; color: #4338ca; }
   .pill.finance { background: #dcfce7; color: #15803d; }
+  .pill.study { background: #eef2ff; color: #2e5bff; }
   .card h2 {
     font-size: 18px;
     font-weight: 700;
@@ -237,8 +238,40 @@
 </header>
 
 <main>
+  <!-- Study Section (OPIc & Self-Development) -->
   <div class="section-title">
-    <span>전체 리포트 목록</span>
+    <span>🎓 Study &amp; Speaking Lab</span>
+    <span style="font-size:13px;font-weight:500;color:var(--muted)">YouTube IssueOps 자동 연동 · HTTPS 강화 쉐도잉</span>
+  </div>
+
+  <div class="grid" style="margin-bottom:48px;">
+    <!-- Active Study Hub: OPIc -->
+    <div class="card" style="border-color:rgba(46,91,255,0.28);">
+      <div>
+        <div class="card-meta">
+          <span class="pill study">Study / OPIc AL·IH</span>
+          <span style="font-size:12px;color:var(--muted)">2026-12-06</span>
+          <span class="badge" style="margin-left:auto;background:#eef2ff;color:#2e5bff;border-color:rgba(46,91,255,0.25)">IssueOps Auto</span>
+        </div>
+        <h2>🎙️ OPIc 강의 정리 &amp; 강화 쉐도잉 랩</h2>
+        <p>유튜브 OPIc 강의를 모바일 GitHub Issue에 링크만 올려 자동 정리하고, <strong>원어민 TTS · 에코 반복 · 마이크 녹음 A/B 비교 · AI 실시간 발음 채점(STT) · Blur 암기 모드</strong>로 바로 쉐도잉하는 개인 학습 허브.</p>
+
+        <div class="card-stats">
+          <div class="stat-item"><div class="stat-val" id="opic-lesson-count">2강</div><div class="stat-lbl">등록 강의</div></div>
+          <div class="stat-item"><div class="stat-val" id="opic-combo-count">4개</div><div class="stat-lbl">실전 콤보</div></div>
+          <div class="stat-item"><div class="stat-val">6종</div><div class="stat-lbl">쉐도잉 기능</div></div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <a href="study/opic/" class="btn btn-primary" style="background:#2e5bff;">🎙️ OPIc 학습 허브 열기</a>
+        <a href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank" class="btn btn-sub">+ YouTube 추가</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>📊 전체 리포트 목록</span>
     <span style="font-size:13px;font-weight:500;color:var(--muted)">1개 활성 리포트</span>
   </div>
 

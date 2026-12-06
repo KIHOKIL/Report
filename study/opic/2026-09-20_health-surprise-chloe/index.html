@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오픽 &#x27;건강(Health)&#x27; 돌발주제 Healthy Person 묘사 총정리 — OPIc Shadowing Trainer</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/shadowing_theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-bar">
+    <a class="nav-brand" href="../index.html"><span class="nav-dot"></span> OPIc Study Hub</a>
+    <div class="nav-links">
+      <a href="../../..">📚 Report Hub</a>
+      <a href="../index.html">🎙️ 전체 OPIc 강의</a>
+      <a href="https://www.youtube.com/watch?v=IKZowWrcaog" target="_blank">🎬 원본 YouTube ↗</a>
+      <a href="notes.md" target="_blank">📄 마크다운 노트</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">해커스 클로이 (Chloe) · 건강 (Health · 돌발) · IH ~ AL (24:00)</div>
+      <h1>오픽 &#x27;건강(Health)&#x27; 돌발주제 Healthy Person 묘사 총정리</h1>
+      <p class="hero-sub">건강(Health) 돌발 세트의 핵심인 &#x27;Healthy Person&#x27; 인물 묘사 유형을 MBC 프레임워크(Main-Body-Conclusion), 10대 필수 체형 어휘, Fact+Feeling 고득점 화법으로 완벽 정리한 실전 특강.</p>
+      <div class="hero-actions">
+        <a class="btn-pill primary" href="#trainer">🎙️ 쉐도잉 바로 시작</a>
+        <a class="btn-pill" href="https://www.youtube.com/watch?v=IKZowWrcaog" target="_blank">🎬 원본 영상 보기 ↗</a>
+        <a class="btn-pill" href="../index.html">← 강의 목록</a>
+      </div>
+    </div>
+    <div class="stats-panel">
+      <div class="stat-box"><div class="stat-val">1</div><div class="stat-lbl">실전 콤보 스크립트</div></div>
+      <div class="stat-box"><div class="stat-val">8</div><div class="stat-lbl">AL 치환 플래시카드</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-reps">0회</div><div class="stat-lbl">내 누적 쉐도잉</div></div>
+      <div class="stat-box"><div class="stat-val">IH ~ AL</div><div class="stat-lbl">목표 레벨</div></div>
+    </div>
+  </header>
+
+  <!-- Enhanced Shadowing Control Toolbar -->
+  <div class="toolbar" id="trainer">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>⏱️ 타이머:</strong>
+        <span class="timer-display" id="timer">01:15</span>
+        <button class="primary" onclick="OpicTrainer.startTimer()">시작</button>
+        <button onclick="OpicTrainer.pauseTimer()">일시정지</button>
+        <button onclick="OpicTrainer.resetTimer(75)">IH 75초</button>
+        <button onclick="OpicTrainer.resetTimer(95)">AL 95초</button>
+      </div>
+      <div class="btn-group">
+        <strong>🔊 속도:</strong>
+        <button data-rate="0.75" onclick="OpicTrainer.setRate(0.75)">0.75x</button>
+        <button data-rate="0.95" class="active" onclick="OpicTrainer.setRate(0.95)">0.95x</button>
+        <button data-rate="1.05" onclick="OpicTrainer.setRate(1.05)">1.05x</button>
+        <button data-rate="1.15" onclick="OpicTrainer.setRate(1.15)">1.15x</button>
+        <button onclick="OpicTrainer.stopAllAudio()">⏹ 정지</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>🧠 암기 모드:</strong>
+        <button data-blur="full" class="active" onclick="OpicTrainer.setBlurMode('full')">전체 보기</button>
+        <button data-blur="keywords" onclick="OpicTrainer.setBlurMode('keywords')">키워드만 보기 (클릭 확인)</button>
+        <button data-blur="blind" onclick="OpicTrainer.setBlurMode('blind')">🙈 Blind (한글만 보고 말하기)</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-into" class="active" onclick="OpicTrainer.toggleIntonation()">↘/↗ 억양·청크 표시</button>
+        <button id="btn-ko" onclick="OpicTrainer.toggleKo()">한글 숨기기</button>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="timer-bar"></div></div>
+  </div>
+
+  <!-- Live Echo Gap Status Banner -->
+  <div class="echo-banner" id="echo-status">
+    <span id="echo-text">🔊 에코 쉐도잉 진행 중...</span>
+    <button onclick="OpicTrainer.stopAllAudio()" style="background:#ef4444;color:#fff;border:none;">⏹ 에코 중지</button>
+  </div>
+
+  <!-- Section 1: 3-Combo Shadowing Scripts -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>1. 실전 콤보 스크립트 · 6대 강화 쉐도잉</h2>
+      <div class="btn-group" id="combo-tabs"></div>
+    </div>
+    <div id="combo-container"></div>
+  </section>
+
+  <!-- Section 2: Flashcards & Pronunciation -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>2. 콩글리시 ➔ AL 업그레이드 플래시카드</h2>
+      <div class="btn-group">
+        <button onclick="OpicTrainer.flipAll(true)">전체 정답 보기</button>
+        <button onclick="OpicTrainer.flipAll(false)">전체 가리기</button>
+      </div>
+    </div>
+    <div class="card-grid" id="card-grid"></div>
+    <h3 style="margin:24px 0 8px;font-size:16px;font-weight:600;">⚠️ 원어민 채점관 주의 발음 (클릭해 듣기)</h3>
+    <div class="pron-grid" id="pron-grid"></div>
+  </section>
+
+  <!-- Section 3: Quiz -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>3. 핵심 표현 & 시제 자가 점검 퀴즈</h2>
+      <span id="quiz-score" style="font-size:13px;color:var(--muted);">풀이 대기 중</span>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- Section 4: Checklist -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>4. 감점 회피 & 녹음 자가진단 체크리스트</h2>
+      <span style="font-size:13px;color:var(--muted);">🎙️ 녹음 후 내 목소리를 들으며 체크하세요</span>
+    </div>
+    <ul class="pen-list" id="pen-list"></ul>
+  </section>
+
+  <footer class="closing">
+    <div>
+      <h3>다른 OPIc 유튜브 강의도 바로 추가하고 싶으신가요?</h3>
+      <p>스마트폰 GitHub 앱에서 <code>[OPIc]</code> 이슈에 유튜브 링크만 붙여넣으면 1분 만에 이 쉐도잉 페이지가 자동 생성됩니다.</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 유튜브 강의 등록</a>
+      <a class="btn-pill" href="../index.html" style="background:transparent;color:#fcfcfd;border-color:#3f3f46;">OPIc 허브로</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../shared/shadowing_engine.js"></script>
+<script>
+var LESSON_DATA = {"slug_en": "health-surprise-chloe", "youtube_id": "IKZowWrcaog", "youtube_url": "https://www.youtube.com/watch?v=IKZowWrcaog", "raw_title": "오픽 건강 돌발 주제에서 무조건 써먹는 표현 & 답변 구조 총정리 | 해커스 클로이", "channel": "토익스피킹·오픽 해커스TV", "title": "오픽 '건강(Health)' 돌발주제 Healthy Person 묘사 총정리", "topic": "건강 (Health · 돌발)", "instructor": "해커스 클로이 (Chloe)", "target_level": "IH ~ AL", "duration": "24:00", "created": "2026-09-20", "summary": "건강(Health) 돌발 세트의 핵심인 'Healthy Person' 인물 묘사 유형을 MBC 프레임워크(Main-Body-Conclusion), 10대 필수 체형 어휘, Fact+Feeling 고득점 화법으로 완벽 정리한 실전 특강.", "combos": [{"id": "q1", "short_tab": "Q1. 건강한 사람 묘사", "badge": "Q1 · 인물 묘사 (현재 시제 · MBC 구조)", "yt_start": 0, "question": "Tell me about a healthy person you know. What does he or she look like? What kinds of food does this person usually eat? Please give me as many details as possible.", "tip": "에바 질문을 반드시 2번 들으세요! 1회차: '인물 묘사 유형' 파악 → 2회차: MBC(M: 이름 Joy → B: 체형/식습관/운동 3덩어리 → C: 마무리) 뼈대 구상! Fact 뒤에 반드시 Feeling을 붙이면 IH/AL 직행.", "chunks": [{"label": "M (Main Idea) · 대상 제시", "en": "Um... I have quite a lot of friends, / but you know, Joy is [one of the healthiest people I've ever known].", "ko": "음... 제가 친구가 꽤 많은 편인데, 조이는 제가 아는 사람 중 가장 건강한 사람 중 한 명이에요."}, {"label": "B1 · 체형 & 외모 (Fact + Feeling)", "en": "You know, she has a pretty [ideal body shape]. / She's [lean and muscular], you know. / Honestly, I'm so jealous of how [fit and athletic] she looks!", "ko": "그녀는 정말 이상적인 체형을 갖고 있어요. 군살 없이 탄탄한 근육질이거든요. 솔직히 그렇게 건강하고 탄탄해 보이는 게 너무 부러워요!"}, {"label": "B2 · 식습관 (건강식 루틴)", "en": "When it comes to food, she [pays close attention to her diet]. / She usually eats [fresh green salads] and [chicken breast] almost every day, / and she tries to [avoid junk food and sugary drinks].", "ko": "음식에 있어서 그녀는 식단을 아주 철저히 신경 써요. 거의 매일 신선한 그린 샐러드와 닭가슴살을 먹고, 정크푸드나 단 음료는 피하려고 노력해요."}, {"label": "B3 & C · 운동 습관 & 결론", "en": "On top of that, no matter how busy she gets, / she [never skips the gym] and [works out for at least an hour every day]. / So anyway, she's [definitely the healthiest friend] I know, / and she actually inspires me to [stay in shape], too.", "ko": "게다가 아무리 바빠도 헬스장을 절대 빠지지 않고 매일 최소 한 시간씩 운동해요. 어쨌든 그녀는 단연 내가 아는 가장 건강한 친구이고, 저도 몸매를 관리하고 싶게 자극을 줘요."}]}], "cards": [{"bad": "thin (단순/빈약)", "good": "lean and muscular / slender / slim", "note": "군살 없고 탄탄한 건강미는 lean!"}, {"bad": "fat (무례/단순)", "good": "chubby (통통) / overweight (과체중)", "note": "과거 비교: I used to be chubby"}, {"bad": "good body (콩글리시)", "good": "ideal body shape / fit and athletic", "note": "건강하게 탄탄한 체형"}, {"bad": "strong body", "good": "stocky (다부진) / muscular (근육질)", "note": "발음 주의: muscular [mʌ́skjulər]"}, {"bad": "very thin (부정 주의)", "good": "skinny (앙상하게 마른 — 부정 뉘앙스 주의)", "note": "칭찬할 땐 slim / slender / lean 사용"}, {"bad": "she always goes to gym", "good": "she never skips the gym / works out regularly", "note": "습관 강조 표현"}, {"bad": "eat healthy food", "good": "pay close attention to her diet / eat clean", "note": "식단 관리 AL 표현"}, {"bad": "keep healthy", "good": "stay fit / stay in shape", "note": "건강 유지 마무리 치트키"}], "pronunciations": [{"word": "muscular", "ipa": "[ˈmʌskjələr]", "tip": "강세는 첫 음절 mus! 머스큘러"}, {"word": "athletic", "ipa": "[æθˈletɪk]", "tip": "th [θ] 혀 살짝 물고 강세는 le! 애슬레틱"}, {"word": "lean", "ipa": "[liːn]", "tip": "장모음 [iː] — 군살 없고 탄탄한 최고의 찬사"}], "quiz": [{"q": "1. 클로이 쌤의 2회 청취 전략에서 1회차에 파악해야 할 것은?", "opts": ["모든 세부 단어 받아쓰기", "질문의 유형(묘사/비교/경험) 신속 파악", "결론 문장 암기", "단어 발음 검색"], "ans": 1, "exp": "1회차에 '인물 묘사 유형'을 파악하고, 2회차에 MBC 뼈대를 구상합니다."}, {"q": "2. '군살 없이 탄탄한 건강미'를 표현하는 최고의 형용사는?", "opts": ["skinny", "lean", "fat", "weak"], "ans": 1, "exp": "skinny는 앙상하게 마른 부정 뉘앙스, lean은 군살 없고 탄탄한 최고의 건강미 표현입니다."}, {"q": "3. IH/AL 고득점을 위해 모든 사실(Fact) 문장 뒤에 덧붙이면 좋은 요소는?", "opts": ["명사 10개 나열", "Feeling (감정·느낌·개인 반응)", "어려운 문어체 접속사", "질문 그대로 반복"], "ans": 1, "exp": "Fact + Feeling 화법이 답변에 생동감과 원어민 자연스러움을 더해줍니다."}], "penalties": ["리플레이(Replay) 버튼 아끼지 말고 반드시 2회 청취하기 (1회: 유형 파악 / 2회: MBC 키워드 구상)", "단순 형용사(thin, fat, good body) 대신 10대 체형 어휘(lean, muscular, fit, athletic, slender) 활용", "단순 사실 나열(Fact)로 끝내지 말고 반드시 개인적 느낌(Feeling: Honestly, I'm so jealous...) 붙이기", "인물 묘사는 일반적 사실이므로 반드시 현재 시제(Present Tense) 일관 유지"]};
+OpicTrainer.init(LESSON_DATA, "2026-09-20_health-surprise-chloe");
+</script>
+</body>
+</html>

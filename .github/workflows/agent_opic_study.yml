@@ -1,0 +1,123 @@
+name: "OPIc YouTube Study & Shadowing Page Agent (IssueOps)"
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      youtube_url:
+        description: "YouTube OPIc lecture URL (e.g. https://youtu.be/...)"
+        required: true
+      note:
+        description: "Optional focus note"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: opic-study-agent
+  cancel-in-progress: false
+
+jobs:
+  build-opic-lesson:
+    runs-on: ubuntu-latest
+    # Owner-Only Security Guard for Public Repo!
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.issue.user.login == 'KIHOKIL' &&
+        (
+          startsWith(github.event.issue.title, '[OPIc]') ||
+          startsWith(github.event.issue.title, '[opic]') ||
+          startsWith(github.event.issue.title, '[오픽]') ||
+          contains(github.event.issue.labels.*.name, 'opic')
+        )
+      )
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests yt-dlp youtube-transcript-api
+
+      - name: Run OPIc YouTube Study Agent
+        id: opic_agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title || '[OPIc] Manual Dispatch' }}
+          ISSUE_BODY: ${{ github.event.issue.body || '' }}
+          EVENT_ACTOR: ${{ github.actor }}
+          INPUT_URL: ${{ github.event.inputs.youtube_url || '' }}
+          INPUT_NOTE: ${{ github.event.inputs.note || '' }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          cmd = [
+              sys.executable, "scripts/opic_youtube_agent.py",
+              "--title", os.environ.get("ISSUE_TITLE", "[OPIc]"),
+              "--body", os.environ.get("ISSUE_BODY", "") + "\n" + os.environ.get("INPUT_NOTE", ""),
+              "--actor", os.environ.get("EVENT_ACTOR", ""),
+              "--output-json", "/tmp/opic_result.json",
+          ]
+          if os.environ.get("INPUT_URL"):
+              cmd.extend(["--url", os.environ["INPUT_URL"]])
+          subprocess.run(cmd, check=True)
+          PY
+
+      - name: Commit and Push Generated OPIc Shadowing Page
+        run: |
+          git config user.name "KIHOKIL"
+          git config user.email "129119428+KIHOKIL@users.noreply.github.com"
+          git add study/opic index.html
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "feat(study-opic): auto-generate OPIc shadowing page from Issue #${{ github.event.issue.number || 'dispatch' }}"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Comment GitHub Pages URL & Close Issue
+        if: github.event_name == 'issues' && success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let res = { title: 'OPIc 강의', pages_url: 'https://kihokil.github.io/Report/study/opic/', hub_url: 'https://kihokil.github.io/Report/study/opic/' };
+            if (fs.existsSync('/tmp/opic_result.json')) {
+              res = JSON.parse(fs.readFileSync('/tmp/opic_result.json', 'utf8'));
+            }
+            const body = [
+              `🎙️ **OPIc 강의 정리 및 강화 쉐도잉 웹페이지가 자동 생성되었습니다!**`,
+              ``,
+              `- **강의명:** ${res.title}`,
+              `- **🚀 쉐도잉 연습 바로가기 (GitHub Pages):** ${res.pages_url}`,
+              `- **📚 OPIc Study Hub 전체 목록:** ${res.hub_url}`,
+              ``,
+              `> ⏱️ *GitHub Pages 반영까지 약 30~60초 소요됩니다. 스마트폰 브라우저에서 위 링크를 열면 TTS · 에코 반복 · 마이크 녹음 A/B 비교 · AI 발음 채점(STT)을 바로 사용하실 수 있습니다.*`
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
