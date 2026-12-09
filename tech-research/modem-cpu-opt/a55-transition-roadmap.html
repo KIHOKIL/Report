@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report #B3 — 8×Cortex-A55 (PHY 5+3 · L3 Partitioning) 진단 · MSP/MVP 전환 전략 &amp; 4대 정량 Audit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/glossary_widget.css">
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface2: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --muted: #475569; --accent: #2e5bff; --emerald: #047857;
+    --amber: #b45309; --purple: #6d28d9; --rose: #be123c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 22px 84px; max-width: 1180px; margin-inline: auto;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.68;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 26px; font-size: 13px;
+  }
+  .brand { font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 9px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rose); display: inline-block; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .open-badge {
+    background: #eef2ff; border: 1px solid #c7d2fe;
+    color: var(--accent); padding: 3px 10px; border-radius: 9999px; font-size: 11.5px; font-weight: 700;
+  }
+  .hero {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .kicker { color: var(--rose); font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  h1 { margin: 0 0 12px; font-size: clamp(23px, 3.1vw, 33px); color: #0f172a; line-height: 1.25; }
+  .lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 13px; text-align: center; }
+  .kpi strong { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 18px; color: var(--accent); }
+  .kpi span { font-size: 11.5px; color: var(--muted); }
+  h2 { margin: 32px 0 14px; font-size: 19px; color: #0f172a; border-left: 4px solid var(--accent); padding-left: 11px; }
+  .section-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 16px; }
+  .s-tab {
+    border: 1px solid #cbd5e1; background: var(--surface); color: var(--muted);
+    border-radius: 9999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .s-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .s-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 13.5px; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface2); color: #0f172a; font-weight: 700; }
+  td { color: #1e293b; }
+  tr:last-child td { border-bottom: none; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 22px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .card h3 { margin: 0 0 10px; font-size: 16px; color: #0f172a; }
+  .card ul { margin: 0; padding-left: 18px; color: #1e293b; font-size: 14px; }
+  .card li { margin-bottom: 8px; }
+  code { font-family: ui-monospace, Consolas, monospace; background: #eef2ff; color: #1d4ed8; padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+  .callout-warn {
+    background: #fff1f2; border: 1px solid #fecdd3; border-left: 4px solid var(--rose);
+    border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #881337;
+  }
+  .footer-note {
+    margin-top: 44px; padding: 16px 20px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="../index.html"><span class="dot"></span> Tech Study Hub / Report #B3</a>
+    <div class="badge-row">
+      <span class="open-badge">FULL ARCHITECTURE &amp; AUDIT EDITION</span>
+      <a href="index.html">← Report #B1</a>
+      <a href="riscv-modem-subsystem.html">Report #B2 (RISC-V)</a>
+      <a href="../index.html">Tech Study 허브</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">MODEM ARCHITECTURE TRANSITION &amp; AUDIT PLAYBOOK #B3 · 2026-12-09</div>
+    <h1>8×Cortex-A55 (PHY 5+3 · DSU L3 Partitioning) 심층 진단 · MSP/MVP 전환 전략 &amp; 4대 정량 Audit</h1>
+    <p class="lead">
+      동종 <strong>8× ARM Cortex-A55 (PHY 5코어 + Non-PHY 3코어 · DSU L3 Cache Partitioning PHY 전용 할당)</strong> 베이스라인의
+      구조적 강점과 4대 병목, Pre-6G(<code>400MHz · 8Rx Rank 8 · 4Tx Rank 4</code>) 정량 충격,
+      <strong>Horizon 1·2·3 최적화 로드맵</strong>, <strong>RISC-V <code>MSP + MVP</code> 6대 도입 체크포인트</strong>,
+      <strong>실리콘 동결 전 4대 정량 Audit 체크시트</strong> 및 <strong>15~20인 TF (`M1~M24`) 실행 계획</strong>을 통합했습니다.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><strong>8× A55 (5 + 3)</strong><span>PHY 5 + L2/L3/Sys 3 · L3 분할</span></div>
+      <div class="kpi"><strong>2.71~5.60 MB</strong><span>Pre-6G 1-Slot Rx OFDM 버퍼</span></div>
+      <div class="kpi"><strong>MSP + MVP</strong><span>RISC-V 스칼라·벡터 전환 검토</span></div>
+      <div class="kpi"><strong>4 Audits · M1–M24</strong><span>Phase 0 정량 진단 &amp; TF 로드맵</span></div>
+    </div>
+  </section>
+
+  <div class="section-tabs" role="tablist">
+    <button class="s-tab active" onclick="showTab('t-diag', this)">1. 8×A55 (5+3) 진단 &amp; 4사 대조</button>
+    <button class="s-tab" onclick="showTab('t-roadmap', this)">2. Horizon 1·2·3 &amp; MSP/MVP 6대 관문</button>
+    <button class="s-tab" onclick="showTab('t-audit', this)">3. 실리콘 동결 전 4대 정량 Audit</button>
+    <button class="s-tab" onclick="showTab('t-tf', this)">4. TF 조직(WG1~4) &amp; M1~M24 일정</button>
+  </div>
+
+  <!-- TAB 1: Diagnosis & 4-Way Comparison -->
+  <div id="t-diag" class="tab-panel">
+    <h2>1.1 현행 8×Cortex-A55 (`PHY 5 + Non-PHY 3 · DSU L3 Partitioning`) 강점 vs 4대 병목</h2>
+    <div class="card" style="border-left:4px solid var(--emerald);">
+      <h3>✅ 유지해야 할 합리적 강점</h3>
+      <ul>
+        <li><strong>DSU L3 Cache Partitioning (TCM 부재 우회):</strong> Way 단위 L3 분할로 방대한 L2/L3 코드·패킷 버퍼가 PHY 5코어 핫 데이터를 축출(Eviction)하는 현상을 1차 방어.</li>
+        <li><strong>단일 Armv8.2-A ISA &amp; 표준 툴체인:</strong> 8코어 전체가 표준 <code>ARM Clang</code>/<code>GCC</code>로 통일되어 이기종(MIPS+Coresonic)이나 독자 VLIW(Hexagon) 대비 디버깅·인력·이식성 최상.</li>
+        <li><strong>물리적 코어 격리 (`5 vs 3`):</strong> Hard-RT L1(5코어)과 비동기 L2/L3/OAM(3코어)을 물리 분리.</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid var(--rose);">
+      <h3>⚠️ 구조적 4대 병목 (Pre-6G 400MHz · 8Rx/4Tx 시 임계치 돌파)</h3>
+      <ul>
+        <li><strong>① L3 Partitioning ≠ 0-Wait TCM:</strong> 0-wait <code>ITCM/L2TCM</code>(1~2사이클) 대비 DSU L3 적중은 <strong>15~25+ 사이클</strong> 소요. PHY 5코어 내부 경합(Intra-PHY Eviction) 및 DSU 스누핑·<code>cpuidle</code> 파워다운 리셋 위험 존재.</li>
+        <li><strong>② In-Order 스톨 + 5코어 동기화 세금:</strong> 8-stage 인오더(1 HW 스레드/코어) 특성상 <code>MMIO Read-back</code> 및 메모리 미스 시 파이프라인 즉시 정지 + 5코어 간 배리어/스핀락/IPI 오버헤드 누적.</li>
+        <li><strong>③ 비-PHY 3코어(L2/L3) L3 파티션 축소 역효과:</strong> PHY에 L3를 전용 할당한 만큼 비-PHY 3코어의 잔여 L3가 축소 ➔ Pre-6G 2-CW(10~20Gbps) 시 <strong>L3 Capacity Miss ➔ LPDDR 병목</strong> 직결.</li>
+        <li><strong>④ 8코어 물리 복제 면적·누설전력 &amp; Pre-6G 1-Slot 버퍼 폭증:</strong> 1-Slot Rx OFDM 그리드 <strong><code>2.71~5.60 MB</code></strong>, 스칼라 제어 부하 <strong><code>3.8×</code></strong> + Multi-RAT(<code>4G+5G+6G FR3+NTN</code>) 동시 활성 시 8×A55 RTOS 100% 포화.</li>
+      </ul>
+    </div>
+
+    <h2>1.2 8×A55 (`5+3`) vs 글로벌 3사 아키텍처 대조</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%">항목</th>
+            <th style="width:22%">현행 8×A55 (`5 PHY + 3 Non-PHY · L3 분할`)</th>
+            <th style="width:21%">Qualcomm (`Hexagon mDSP`)</th>
+            <th style="width:21%">MediaTek (`MIPS + Coresonic`)</th>
+            <th style="width:20%">Apple (`C1 ➔ C1X ➔ C2`)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>코어 &amp; 실행</strong></td><td>동종 8×Cortex-A55 (인오더, 1 스레드/코어)</td><td>4-Way VLIW + 6~8 HW 스레드(`IMT/DMT/SMT`) + HVX/HMX</td><td>멀티스레드 `MIPS` BP + 다중 `Coresonic` SIMT DSP</td><td>4nm/3nm 커스텀 베이스밴드 + 전용 PHY/AI 엔진</td></tr>
+          <tr><td><strong>로컬 메모리</strong></td><td>L1(32KB)+L2(64KB)+DSU L3 분할 (<strong>네이티브 TCM 없음</strong>)</td><td>공용 L1/L2 + <strong>`L2TCM` + `VTCM`</strong> + `L2LOCKA`</td><td>VEU 듀얼 핑퐁 RAM + `LM` + SoC 10MB `SLC`</td><td>다이 내 고속 SRAM + 패키지 인접 DRAM</td></tr>
+          <tr><td><strong>IPC &amp; RTOS</strong></td><td>링버퍼 + <strong>DSU 스누핑 + IPI 폭주</strong></td><td><strong>`QuRT` Zero-Copy</strong> + <strong>`L2VIC`</strong> (스누핑 0)</td><td>Task-Affinity RTOS + `CCCI`/`CLDMA`/`DPMAIF`</td><td>Exclave 파생 <strong>`cL4`</strong> 보안 마이크로커널</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: Horizon 1-3 & MSP/MVP -->
+  <div id="t-roadmap" class="tab-panel" style="display:none;">
+    <h2>2.1 3단계 최적화 로드맵 (`Horizon 1 · 2 · 3`)</h2>
+    <div class="card">
+      <ul>
+        <li><strong>🟢 Horizon 1 (현행 `5+3` 즉시 SW 최적화, 3~6개월):</strong> PHY 5코어 L3 파티션 Working Set 예산 관리, 64B 정렬 + SPSC Lock-free 큐, <code>MMIO Read-back</code> 섀도우 캐싱, <code>__builtin_prefetch</code>, 비-PHY 3코어 <code>LTO + PGO</code>, 비긴급 IRQ를 비-PHY 1코어로 격리, <strong><code>cpuidle</code> DSU 파워다운 잠금</strong>.</li>
+        <li><strong>🟡 Horizon 2 (3-Pillar HW-SW 디커플링, 6~18개월):</strong> ① <strong>슬롯 단위 <code>Command Descriptor</code> 큐</strong> + ② <strong>자율형 DL/UL <code>Stage Manager</code></strong>(PHY 5코어 ➔ 2~3코어 축소 최대 레버) + ③ <strong><code>RAT-Agnostic HAL</code> &amp; <code>DPMAIF</code>급 L2 패킷 DMA 오프로딩</strong>.</li>
+        <li><strong>🔵 Horizon 3 (차세대 코어 전환 `8코어 ➔ 4~5코어`, 18개월+):</strong>
+          <br>• <em>옵션 A (현실안):</em> `PHY 5×A55` ➔ `2~3× ARM Cortex-R82 (1MB ITCM/DTCM)` + `L2/L3 2×A55/A520`.
+          <br>• <em>옵션 B (최우선 전략 트랙):</em> <strong>RISC-V <code>MSP</code>(스칼라) + <code>MVP</code>(<code>RVV 1.0</code> 1×/2×/4× 모듈형 벡터 타일)</strong> + `L2/L3 2~3×ARM`.
+        </li>
+      </ul>
+    </div>
+
+    <h2>2.2 `MSP + MVP` (RISC-V 서브시스템) 도입 6대 필수 체크포인트</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:6%">#</th><th style="width:24%">핵심 검토 영역</th><th style="width:32%">경쟁사 교훈 (QCOM · MTK)</th><th style="width:38%">`MSP + MVP` 필수 HW-SW 요구사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td><strong>TCM/VTCM &amp; 핑퐁 뱅크</strong></td><td>QCOM `L2TCM`+`VTCM`, MTK VEU 듀얼 핑퐁 RAM</td><td>`MSP` 0-wait `ITCM/DTCM`(`TIM` `128KB~2MB`) + `MVP` 듀얼 핑퐁 `VTCM` + `LLRAM` `2~4MB` + 2D DMA</td></tr>
+          <tr><td><strong>2</strong></td><td><strong>실시간 인터럽트 격리</strong></td><td>QCOM `L2VIC` + HW 멀티스레딩</td><td>표준 PLIC 대신 <strong>`CLIC` (`SHV`·`mnxti` Tail-chaining)</strong> 필수 채택</td></tr>
+          <tr><td><strong>3</strong></td><td><strong>컴파일러 &amp; 코드 밀도</strong></td><td>QCOM Duplex(-25%), MTK `MIPS16e2`/`nanoMIPS`</td><td>LLVM `RVV 1.0` + Custom CMAC 검증, <strong>`RVC`+`Zcb/Zcmp/Zcmt`</strong> 필수 포함</td></tr>
+          <tr><td><strong>4</strong></td><td><strong>단계적 이관 경계</strong></td><td>전면 ISA 교체 시 상용화 리스크 폭증</td><td>Stage 1(Pre-6G 8Rx/4Tx 파일럿) ➔ Stage 2(Zero-Copy 링버퍼·Doorbell) ➔ Stage 3(L2/L3 ARM + PHY MSP/MVP)</td></tr>
+          <tr><td><strong>5</strong></td><td><strong>실리콘 전 검증 인프라</strong></td><td>QCOM `hexagon-sim` 사이클 정확도 시뮬레이터</td><td>RTL 확정 전 <strong>Cycle-Accurate VP + `N-Trace`/`E-Trace` + PMU</strong> 동시 발주</td></tr>
+          <tr><td><strong>6</strong></td><td><strong>그린필드 보안·품질</strong></td><td>MTK 레거시 C/RTOS 취약점(*BaseSAFE*/*5Ghoul*)</td><td>신규 `MSP` 제어 모듈·파서에 <strong>Embedded Rust (`no_std`, `RTIC`/`Embassy`)</strong> 파일럿 적용</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: 4 Quantitative Audits -->
+  <div id="t-audit" class="tab-panel" style="display:none;">
+    <h2>3.1 실리콘 동결 전 4대 정량 Audit 의사결정 게이트 (Phase 0: M1~M3)</h2>
+    <div class="callout-warn">
+      <strong>핵심 원칙:</strong> "더 쎈 코어 증설 vs 아키텍처 전환(<code>Stage Manager</code> + <code>MSP/MVP</code>)"은 반드시 <strong>3대 표준 워크로드(<code>WL-1</code> Idle/DRX · <code>WL-2</code> 상용 5G CA · <code>WL-3</code> Pre-6G 400MHz/8Rx/4Tx 스트레스)</strong>에서 실측한 PMU/ETM 데이터로 확정합니다.
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:16%">Audit 항목</th><th style="width:24%">계측 도구 &amp; 핵심 지표</th><th style="width:28%">🚨 전환 트리거 (Red Flag)</th><th style="width:32%">도출되는 차세대 설계 스펙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Audit 1</strong><br>Hot/Cold 풋프린트</td>
+            <td>Linker <code>.map</code> + <strong>ETM Trace</strong> (1,000+ 슬롯 99% CDF)</td>
+            <td>Hot Working Set이 L1(32KB)/L2(64KB) 초과 + L3 파티션 내 Intra-PHY 축출 빈발</td>
+            <td><strong>코어당 <code>ITCM/DTCM</code>(<code>TIM</code>) = Hot 99% CDF × 1.3 마진</strong> 확정 (`128KB~2MB`)</td>
+          </tr>
+          <tr>
+            <td><strong>Audit 2</strong><br>MMIO &amp; 스톨 분해</td>
+            <td>Cortex-A55 PMU: <code>0x0011</code>(Cycles), <code>0x0008</code>(Inst), <strong><code>0x0024</code>(Backend Stall)</strong>, <code>0x0019</code>(Bus)</td>
+            <td><code>CPI &gt; 1.8</code>, <strong><code>Backend Stall ≥ 35%</code></strong>, 슬롯당 ISR ≥ 14회, 스핀락/IPI ≥ 15%</td>
+            <td><strong>자율형 <code>Stage Manager</code> + <code>Command Descriptor</code></strong> 도입 ROI 확정 (`PHY 5코어 ➔ 2~3코어`)</td>
+          </tr>
+          <tr>
+            <td><strong>Audit 3</strong><br>DSU L3 &amp; <code>cpuidle</code></td>
+            <td>DSU PMU (<code>0x002B</code>/<code>0x002A</code>/Snoop) + L3 Way 비율 스윕 + DRX 복귀 레지스터 덤프</td>
+            <td><strong>비-PHY 3코어 L3 Hit &lt; 85%</strong>(LPDDR 병목) 또는 DRX 복귀 시 <code>CLUSTERPARTCR_EL1</code> 리셋</td>
+            <td><strong>공용 <code>LLRAM</code> (`2~4 MB`) + <code>DPMAIF</code>급 L2 패킷 DMA</strong> 확정 + <code>cpuidle</code> DSU 잠금</td>
+          </tr>
+          <tr>
+            <td><strong>Audit 4</strong><br>Multi-RAT <code>WCET</code></td>
+            <td>10,000+ 슬롯 <code>Avg</code>/<code>P99</code>/<code>Max WCET</code> (<code>N1</code>·<code>N2</code>·<code>t4r8</code>)</td>
+            <td><strong><code>Max WCET</code>가 <code>N1</code>/<code>N2</code> 85% 초과</strong> 또는 비긴급 IRQ 선점 지터 &gt; 20 &mu;s</td>
+            <td><strong><code>CLIC</code>(<code>SHV</code>/<code>mnxti</code>) 또는 <code>L2VIC</code>형 하드웨어 인터럽트 격리</strong> 요구사항 확정</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: TF Org & M1-M24 Roadmap -->
+  <div id="t-tf" class="tab-panel" style="display:none;">
+    <h2>4.1 아키텍처 전환 정예 TF (15~20인) &amp; `M1~M24` 4단계 실행 로드맵</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:24%">조직 / 단계</th><th style="width:76%">핵심 R&amp;R 및 마일스톤</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TF Lead (1명)</strong></td><td>Chief Modem Architect — 코어 수 축소·전성비/면적 KPI 총괄, HW-SW 기능 분할(Partitioning) 최종 의결</td></tr>
+          <tr><td><strong>WG1: CPU Platform (5명)</strong></td><td><code>MSP</code>(<code>RISC-V</code>/<code>Cortex-R</code>) IP 정량 평가, LLVM LTO/코드 밀도 컴파일러, Cycle-Accurate VP(<code>QEMU</code>/ISS) 구축</td></tr>
+          <tr><td><strong>WG2: L1 PHY SW (5명)</strong></td><td>L1 Hot/Cold 정밀 분리, 8Rx/4Tx MIMO·빔포밍 제어 루프 리팩토링, <code>RAT-Agnostic HAL</code> &amp; <code>Command Descriptor</code></td></tr>
+          <tr><td><strong>WG3: L2/L3 Multi-RAT (5명)</strong></td><td>4G/5G/6G/NTN 스레드 어피니티(<code>SMT</code>), <code>Zero-Copy</code> 공유 메모리 풀, AP-Modem <code>QoS IPC</code>(<code>DPMAIF</code>/SMMU급)</td></tr>
+          <tr><td><strong>WG4: SoC &amp; Modem HW (5명)</strong></td><td>자율형 DL/UL HW 체인(<code>Stage Manager</code>), <code>TCM/TIM/LLRAM</code> &amp; <code>NoC</code> QoS 격리, 차세대 공정 면적·전력 산출</td></tr>
+          <tr><td><strong>Phase 0 (<code>M1 ~ M3</code>)</strong></td><td>TF 편성, 현행 <code>8×A55</code> <strong>4대 정량 Audit 실측 완료</strong>(W1~W12), Pre-6G (<code>400MHz · 8Rx · 4Tx</code>) 타겟 KPI 동결</td></tr>
+          <tr><td><strong>Phase 1 (<code>M4 ~ M9</code>)</strong></td><td><code>MSP</code>/<code>MVP</code>/<code>Cortex-R</code> 후보 IP 확정, <code>Stage Manager</code> 스펙 및 <code>TCM/TIM/LLRAM</code> 메모리 맵 확정</td></tr>
+          <tr><td><strong>Phase 2 (<code>M10 ~ M16</code>)</strong></td><td>Cycle-Accurate VP 상에서 L1/L2 핵심 커널 포팅, LTO 컴파일러 튜닝 및 <code>TCM</code> 100% 상주 검증</td></tr>
+          <tr><td><strong>Phase 3 (<code>M17 ~ M24</code>)</strong></td><td>경영진 Gate 리뷰 승인 ➔ 본 개발 과제 착수, FPGA 에뮬레이션 및 초기 실리콘 Bring-up</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="footer-note">
+    <span>© 2026 KIHOKIL Tech Study Hub · Report #B3 (8×A55 Transition Strategy &amp; 4 Audits)</span>
+    <span><a href="index.html">← Report #B1 벤치마킹</a> · <a href="riscv-modem-subsystem.html">Report #B2 RISC-V →</a></span>
+  </footer>
+
+<script>
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.style.display = 'none'; });
+  document.getElementById(tabId).style.display = 'block';
+  document.querySelectorAll('.s-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+</script>
+<script src="../assets/glossary_data.js"></script>
+<script src="../assets/glossary_widget.js"></script>
+</body>
+</html>
