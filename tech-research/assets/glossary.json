@@ -464,6 +464,16 @@
     "vendor": "ARM Cortex-R82"
   },
   {
+    "term": "TIM",
+    "aliases": [
+      "TIM"
+    ],
+    "full": "Tightly Integrated Memory",
+    "desc": "RISC-V 실시간 코어(SiFive 등)에서 ARM의 ITCM/DTCM에 해당하는 0-wait 결정론적 온칩 로컬 메모리",
+    "cat": "메모리 · TCM",
+    "vendor": "RISC-V"
+  },
+  {
     "term": "BEOL",
     "aliases": [
       "BEOL"

@@ -230,13 +230,22 @@
     </div>
   </div>
 
-  <h2>3. ⚠️ Pre-6G (`DL 400MHz 8Rx Rank 8` · `UL 4Tx Rank 4`) 도입 시 범용 ARM 멀티코어(`Cortex-A55`) 3대 챌린지</h2>
+  <h2>3. ⚠️ Pre-6G (`DL 400MHz 8Rx Rank 8` · `UL 4Tx Rank 4`) 도입 시 범용 ARM 멀티코어(`Cortex-A55`) 3대 챌린지 &amp; 차세대 전환 패턴</h2>
   <div class="card" style="border-left:4px solid var(--rose);">
-    <h3>왜 Pre-6G 워크로드에서 캐시 기반 범용 A-프로파일 멀티코어 모뎀이 한계에 직면하는가? (<a href="../pre6g-mimo/index.html">Report #A1 연동 →</a>)</h3>
+    <h3>왜 Pre-6G(400MHz · 8Rx/4Tx · Multi-RAT)에서 캐시 기반 범용 A-프로파일 모뎀이 한계에 직면하는가? (<a href="../pre6g-mimo/index.html">Report #A1 연동 →</a>)</h3>
     <ul>
+      <li><strong>정량 스케일링 충격 (100MHz 4Rx/2Tx ➔ 400MHz 8Rx/4Tx):</strong> 대역폭 <strong>4.0×</strong>, 8×8 행렬 연산 <strong>≥8.0×</strong>, 1-Slot Rx OFDM 그리드 버퍼 <strong><code>2.71~5.60 MB</code></strong>(2~4MB 로컬 <code>TCM/LLRAM</code> 필수), 스칼라 제어/RF 루프 부하 <strong>3.8×</strong> (+ 4G/5G/6G FR3/NTN 3~4 RAT 동시 활성).</li>
       <li><strong>① DSU 캐시 일관성 붕괴 (L2 패킷 디스크립터 포화):</strong> DL 400MHz + 8Rx Rank 8(10~15+ Gbps, 1024-QAM 포함 시 20 Gbps 근접) 환경에서는 초당 수백만 건의 MAC/RLC/PDCP 패킷 디스크립터·헤더 파싱·암호화 제어가 멀티코어 간 이동하며 <strong>ARM <code>DSU</code> 스누핑 대역폭과 메모리 버스를 포화</strong>시킴.</li>
       <li><strong>② L1 제어 스케줄링 폭주 &amp; TCM 부재 ➔ TTI 데드라인 위반:</strong> 8Rx 안테나 포트·멀티-CC 환경에서 HARQ·CSI·빔 관리 인터럽트가 폭증하며, 줄어들지 않는 5G L1 RTOS 제어 부하 속에서 네이티브 TCM이 없는 인오더 코어의 캐시 미스 지터가 곧장 <strong>TTI/<code>N1</code> 하드 데드라인 위반</strong>으로 직결됨.</li>
-      <li><strong>③ UL 4Tx <code>t4r8</code> 스위칭 &amp; 빔포밍 제어 부하 ➔ RTOS 100% 포화:</strong> UL 4-Layer(Rank 4) TPMI 프리코딩·<code>t4r8</code> 안테나 스위칭·4PA 전력 제어 연산이 단일 스레드 인오더 코어의 RTOS 스케줄링 용량을 100% 초과해 포화시킴 ➔ <strong>자율형 HW Sequencer + 0-wait TCM 기반 실시간 코어/RISC-V 서브시스템 전환</strong>이 근본 해법.</li>
+      <li><strong>③ UL 4Tx <code>t4r8</code> 스위칭 &amp; 빔포밍 제어 부하 ➔ RTOS 100% 포화:</strong> UL 4-Layer(Rank 4) TPMI 프리코딩·<code>t4r8</code> 안테나 스위칭·4PA 전력 제어 연산이 단일 스레드 인오더 코어의 RTOS 스케줄링 용량을 100% 초과해 포화시킴.</li>
+    </ul>
+  </div>
+  <div class="card" style="border-left:4px solid var(--accent);">
+    <h3>업계 표준 차세대 모뎀 아키텍처 3대 전환 패턴 (Public Architecture Blueprint)</h3>
+    <ul>
+      <li><strong>① 모듈형 스케일러블 타일 (Modular Tile):</strong> 단순 범용 코어 증설 대신 실시간 제어 코어(<code>Cortex-R82</code> 또는 <code>RISC-V</code>) + 제품 등급별 <code>1×/2×/4×</code> 확장 가능한 벡터 타일(<code>RVV 1.0</code>/SIMT) + L2 패킷 DMA 오프로딩 조합(<a href="riscv-modem-subsystem.html">Report #B2 상세 →</a>).</li>
+      <li><strong>② 3-Pillar HW-SW 디커플링:</strong> <code>슬롯 단위 Command Descriptor 큐</code> + <code>자율형 DL/UL HW Stage Manager</code>(FFT➔CE➔MIMO➔HARQ➔LDPC 자율 구동) + <code>RAT-Agnostic HAL</code>로 매 심볼 MMIO 폴링과 세밀 ISR 제거.</li>
+      <li><strong>③ 3-Tier 로컬 메모리 계층화:</strong> <code>Tier 1</code>(<code>ITCM/DTCM</code> 또는 RISC-V <code>TIM</code> 128KB~2MB: Hot ISR·HARQ 0% Miss) · <code>Tier 2</code>(<code>LLRAM</code> 2~4MB / <code>VTCM</code>: OFDM 그리드·LLR + 2D DMA) · <code>Tier 3</code>(Cache + DRAM: Cold 초기화/L3 NAS만 격리).</li>
     </ul>
   </div>
 
