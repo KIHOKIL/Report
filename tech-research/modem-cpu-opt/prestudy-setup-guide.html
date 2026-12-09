@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report #B4 — 6G 모뎀 Cross-Layer 선행 과제 셋업 바이블 (Confluence 원고 + 계획서 &amp; 12대 기능과제)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/glossary_widget.css">
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface2: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --muted: #475569; --accent: #2e5bff; --emerald: #047857;
+    --amber: #b45309; --purple: #6d28d9; --rose: #be123c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 22px 84px; max-width: 1200px; margin-inline: auto;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.68;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px; font-size: 13px;
+  }
+  .brand { font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 9px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .exec-badge {
+    background: #ecfdf5; border: 1px solid #a7f3d0;
+    color: var(--emerald); padding: 3px 10px; border-radius: 9999px; font-size: 11.5px; font-weight: 700;
+  }
+  .hero {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .kicker { color: var(--emerald); font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  h1 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 32px); color: #0f172a; line-height: 1.26; }
+  .lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 13px; text-align: center; }
+  .kpi strong { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 17px; color: var(--accent); }
+  .kpi span { font-size: 11.5px; color: var(--muted); }
+  .section-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 16px; }
+  .s-tab {
+    border: 1px solid #cbd5e1; background: var(--surface); color: var(--muted);
+    border-radius: 9999px; padding: 9px 17px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .s-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .s-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .copy-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .copy-bar span { font-size: 13px; color: #1e3a8a; font-weight: 600; }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 7px;
+    padding: 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:hover { background: #1d4ed8; }
+  h2 { margin: 28px 0 13px; font-size: 18.5px; color: #0f172a; border-left: 4px solid var(--accent); padding-left: 11px; }
+  h3 { margin: 18px 0 9px; font-size: 15.5px; color: #0f172a; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 22px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .card ul, .card ol { margin: 0; padding-left: 19px; color: #1e293b; font-size: 14px; }
+  .card li { margin-bottom: 8px; }
+  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13.2px; }
+  th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface2); color: #0f172a; font-weight: 700; }
+  td { color: #1e293b; }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: ui-monospace, Consolas, monospace; background: #eef2ff; color: #1d4ed8; padding: 1px 6px; border-radius: 4px; font-size: 12.3px; }
+  .p0 { background: #fee2e2; color: #be123c; font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 11.5px; display: inline-block; }
+  .p1 { background: #fef3c7; color: #b45309; font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 11.5px; display: inline-block; }
+  .callout {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid var(--emerald);
+    border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #064e3b;
+  }
+  .footer-note {
+    margin-top: 44px; padding: 16px 20px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="../index.html"><span class="dot"></span> Tech Study Hub / Report #B4</a>
+    <div class="badge-row">
+      <span class="exec-badge">📋 OFFICE READY · CONFLUENCE &amp; EXECUTIVE PROPOSAL</span>
+      <a href="a55-transition-roadmap.html">← Report #B3 (8×A55 진단)</a>
+      <a href="../pre6g-mimo/index.html">Report #A1 (Pre-6G)</a>
+      <a href="../index.html">Tech Study 허브</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">6G MODEM CROSS-LAYER PRE-STUDY SETUP PLAYBOOK #B4 · 2026-12-09</div>
+    <h1>6G 모뎀 Cross-Layer 선행 과제 셋업 방법론 · Confluence 마스터 원고 · 팀장/실장님 보고용 과제 계획서 &amp; 12대 기능과제</h1>
+    <p class="lead">
+      사내 양식 및 Confluence에 즉시 옮겨 작성할 수 있도록 <strong>① 타 부서 미합의 상태의 선행 과제 셋업 5원칙</strong>,
+      <strong>② Confluence 상세 진행 방향 마스터 페이지 원고</strong>,
+      <strong>③ 팀장님·개발실장님 제출용 선행 과제 계획서 본문 및 12대 개별 기능과제(F-01~F-12) 리스트</strong>를 원클릭 복사 가능한 형태로 정리했습니다.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><strong>5:3 Core · 75:25 L3</strong><span>단일 근본 원인으로 전 현상 관통</span></div>
+      <div class="kpi"><strong>Stage-Gate 3단계</strong><span>진단/스터디 ➔ 동결 ➔ 집중 PoC</span></div>
+      <div class="kpi"><strong>5 Cross-Layer IF</strong><span>Framework·PHY·L1·L2·RF·L3</span></div>
+      <div class="kpi"><strong>12 기능과제 (P0/P1)</strong><span>팀장·개발실장님 보고 즉시 활용</span></div>
+    </div>
+  </section>
+
+  <div class="section-tabs" role="tablist">
+    <button class="s-tab active" onclick="showTab('tab-method', this)">0. 선행 과제 셋업 방법론 (5원칙 &amp; 인터뷰)</button>
+    <button class="s-tab" onclick="showTab('tab-conf', this)">1. Confluence 과제 상세 페이지 원고</button>
+    <button class="s-tab" onclick="showTab('tab-exec', this)">2. 팀장·개발실장님 제출용 계획서 &amp; 12대 기능과제</button>
+  </div>
+
+  <!-- TAB 0: Setup Methodology -->
+  <div id="tab-method" class="tab-panel">
+    <div class="copy-bar">
+      <span>💡 출근 직후 5분 리마인드용: 타 Layer 세부 미팅 전 선행 과제를 완벽히 셋업하는 5대 원칙 &amp; 첫 30분 질문지</span>
+      <button class="copy-btn" onclick="copySection('tab-method', this)">📋 이 탭 전체 텍스트 복사</button>
+    </div>
+
+    <h2>0.1 왜 모든 파편화된 이슈가 하나의 근본 원인으로 묶이는가?</h2>
+    <div class="callout">
+      <strong>핵심 킬러 논리 (보고서 1번 장표): 「5:3 코어 고착 &amp; 75:25 L3 캐시 기아(Starvation) 구조」</strong><br>
+      현행 <code>8×Cortex-A55</code>는 <code>TIM/TCM</code> 부재 속에서 <code>FR2 DL 8CC + UL 4CC</code> 극한 슬롯 타임을 맞추기 위해 <strong>PHY에 5코어(62.5%, Load-Balancing 불가)와 L3 캐시 75%를 영구 고정</strong>해 두었습니다. 그 결과 거대한 <strong><code>L1 + L2 + RF + L3</code> 4개 레이어가 단 3개 코어와 L3 25% 조각에 과밀</strong>되면서 ① 저클럭 DVFS(MIF/DSU 하향) 시 Call Drop/Crash, ② Max TP 시 UL MAC 타이밍 밀림, ③ 복잡 시나리오 L1-PHY Cold Miss가 연쇄 발생합니다.
+    </div>
+
+    <div class="card">
+      <h3>선행 과제 셋업 5대 실무 원칙</h3>
+      <ol>
+        <li><strong>전 계층 구원 명분 (타 부서를 단번에 아군으로):</strong> "PHY만 좋자고 하는 과제가 아니라, PHY를 <code>TIM/TCM + 자율 HW 체인(MSP/MVP)</code>으로 독립시켜 <strong>PHY가 독점 중인 L3 75%를 L1·L2·RF·L3에 돌려주고 MIF/DSU 저클럭에서도 죽지 않게 만드는 과제</strong>"로 포지셔닝합니다.</li>
+        <li><strong>확정 설계 강요 금지 ➔ Stage-Gate 3단계 깔때기(Funnel):</strong> 타 Layer 합의 전에 설계를 못 박지 않고, <strong>Phase 1(1~3개월 정량 진단 &amp; 합동 스터디) ➔ Phase 2(4~6개월 아키텍처 Gate 동결) ➔ Phase 3(7~12개월 최우선 병목 PoC 집중 개발)</strong> 구조로 계획서를 씁니다. 타 부서 미팅은 "계획서 제출 전 숙제"가 아니라 "Phase 1의 공식 활동"이 됩니다.</li>
+        <li><strong>내부 구현(How) 위임 &amp; 경계 계약(Interface Contract) 통제:</strong> 타 Layer 내부 코드를 다 알 필요 없이 인접 계층 간 <strong>5대 예산(지연 &mu;s · 메모리 MB · 제어 횟수 IRQ/slot · 전력 mW · 디스크립터 규격)</strong>만 테이블로 관리합니다.</li>
+        <li><strong>투트랙 ROI 패키징 (개발실장님 설득 포인트):</strong> 모든 과제가 <strong>[단기 상용 효과]</strong>(DVFS Crash 방지, Max TP UL MAC 마진 확보)와 <strong>[중장기 6G 경쟁력]</strong>(<code>400MHz · 8Rx/4Tx · FR3 · RF MCU</code> 확장)을 동시에 달성하도록 연결합니다.</li>
+        <li><strong>문서 이원화:</strong> <strong>Confluence</strong>는 실무자 공감·협업용 상세 방향서로, <strong>팀장/실장님 계획서</strong>는 정량 KPI와 예산·R&amp;R 배정용 기능과제 리스트(<code>F-01~F-12</code>) 중심으로 분리합니다.</li>
+      </ol>
+    </div>
+
+    <h2>0.2 계획서 제출 직후 각 Layer 첫 30분 인터뷰 질문 스크립트</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:18%">대상 그룹</th><th style="width:54%">30분 미팅에서 던질 핵심 질문 (Broken Assumption 질문법)</th><th style="width:28%">확보할 데이터 / 합의</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Framework 그룹</strong><br>*(즉시 착수 파트너)*</td><td>"현재 <code>5:3 코어 / 75:25 L3</code>에서 MIF/DSU 클럭 단계별로 지연이 얼마나 튀는지 PMU/ETM으로 먼저 찍어보자. 비긴급 IRQ 격리와 Hot 코드 분리를 어디부터 해볼까?"</td><td>Phase 1 정량 계측 하네스 &amp; <code>MSP/MVP</code> VP 평가 기준</td></tr>
+          <tr><td><strong>L1 그룹</strong><br>*(DFE &amp; 시나리오)*</td><td>"복잡 시나리오에서 L1 Cold Miss나 지연이 가장 심한 Top 3 케이스는 무엇이며, PHY로 내려보내는 시그널링 중 슬롯 단위 단일 Descriptor로 묶을 수 있는 항목은?"</td><td>L1-PHY 시그널링 단순화 대상 &amp; DFE 제어 타이밍</td></tr>
+          <tr><td><strong>L2 그룹</strong><br>*(LMAC &amp; MAC)*</td><td>"Max TP에서 <code>UL Grant</code> 수신 후 UL MAC 인코딩 완료까지 몇 &mu;s가 걸리며 어디서(IPC 대기 vs 메모리 복사 vs 25% L3 미스) 밀리는가? <code>HW LMAC</code>이 어디까지 더 해주면 풀리는가?"</td><td><code>PHY-LMAC-MAC</code> UL/DL 구간별 소요 &mu;s &amp; LMAC 오프로드 경계</td></tr>
+          <tr><td><strong>RF / RF MCU 그룹</strong></td><td>"<code>8Rx/4Tx(t4r8)</code> 및 FR3로 갈 때 <code>PA·SM·FEM·Switch·Tx Filter</code> MIPI 제어 시간이 심볼 대비 얼마나 늘어나며, PHY가 몇 심볼 전에 명령을 주면 <code>RF MCU</code>가 자율 처리 가능한가?"</td><td>Time-Triggered <code>RF MCU</code> 명령 큐 규격 &amp; 가드 타임 예산</td></tr>
+          <tr><td><strong>L3 그룹</strong></td><td>"Multi-RAT(<code>4G+5G+6G+NTN</code>) 동시 동작 시 실시간 코드와 완전 Cold 코드의 비중은 어떠하며, 25% L3 경합을 줄이기 위해 DRAM Cold 격리가 가능한 영역은?"</td><td>L3 Hot/Cold 분리 기준 &amp; 코어/스레드 Affinity 정책</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 1: Confluence Master Page -->
+  <div id="tab-conf" class="tab-panel" style="display:none;">
+    <div class="copy-bar">
+      <span>📘 사내 Confluence 페이지 복붙용 상세 마스터 원고 (배경 · 현행 병목 해부 · 전환 방향 · 5대 경계 계약 · 로드맵)</span>
+      <button class="copy-btn" onclick="copySection('conf-content', this)">📋 Confluence 원고 전체 복사</button>
+    </div>
+
+    <div id="conf-content">
+      <h2>1. [Confluence 과제 페이지] Pre-6G / 6G 대비 모뎀 Cross-Layer 병목 해소 및 차세대 서브시스템 아키텍처 연구</h2>
+      <div class="card">
+        <h3>📌 Mission Statement (과제 요약)</h3>
+        <p style="margin:0;font-size:14px;color:#1e293b;">
+          현행 <code>8×Cortex-A55 (PHY 5코어 + L3 75% 고정 / L1·L2·RF·L3 3코어 + L3 25% 공유)</code> 구조의 비대칭 자원 한계와 시스템 클럭(<code>CPU/DSU/MIF/DRAM</code>) 민감도를 극복하고,
+          <strong>Pre-6G/6G (<code>400MHz · 8Rx DL Rank 8 · 4Tx UL Rank 4 · FR3 · Multi-RAT</code>)</strong> 시대에 대응하는
+          <strong>클럭 비의존 실시간 서브시스템(<code>TIM/TCM</code> · <code>MSP/MVP</code> · 자율 HW 체인) 및 Cross-Layer(Framework·PHY·L1·LMAC/MAC·RF MCU·L3) 최적 아키텍처</strong>를 정립한다.
+        </p>
+      </div>
+
+      <h3>2. 현행 아키텍처 심층 진단 (As-Is Pain Points)</h3>
+      <div class="card">
+        <ul>
+          <li><strong>구조적 근본 원인 (<code>5:3 코어 고착 &amp; 75:25 L3 분할</code>):</strong> Cortex-A55(8-stage 인오더, 1 HW 스레드/코어)의 <code>TIM/TCM</code> 부재 속 <code>FR2 DL 8CC + UL 4CC</code> 피크 방어를 위해 5코어와 L3 75%를 PHY 전용으로 고정(슬롯 고우선순위 동작으로 타 코어 Job Load-Balancing 불가) ➔ <code>L1·L2·RF·L3</code> 4개 계층이 3코어 + L3 25%에 과밀 집중.</li>
+          <li><strong>① System / DVFS 클럭 민감도 이슈:</strong> CPU / DSU / MIF / DRAM 클럭 하향 또는 Bus BW 점유율 상승 시 L3(25%)/DRAM 미스 및 DSU 접근 지연이 급증하여 <strong>UE Packet Loss · Assert Crash · Call Drop</strong> 발생.</li>
+          <li><strong>② <code>L1 ↔ PHY</code> 제어 경계 이슈:</strong> L1(<code>Rx DC remover, IQ comp, decimation, dmixer, DGC</code> + 상위 시나리오 제어)과 PHY(DL <code>FFT➔CE➔TI➔SD➔Dec</code> &amp; <code>SSB/TRS/CSI-RS</code> 트래킹/피드백, UL <code>Enc/Mod/Half-shifter/Windowing/Dynamic Tx Filter</code> &amp; <code>PA/SM/FEM/Switch</code> 제어) 간 복잡 시나리오에서 <strong>Cold Miss 및 IPC 지연</strong>이 발생하며, 시그널링 순서 미세 어긋남에도 PHY 오동작 유발.</li>
+          <li><strong>③ <code>PHY ↔ HW LMAC ↔ L2 MAC</code> 데이터 체인 타이밍 이슈:</strong> DL(PHY ➔ HW LMAC ➔ MAC 파싱) 및 UL(<code>UL Grant</code> IPC 교환 ➔ UL MAC 인코딩) 경로에서 <strong>Max TP 시 UL MAC 타이밍 밀림(<code>N2</code> 데드라인 위반)</strong>과 체인 간 Operation Timing 불일치 상시 발생.</li>
+          <li><strong>④ Pre-6G / 6G (<code>8Rx/4Tx · 400MHz · FR3</code>) 확장 한계:</strong> 대역폭 4배(400MHz), 8×8 행렬 연산 8배, 1-Slot 버퍼 <code>2.71~5.60 MB</code>, 제어 부하 3.8배 폭증과 함께 <strong>8Rx/4Tx(<code>t4r8</code>) RFIC/RFFE 제어 Latency 급증</strong>으로 현행 구조 연장 불가.</li>
+        </ul>
+      </div>
+
+      <h3>3. To-Be 아키텍처 전환 4대 방향</h3>
+      <div class="card">
+        <ol>
+          <li><strong>로컬 결정론 메모리(<code>TIM/TCM/LLRAM</code>) 도입 ➔ <code>L3 75% 해방</code> &amp; <code>DVFS 무결성</code>:</strong> PHY/L1 핵심 Hot 루프를 0-wait 로컬 메모리에 상주시켜 MIF/DSU 클럭 비의존 <code>WCET</code>를 확보하고 공유 L3를 L2/L3에 반환.</li>
+          <li><strong>하위 HW 제어 디커플링 (<code>Atomic Command Descriptor</code> + 자율형 <code>Stage Manager</code>):</strong> 건별 시그널링과 심볼 단위 수천 회 MMIO 제어를 슬롯 디스크립터 + HW 자율 체인으로 전환해 <code>L1-PHY</code> 꼬임 제거 및 5코어 고착 완화.</li>
+          <li><strong><code>PHY-LMAC-MAC</code> 초고속 파이프라인 (<code>UL Fast-Path</code> &amp; <code>HW LMAC</code> 확장):</strong> <code>UL Grant</code> 공유 디스크립터 직결 + UL MAC 사전 조립(Pre-build) + Dual-TB(2-CW) <code>HW LMAC</code>/Zero-Copy DMA 오프로드 확대.</li>
+          <li><strong>Time-Triggered <code>RF MCU</code> 분담 &amp; Multi-RAT 격리:</strong> <code>PA/SM/FEM/Switch/Filter</code> 실시간 제어를 시간 태그 명령 큐 기반 <code>RF MCU</code>로 오프로딩하여 8Rx/4Tx RFFE 지연 은폐 + L3 Cold 코드 DRAM 격리.</li>
+        </ol>
+      </div>
+
+      <h3>4. Cross-Layer 5대 경계 계약 (Interface Contract Matrix)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:10%">ID</th><th style="width:22%">연동 경계</th><th style="width:32%">현재 병목 현상</th><th style="width:36%">선행 과제 핵심 개선 목표</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>IF-1</strong></td><td><code>Framework ↔ 전 계층</code></td><td>MIF/DSU 저클럭 Crash/Drop, L3 75:25 불균형</td><td>Hot/Cold 분리, <code>TIM/TCM</code> 상주 기준, 비긴급 IRQ 격리(<code>L2VIC/CLIC</code>형)</td></tr>
+            <tr><td><strong>IF-2</strong></td><td><code>L1 ↔ PHY</code></td><td>복잡 시나리오 Cold Miss, IPC 지연, 메시지 꼬임</td><td>슬롯 단위 Atomic Command Descriptor 통합 및 상태 머신 단순화</td></tr>
+            <tr><td><strong>IF-3</strong></td><td><code>PHY ↔ LMAC ↔ MAC</code></td><td>Max TP 시 UL Grant IPC ➔ UL MAC 타이밍 밀림</td><td>UL Fast-Path + 사전 조립(Pre-build) + 2-CW <code>HW LMAC</code> 오프로드 경계 확정</td></tr>
+            <tr><td><strong>IF-4</strong></td><td><code>PHY ↔ RF MCU ↔ RFFE</code></td><td>8Rx/4Tx 전환 시 PA/SM/FEM/Switch 제어 지연 증가</td><td>Time-Triggered RF 명령 큐 규격화 및 PHY ↔ RF MCU R&amp;R 재정립</td></tr>
+            <tr><td><strong>IF-5</strong></td><td><code>L3 ↔ L1/L2</code></td><td>Multi-RAT 거대 코드의 25% L3 캐시 오염</td><td>LTO/PGO 코드 밀집화, Cold 코드 DRAM 격리, 코어/스레드 Affinity 격리</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5. 단계별 추진 로드맵 (Study-First ➔ Freeze Gate ➔ Focused PoC)</h3>
+      <div class="card">
+        <ul>
+          <li><strong>Phase 1 [M1~M3 · 정량 진단 &amp; 합동 스터디]:</strong> Framework+PHY 주도 <code>8×A55</code> 4대 정량 Audit(ETM Hot/Cold, PMU MMIO 스톨, DSU L3/Snoop, DVFS 클럭별 <code>WCET</code>) + 전 계층(<code>IF-1~IF-5</code>) 병목 워크숍.</li>
+          <li><strong>Phase 2 [M4~M6 · 6G 타겟 아키텍처 동결 Gate]:</strong> 차세대 서브시스템(<code>MSP/MVP</code> · <code>Cortex-R82</code> · <code>TIM/LLRAM</code> 용량) 및 HW 오프로드(<code>Stage Manager</code> · <code>LMAC</code> · <code>RF MCU</code>) 기능 분할 확정 ➔ <strong>집중 PoC 타겟 선정</strong>.</li>
+          <li><strong>Phase 3 [M7~M12 · 핵심 구조 PoC 집중 개발]:</strong> 최우선 병목(DVFS 내성 Hot-Path, UL PHY-LMAC-MAC Fast-Path, VP 차세대 코어 검증 등) 프로토타이핑 및 차기 모뎀 본 과제 이관 스펙 발행.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Executive Proposal & 12 Functional Tasks -->
+  <div id="tab-exec" class="tab-panel" style="display:none;">
+    <div class="copy-bar">
+      <span>📊 팀장님 · 개발실장님 제출용 선행 과제 계획서 본문 &amp; 개별 기능과제 마스터 리스트 (F-01 ~ F-12)</span>
+      <button class="copy-btn" onclick="copySection('exec-content', this)">📋 계획서 &amp; 기능과제 리스트 복사</button>
+    </div>
+
+    <div id="exec-content">
+      <h2>2.1 상위 선행 과제 계획서 본문 (팀장님 · 개발실장님 보고용)</h2>
+      <div class="card">
+        <ul>
+          <li><strong>과제명:</strong> <strong>Pre-6G/6G 다중안테나(8Rx/4Tx)·광대역 대응 모뎀 Cross-Layer 병목 해소 및 차세대 서브시스템 아키텍처 선행 연구</strong></li>
+          <li><strong>추진 배경 및 필요성:</strong>
+            현행 <code>8×Cortex-A55</code> 모뎀은 <code>TIM/TCM</code> 부재 속 <code>FR2 DL 8CC + UL 4CC</code> 방어를 위해 <strong>PHY 5코어 고정 + L3 캐시 75% 독점</strong> 구조로 운용되어, 잔여 <strong>3코어 + L3 25%에 과밀된 <code>L1·L2·RF·L3</code></strong>에서 ① 저전력 DVFS(MIF/DSU 클럭 하향) 시 <strong>Call Drop/Crash</strong>, ② Max TP 시 <strong>UL MAC 타이밍 밀림</strong>, ③ 복잡 시나리오 <strong>L1-PHY Cold Miss</strong>가 발생 중임. Pre-6G/6G(<code>400MHz · 8Rx/4Tx · FR3</code>) 진입 시 연산·버퍼 4~8배 증가 및 <strong>8Rx/4Tx RFFE 제어 지연 급증</strong>으로 현행 구조 연장이 불가능하여 전 계층 통합 아키텍처 재설계가 필수적임.
+          </li>
+          <li><strong>핵심 정량 목표 (KPI 안):</strong>
+            <br>① <strong>[안정성/전력]</strong> MIF/DSU 최저 클럭(DVFS) 구간 실시간 경로 데드라인 위반 및 Call Drop/Crash <strong>0건</strong>
+            <br>② <strong>[자원 불균형 해소]</strong> 로컬 <code>TIM/TCM</code> 및 자율 HW 체인 도입으로 PHY의 공유 L3 독점률 축소(<code>75% ➔ 20% 이하</code> 또는 분리) 및 비-PHY 가용 캐시 <strong>3배 이상 회복</strong>
+            <br>③ <strong>[타이밍 마진]</strong> Max TP 및 Pre-6G 8Rx/4Tx 기준 <code>PHY-LMAC-MAC</code> UL <code>N2</code> 타이밍 마진 <strong>30% 이상 개선</strong> 및 RFFE 스위칭 가드 타임 100% 충족
+          </li>
+          <li><strong>추진 전략:</strong> <strong>Phase 1(1~3개월 정량 진단 &amp; 전 계층 스터디)</strong> ➔ <strong>Phase 2(4~6개월 HW-SW 기능 분할 Gate 확정)</strong> ➔ <strong>Phase 3(7~12개월 고-ROI 핵심 병목 PoC 집중 개발 및 차기 칩 스펙 이관)</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>2.2 개별 기능과제(Sub-Project) 마스터 리스트 (총 12개 항목: P0 핵심 7건 + P1 확장 5건)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:6%">코드</th>
+              <th style="width:6%">등급</th>
+              <th style="width:22%">개별 기능과제명</th>
+              <th style="width:14%">주관 / 협업</th>
+              <th style="width:19%">해결 대상 현안</th>
+              <th style="width:19%">핵심 연구·개발 내용</th>
+              <th style="width:14%">최종 산출물</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>F-01</strong></td><td><span class="p0">P0</span></td>
+              <td><strong>전 계층 정량 프로파일링 및 DVFS(MIF/DSU) 민감도 진단 체계 구축</strong></td>
+              <td><strong>Framework</strong><br>PHY·L1·L2</td>
+              <td>MIF/DSU 저클럭 시 Latency 급증 및 Crash/Drop 원인 불명</td>
+              <td>ETM Hot/Cold 99% CDF 실측, PMU MMIO 스톨·DSU Snoop·L3(75:25) 미스 계측</td>
+              <td>정량 병목 진단서 &amp; <code>TIM</code> 용량 산출서</td>
+            </tr>
+            <tr>
+              <td><strong>F-02</strong></td><td><span class="p0">P0</span></td>
+              <td><strong>Hot/Cold 분리 및 <code>TIM/TCM</code> 기반 클럭 비의존 실시간 구조 설계</strong></td>
+              <td><strong>Framework·PHY</strong><br>L1</td>
+              <td>외부 DRAM/DSU 클럭 변동에 실시간 제어 타이밍이 흔들리는 문제</td>
+              <td>3-Tier 메모리(<code>TIM</code>➔<code>LLRAM</code>➔<code>DRAM</code>) 배치 규칙 및 <code>cpuidle</code> 보호 설계·PoC</td>
+              <td>Hot/Cold 분리 PoC &amp; DVFS 내성 검증서</td>
+            </tr>
+            <tr>
+              <td><strong>F-03</strong></td><td><span class="p0">P0</span></td>
+              <td><strong>차세대 모뎀 코어(<code>RISC-V MSP+MVP</code> / <code>Cortex-R82</code>) 평가 및 VP 검증</strong></td>
+              <td><strong>Framework·PHY</strong><br>SoC</td>
+              <td><code>TIM/TCM</code> 부재로 인한 PHY L3 75% 독점 및 8코어 면적·전력 한계</td>
+              <td><code>MSP</code>(<code>CLIC</code>) + 모듈형 <code>MVP</code>(<code>RVV 1.0</code>) 후보 IP 정량 비교 및 VP 커널 검증</td>
+              <td>차세대 CPU 서브시스템 스펙서 &amp; VP 리포트</td>
+            </tr>
+            <tr>
+              <td><strong>F-04</strong></td><td><span class="p0">P0</span></td>
+              <td><strong>PHY Rx/Tx HW 체인 자율 시퀀서(<code>Stage Manager</code>) 및 슬롯 디스크립터 설계</strong></td>
+              <td><strong>PHY</strong><br>SoC·HW</td>
+              <td><code>FR2 8DL+4UL</code> 대응 PHY 5코어 고착(Load-Balancing 불가) 및 심볼 ISR 과부하</td>
+              <td>Rx(<code>FFT➔CE➔TI➔SD➔Dec</code>)/Tx 자율 연속 구동 시퀀서 및 슬롯 디스크립터 정의</td>
+              <td>자율 HW 체인 HRS &amp; 코어 절감 분석서</td>
+            </tr>
+            <tr>
+              <td><strong>F-05</strong></td><td><span class="p0">P0</span></td>
+              <td><strong><code>L1 ↔ PHY</code> DFE·시나리오 제어 결합도 완화 및 Cold Miss 방지 구조</strong></td>
+              <td><strong>L1·PHY</strong><br>Framework</td>
+              <td>복잡 시나리오 Cold Miss, IPC 지연 및 시그널링 순서 꼬임 버그</td>
+              <td>DFE(<code>DC/IQ/Decim/Dmixer/DGC</code>)·시나리오 제어의 Atomic 슬롯 디스크립터 통합</td>
+              <td>차세대 L1-PHY I/F 규격 &amp; 프로토타입</td>
+            </tr>
+            <tr>
+              <td><strong>F-06</strong></td><td><span class="p0">P0</span></td>
+              <td><strong>Max TP 및 6G 대응 <code>PHY-LMAC-MAC</code> UL Grant Fast-Path 최적화</strong></td>
+              <td><strong>L2(MAC)·PHY</strong><br>LMAC HW</td>
+              <td>Max TP 시 <code>UL Grant</code> IPC 후 <strong>UL MAC 인코딩 타이밍 상시 밀림</strong></td>
+              <td><code>UL Grant</code> 공유 메모리 직결 + UL MAC 사전 조립(Pre-build) 파이프라인</td>
+              <td>UL Fast-Path PoC &amp; <code>N2</code> 마진 개선서</td>
+            </tr>
+            <tr>
+              <td><strong>F-07</strong></td><td><span class="p0">P0</span></td>
+              <td><strong>Pre-6G/6G <code>8Rx/4Tx</code> 대응 Time-Triggered <code>RF MCU</code> 저지연 제어 구조</strong></td>
+              <td><strong>RF(RF MCU)·PHY</strong><br>RFFE</td>
+              <td>8Rx/4Tx(<code>t4r8</code>) 전환 시 <code>PA·SM·FEM·Switch·Filter</code> 제어 지연 급증</td>
+              <td>시간 태그 명령 큐 기반 <code>RF MCU</code> 자율 시퀀싱 분담으로 PHY 제어 지연 은폐</td>
+              <td>PHY-RF MCU 분담 스펙 &amp; 타이밍 검증서</td>
+            </tr>
+            <tr>
+              <td><strong>F-08</strong></td><td><span class="p1">P1</span></td>
+              <td><strong>10~20 Gbps Dual-TB(2-CW) 대응 <code>HW LMAC</code> 패킷 파싱·오프로딩 확장</strong></td>
+              <td><strong>L2(MAC)</strong><br>LMAC HW</td>
+              <td>8Rx Rank 8(2-CW) 진입 시 2배로 폭증하는 패킷 파싱 및 CPU 복사 병목</td>
+              <td>Dual-TB 비동기 HARQ 및 Zero-Copy DMA(<code>DPMAIF</code>급) 오프로드 경계 정의</td>
+              <td>차세대 <code>HW LMAC</code> 오프로딩 요구사항서</td>
+            </tr>
+            <tr>
+              <td><strong>F-09</strong></td><td><span class="p1">P1</span></td>
+              <td><strong>Pre-6G <code>8Rx Rank 8</code> &amp; <code>4Tx Rank 4</code> (FR1/FR3) 다중 RS·전력 제어 설계</strong></td>
+              <td><strong>PHY·L1</strong><br>Algo·RF</td>
+              <td>8×8 연산(8배), <code>SSB/TRS/CSI-RS/PTRS</code> 트래킹 및 4PA Full-Power 부담</td>
+              <td>2-CW 상태 머신, FR3 PTRS 보상, <code>t4r8</code> Reciprocity 및 Full-Power Mode 2 설계</td>
+              <td>Pre-6G 8Rx/4Tx PHY/L1 제어 설계서</td>
+            </tr>
+            <tr>
+              <td><strong>F-10</strong></td><td><span class="p1">P1</span></td>
+              <td><strong><code>4G+5G+6G+NTN</code> Multi-RAT 동작 시 L3 캐시 간섭 격리 및 코드 밀집화</strong></td>
+              <td><strong>L3·Framework</strong></td>
+              <td>거대 L3 코드가 25% L3 캐시를 오염시켜 L1/L2 실시간성 악화</td>
+              <td>LTO/PGO 핫 경로 밀집화, Cold 코드 DRAM 격리, 코어/스레드 Affinity 격리</td>
+              <td>Multi-RAT 메모리·코어 격리 설계서</td>
+            </tr>
+            <tr>
+              <td><strong>F-11</strong></td><td><span class="p1">P1</span></td>
+              <td><strong>비대칭 인터럽트 격리(<code>L2VIC/CLIC</code>형) 및 Lock-Free IPC 고도화</strong></td>
+              <td><strong>Framework</strong><br>전 계층</td>
+              <td>비긴급 IRQ 및 스핀락/IPI가 실시간 슬롯 스레드를 선점·지연</td>
+              <td>비긴급/OAM IRQ 전담 라우팅 및 SPSC Lock-Free Cross-Layer IPC 표준화</td>
+              <td>차세대 RTOS IRQ/IPC 프레임워크</td>
+            </tr>
+            <tr>
+              <td><strong>F-12</strong></td><td><span class="p1">P1</span></td>
+              <td><strong>Cross-Layer 슬롯 타이밍 예산 표준화 및 CI 기반 <code>WCET</code> 회귀 게이트</strong></td>
+              <td><strong>전 계층 합동</strong><br>(Framework)</td>
+              <td>계층 간 암묵적 타이밍 가정 불일치로 통합 단계 뒤늦은 이슈 폭발</td>
+              <td>심볼/&mu;s 단위 공식 Timing Contract 제정 및 빌드별 <code>WCET</code> 초과 자동 탐지</td>
+              <td>6G Timing Contract 표준 &amp; CI 게이트</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-note">
+    <span>© 2026 KIHOKIL Tech Study Hub · Report #B4 (6G Pre-Study Setup, Confluence &amp; Executive Proposal)</span>
+    <span><a href="a55-transition-roadmap.html">← Report #B3 (8×A55 전환 &amp; 4대 Audit)</a> · <a href="../index.html">Tech Study 허브 →</a></span>
+  </footer>
+
+<script>
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.style.display = 'none'; });
+  document.getElementById(tabId).style.display = 'block';
+  document.querySelectorAll('.s-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+function copySection(elId, btn) {
+  var el = document.getElementById(elId);
+  var text = el ? el.innerText : '';
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = '✅ 클립보드에 복사 완료!';
+    setTimeout(function() { btn.textContent = orig; }, 2200);
+  });
+}
+</script>
+<script src="../assets/glossary_data.js"></script>
+<script src="../assets/glossary_widget.js"></script>
+</body>
+</html>
