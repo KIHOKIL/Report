@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오픽 &#x27;커뮤니티&amp;돌발주제&#x27; 완벽 대비! IH/AL 실전 공략 — OPIc Shadowing Trainer</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/shadowing_theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-bar">
+    <a class="nav-brand" href="../../index.html"><span class="nav-dot"></span> OPIc Study Hub</a>
+    <div class="nav-links">
+      <a href="../../../..">📚 Report Hub</a>
+      <a href="../../index.html">🎙️ 전체 OPIc 강의</a>
+      <a href="https://youtu.be/h-UhlLGLBbA" target="_blank">🎬 원본 YouTube ↗</a>
+      <a href="notes.md" target="_blank">📄 마크다운 노트</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">해커스 임지혜 · 지역 커뮤니티 &amp; 돌발 주제 (Community &amp; Unexpected Topics) · IH ~ AL (39:52)</div>
+      <h1>오픽 &#x27;커뮤니티&amp;돌발주제&#x27; 완벽 대비! IH/AL 실전 공략</h1>
+      <p class="hero-sub">돌발 주제인 &#x27;지역 커뮤니티&#x27; 및 &#x27;이벤트 경험&#x27; 기출 콤보를 통해 IH/AL 달성의 핵심인 유창성, 강세·인토네이션, 과거 시제 구사력을 집중 훈련합니다. 모범 스크립트와 회피형 패턴 및 실전 꿀팁을 제시합니다.</p>
+      <div class="hero-actions">
+        <a class="btn-pill primary" href="#trainer">🎙️ 쉐도잉 바로 시작</a>
+        <a class="btn-pill" href="https://youtu.be/h-UhlLGLBbA" target="_blank">🎬 원본 영상 보기 ↗</a>
+        <a class="btn-pill" href="../../index.html">← 강의 목록</a>
+      </div>
+    </div>
+    <div class="stats-panel">
+      <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">실전 콤보 스크립트</div></div>
+      <div class="stat-box"><div class="stat-val">10</div><div class="stat-lbl">AL 치환 플래시카드</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-reps">0회</div><div class="stat-lbl">내 누적 쉐도잉</div></div>
+      <div class="stat-box"><div class="stat-val">IH ~ AL</div><div class="stat-lbl">목표 레벨</div></div>
+    </div>
+  </header>
+
+  <!-- Enhanced Shadowing Control Toolbar -->
+  <div class="toolbar" id="trainer">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>⏱️ 타이머:</strong>
+        <span class="timer-display" id="timer">01:15</span>
+        <button class="primary" onclick="OpicTrainer.startTimer()">시작</button>
+        <button onclick="OpicTrainer.pauseTimer()">일시정지</button>
+        <button onclick="OpicTrainer.resetTimer(75)">IH 75초</button>
+        <button onclick="OpicTrainer.resetTimer(95)">AL 95초</button>
+      </div>
+      <div class="btn-group">
+        <strong>🔊 속도:</strong>
+        <button data-rate="0.75" onclick="OpicTrainer.setRate(0.75)">0.75x</button>
+        <button data-rate="0.95" class="active" onclick="OpicTrainer.setRate(0.95)">0.95x</button>
+        <button data-rate="1.05" onclick="OpicTrainer.setRate(1.05)">1.05x</button>
+        <button data-rate="1.15" onclick="OpicTrainer.setRate(1.15)">1.15x</button>
+        <button onclick="OpicTrainer.stopAllAudio()">⏹ 정지</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <strong>🧠 암기 모드:</strong>
+        <button data-blur="full" class="active" onclick="OpicTrainer.setBlurMode('full')">전체 보기</button>
+        <button data-blur="keywords" onclick="OpicTrainer.setBlurMode('keywords')">키워드만 보기 (클릭 확인)</button>
+        <button data-blur="blind" onclick="OpicTrainer.setBlurMode('blind')">🙈 Blind (한글만 보고 말하기)</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-into" class="active" onclick="OpicTrainer.toggleIntonation()">↘/↗ 억양·청크 표시</button>
+        <button id="btn-ko" onclick="OpicTrainer.toggleKo()">한글 숨기기</button>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="timer-bar"></div></div>
+  </div>
+
+  <!-- Live Echo Gap Status Banner -->
+  <div class="echo-banner" id="echo-status">
+    <span id="echo-text">🔊 에코 쉐도잉 진행 중...</span>
+    <button onclick="OpicTrainer.stopAllAudio()" style="background:#ef4444;color:#fff;border:none;">⏹ 에코 중지</button>
+  </div>
+
+  <!-- Section 1: 3-Combo Shadowing Scripts -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>1. 실전 콤보 스크립트 · 6대 강화 쉐도잉</h2>
+      <div class="btn-group" id="combo-tabs"></div>
+    </div>
+    <div id="combo-container"></div>
+  </section>
+
+  <!-- Section 2: Flashcards & Pronunciation -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>2. 콩글리시 ➔ AL 업그레이드 플래시카드</h2>
+      <div class="btn-group">
+        <button onclick="OpicTrainer.flipAll(true)">전체 정답 보기</button>
+        <button onclick="OpicTrainer.flipAll(false)">전체 가리기</button>
+      </div>
+    </div>
+    <div class="card-grid" id="card-grid"></div>
+    <h3 style="margin:24px 0 8px;font-size:16px;font-weight:600;">⚠️ 원어민 채점관 주의 발음 (클릭해 듣기)</h3>
+    <div class="pron-grid" id="pron-grid"></div>
+  </section>
+
+  <!-- Section 3: Quiz -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>3. 핵심 표현 & 시제 자가 점검 퀴즈</h2>
+      <span id="quiz-score" style="font-size:13px;color:var(--muted);">풀이 대기 중</span>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- Section 4: Checklist -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>4. 감점 회피 & 녹음 자가진단 체크리스트</h2>
+      <span style="font-size:13px;color:var(--muted);">🎙️ 녹음 후 내 목소리를 들으며 체크하세요</span>
+    </div>
+    <ul class="pen-list" id="pen-list"></ul>
+  </section>
+
+  <footer class="closing">
+    <div>
+      <h3>다른 OPIc 유튜브 강의도 바로 추가하고 싶으신가요?</h3>
+      <p>스마트폰 GitHub 앱에서 <code>[OPIc]</code> 이슈에 유튜브 링크만 붙여넣으면 1분 만에 이 쉐도잉 페이지가 자동 생성됩니다.</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 유튜브 강의 등록</a>
+      <a class="btn-pill" href="../../index.html" style="background:transparent;color:#fcfcfd;border-color:#3f3f46;">OPIc 허브로</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../../assets/shadowing_engine.js"></script>
+<script>
+var LESSON_DATA = {"slug_en": "community-al-lim-jihye", "title": "오픽 '커뮤니티&돌발주제' 완벽 대비! IH/AL 실전 공략", "topic": "지역 커뮤니티 & 돌발 주제 (Community & Unexpected Topics)", "instructor": "해커스 임지혜", "target_level": "IH ~ AL", "duration": "39:52", "summary": "돌발 주제인 '지역 커뮤니티' 및 '이벤트 경험' 기출 콤보를 통해 IH/AL 달성의 핵심인 유창성, 강세·인토네이션, 과거 시제 구사력을 집중 훈련합니다. 모범 스크립트와 회피형 패턴 및 실전 꿀팁을 제시합니다.", "combos": [{"id": "q1", "short_tab": "Q1. 커뮤니티 소개", "badge": "Q1 · 묘사 (현재 시제)", "yt_start": 288, "question": "What kinds of community groups are available in your neighborhood? Please describe their features, and tell me which one you are involved in.", "tip": "자신이 특정 커뮤니티에 적극적으로 참여하지 않더라도 당황하지 말고 회피형 도입 문구('I'm not the type of person who...')를 활용해 답변을 자연스럽게 시작하세요.", "chunks": [{"label": "도입 · 회피형 답변", "en": "Well, honestly, [I'm not the type of person who] / actively joins local communities. So, [it's not easy for me to] think of them right away. [Could you give me a second] to think about it?", "ko": "솔직히 저는 지역 커뮤니티에 적극적으로 참여하는 타입은 아닙니다. 그래서 바로 떠올리기가 쉽지 않네요. 생각할 시간을 잠시 주시겠어요?"}, {"label": "본문 · 동네 상황 설명", "en": "Since [I live in a campus town], / I think [there're lots of small communities] among students. Some people who like sports work out together, / and [I often see people riding bicycles] or going running in groups.", "ko": "제가 대학가 근처에 살다 보니 학생들 사이에 소규모 커뮤니티가 많은 것 같아요. 운동을 좋아하는 사람들은 함께 운동하고, 그룹으로 자전거를 타거나 러닝을 하는 모습을 자주 봅니다."}, {"label": "본문 · 내가 속한 그룹", "en": "[As for me], I don't really join any local community in my neighborhood. [The only community I belong to is] a university club. [I'm a member of a school band], and I play the guitar.", "ko": "저로 말씀드릴 것 같으면, 동네 지역 커뮤니티에는 딱히 참여하지 않아요. 제가 속한 유일한 커뮤니티는 대학 동아리입니다. 저는 학교 밴드 부원이고 기타를 칩니다."}, {"label": "결론 · 가치 및 이유", "en": "Band activities [are very important to me] / because [they give me energy], and they're [one of the most enjoyable parts of my life]. I can [express myself through music] with people who [share the same passion].", "ko": "밴드 활동은 제게 활력을 주고 삶에서 가장 즐거운 부분 중 하나라 제게 매우 중요합니다. 같은 열정을 가진 사람들과 음악을 통해 제 자신을 표현할 수 있거든요."}]}, {"id": "q2", "short_tab": "Q2. 행사 참여 경험", "badge": "Q2 · 경험 (과거 시제)", "yt_start": 824, "question": "Please describe your experience participating in a local community, including when, where, with whom, and any memorable moments.", "tip": "경험을 이야기할 때는 반드시 일관된 과거 시제를 사용해야 합니다. 단순 사실 나열보다는 현장 분위기와 자신의 감정을 극적으로 묘사하세요.", "chunks": [{"label": "도입 · 행사 소개 및 계기", "en": "In my city, Seoul, [there's a fireworks festival] almost every year. It's loved by many people, / but honestly, it's also [super crowded and exhausting]. However, last year [I finally decided to go] for the first time.", "ko": "제가 사는 서울에서는 거의 매년 불꽃축제가 열립니다. 많은 사랑을 받는 행사지만, 솔직히 사람이 정말 많고 피곤하기도 해요. 하지만 작년에 마침내 처음으로 가기로 결심했습니다."}, {"label": "본문 · 대기 과정 및 현장감", "en": "The festival started around 7 p.m., / but my friend and I [arrived way earlier] to [get a good spot]. We [spread a picnic mat] and waited all day. Surprisingly, [waiting was even more fun] than the festival itself.", "ko": "축제는 저녁 7시경 시작했지만, 친구와 저는 좋은 자리를 잡기 위해 훨씬 일찍 도착했습니다. 돗자리를 펴고 온종일 기다렸는데, 놀랍게도 기다리는 시간이 축제 자체보다 훨씬 더 재미있었습니다."}, {"label": "본문 · 불꽃놀이 감상 묘사", "en": "When the fireworks began, / I saw colorful and [gorgeous fireworks in the sky], and [they were beyond words]. They were [absolutely mind-blowing]. [What made the festival more special was] the autumn night sky and emotional music.", "ko": "불꽃놀이가 시작되었을 때 하늘에 펼쳐진 알록달록하고 화려한 불꽃을 보았는데 말로 표현할 수 없을 정도였습니다. 그야말로 대단히 경이로웠습니다. 축제를 더욱 특별하게 만든 것은 가을 밤하늘과 감성적인 음악이었습니다."}, {"label": "결론 · 총평 및 마무리", "en": "[I felt really happy] because [I could enjoy this moment] with my friend. Even though the traffic was terrible getting home, / [it's a very good memory that I won't forget].", "ko": "친구와 이 순간을 함께 즐길 수 있어서 정말 행복했습니다. 집에 돌아올 때 교통체증은 끔찍했지만, 잊지 못할 매우 좋은 추억입니다."}]}, {"id": "q3", "short_tab": "Q3. 새해 이벤트 경험", "badge": "Q3 · 구체적 경험 (AL 고득점)", "yt_start": 1517, "question": "Please describe the community events held in your area to celebrate New Year's Day and how people felt about them.", "tip": "새해 해돋이 감상이나 보신각 타종 행사 등 구체적인 한국의 새해 이벤트를 소재로 삼고, 생생한 구어체 표현(This is..., hangover, felt touched)을 활용하세요.", "chunks": [{"label": "도입 · 회피 및 화제 제시", "en": "[I'm not 100 percent sure if] this is a community event, / but in my neighborhood, [there's this famous spot for] watching the sunrise on New Year's Day.", "ko": "이것이 커뮤니티 이벤트인지 100% 확신할 수는 없지만, 저희 동네에는 새해 해돋이를 보기로 유명한 장소가 있습니다."}, {"label": "본문 · 솔직한 생생한 경험담", "en": "[To be honest], it was [freezing cold], so I [slightly regretted going at first]. Plus, [I was hungover from drinking too much] with my friends [the night before].", "ko": "솔직히 말해서 날씨가 뼈가 시릴 정도로 추워서 처음에는 간 것을 살짝 후회했습니다. 게다가 전날 밤 친구들과 술을 너무 많이 마셔서 숙취도 있었습니다."}, {"label": "본문 · 일출 순간의 감동", "en": "However, [as soon as the sun came up], / everyone started saying 'Happy New Year'. At that moment, [I felt really touched and happy]. [The atmosphere was warm] even though the weather was cold.", "ko": "하지만 해가 떠오르자마자 모두가 '새해 복 많이 받으세요'라고 말하기 시작했습니다. 그 순간 정말 감동받았고 행복했습니다. 날씨는 추웠지만 분위기는 따뜻했습니다."}, {"label": "결론 · 하이라이트 및 감사", "en": "On the way back home, / we [stopped by a famous local restaurant] and had a [hearty breakfast together]. After that, I went home and [took a long nap]. [I'm thankful for everything that happened].", "ko": "집으로 돌아오는 길에 유명한 동네 맛집에 들러 든든하게 아침 식사를 함께 했습니다. 그 후 집에 와서 단잠을 잤습니다. 일어난 모든 일에 감사합니다."}]}], "cards": [{"bad": "I don't know well about this.", "good": "I'm not the type of person who... / Could you give me a second to think about it?", "note": "질문을 받고 당황했을 때 자연스럽게 시간을 버는 AL급 고급 회피 표현"}, {"bad": "I spent good time.", "good": "It was one of the most enjoyable parts of my life.", "note": "단순한 표현 대신 인생의 가장 즐거운 순간이었음을 강조하는 표현"}, {"bad": "Very good / Very nice", "good": "beyond words / mind-blowing / gorgeous", "note": "단조로운 형용사 대신 풍부한 원어민 감정/상태 묘사 어휘 사용"}, {"bad": "The reason why it was good is...", "good": "What made the event more special was...", "note": "Because 대신 주어절(What made~)을 활용해 문장의 격을 높이는 AL 패턴"}, {"bad": "It was very cold.", "good": "It was freezing cold.", "note": "극심한 추위를 생생하게 전달하는 강조 형용사"}, {"bad": "I had a headache from alcohol.", "good": "I was hungover from drinking too much the night before.", "note": "숙취가 있었다는 자연스러운 일상 구어체 표현"}, {"bad": "I felt good.", "good": "I felt really touched and happy.", "note": "'감동받았다'는 심정을 구체적으로 나타내는 표현"}, {"bad": "Ate a big breakfast", "good": "Had a hearty breakfast", "note": "'푸짐하고 든든한 식사'를 뜻하는 AL 권장 어휘"}, {"bad": "I slept a lot.", "good": "Took a long nap / Rested up", "note": "휴식을 취하거나 단잠을 잤다는 세련된 표현"}, {"bad": "Around 7:00", "good": "Around like 7-ish", "note": "숫자 뒤에 -ish를 붙여 대략적인 시간을 나타내는 원어민 구어체"}], "pronunciations": [{"word": "atmosphere", "ipa": "[ˈætməsfɪər]", "tip": "첫 음절 'æ'에 강세가 있습니다. '애모스피어'로 뒤에 강세를 주면 채점관이 알아듣지 못하므로 [애트머스피어]로 정확히 강세를 살리세요."}, {"word": "comfortable", "ipa": "[ˈkʌmfətəbl]", "tip": "컴포터블이 아니라 첫 음절에 강세를 두어 [컴프터블]처럼 3음절로 빠르게 발음합니다."}, {"word": "exhausting", "ipa": "[ɪɡˈzɔːstɪŋ]", "tip": "h 발음이 무음 처리되며 '익조스팅'으로 발음됩니다. '진이 빠지는' 느낌을 살려 인토네이션을 올려주세요."}, {"word": "hearty", "ipa": "[ˈhɑːrti]", "tip": "t 발음이 부드러운 플랩음(r)으로 변하여 [하리]에 가깝게 발음하며 든든한 느낌을 강조합니다."}], "quiz": [{"q": "OPIc 평가에서 IH와 AL을 가르는 가장 중요한 밑바탕 요소는 무엇인가요?", "opts": ["어려운 단어 100개 암기하기", "문장의 유창성과 전달력(강세·인토네이션)", "답변 시간을 무조건 3분 이상 채우기", "질문의 모든 소문항에 일일이 답변하기"], "ans": 1, "exp": "OPIc 채점관은 답변의 길이보다 부드럽고 자연스럽게 말하는 유창성(Fluency), 강세(Stress), 인토네이션(Intonation)을 가장 핵심적으로 평가합니다."}, {"q": "생소하거나 모르는 돌발 질문을 받았을 때 가장 유용한 AL급 회피 전략 문장은?", "opts": ["I don't know. Next question please.", "I'm not the type of person who actively joins this, but could you give me a second to think about it?", "This question is too difficult for me.", "Sorry, I cannot speak English well."], "ans": 1, "exp": "모른다고 포기하거나 정적을 두는 대신, 자신이 그런 타입이 아님을 밝히며 생각할 시간을 요구하는 자연스러운 회피 프레이징이 고득점에 유리합니다."}, {"q": "'경험(Experience)' 유형 문제를 답변할 때 시제와 관련해 절대 저지르면 안 되는 실수는?", "opts": ["현재완료 시제를 섞어 쓰는 것", "과거 시제를 써야 하는 경험 답변에서 설명에 치중하여 현재 시제만 나열하는 것", "과거 동사 변형을 사용하는 것", "접속사(as soon as, when)를 사용하는 것"], "ans": 1, "exp": "경험 문제는 지나간 사건에 대한 스토리텔링이 핵심이므로, 과거 시제(did, went, felt)를 정확하게 구사하지 않고 현재 시제로 일반 묘사만 하면 감점됩니다."}, {"q": "강사가 강조한 'be동사' 발음 및 전달력 꿀팁은 무엇인가요?", "opts": ["is, am, are는 항상 크고 길게 발음한다.", "be동사는 내용어가 아니므로 축약(I'm, It's, There's)하거나 가볍게 넘어간다.", "be동사 뒤에서 무조건 3초간 쉰다.", "be동사만 높은 피치로 인토네이션을 준다."], "ans": 1, "exp": "be동사, 관사, 전치사 등 기능어(Function words)는 강세를 빼고 축약하여 빠르게 지나가야 문장의 굴곡(인토네이션)이 살고 유창하게 들립니다."}], "penalties": ["답변 길이만 늘리려고 인토네이션 없이 밋밋하게 로봇처럼 읽으면 암기 티가 나서 IH/AL이 불가능합니다.", "be동사(is, am, are)나 전치사를 길게 늘여 빼는 습관(예: The problem is...)은 유창성 감점의 주원인입니다.", "경험 문제에서 특정 장소나 축제에 대한 '일반적 설명(현재시제)'만 하다가 끝내면 '경험 미답변'으로 간주됩니다.", "질문의 모든 세부 질문(when, where, who)에 집착하다가 정작 메인 스토리의 흐름을 놓치지 마세요.", "시작 문장과 마무리 문장을 모든 문제에서 똑같은 템플릿 문구로 통일하면 암기형 답변(NH/IL/IM1)으로 처리될 수 있습니다."], "youtube_id": "h-UhlLGLBbA", "youtube_url": "https://youtu.be/h-UhlLGLBbA", "raw_title": "오픽 노베이스라면 무조건 이것부터 알고 가야 합니다💥 | 해커스 임지혜", "channel": "해커스 토익스피킹·오픽", "created": "2026-12-12"};
+OpicTrainer.init(LESSON_DATA, "2026-12-12_community-al-lim-jihye");
+</script>
+</body>
+</html>
