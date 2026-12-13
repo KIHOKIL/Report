@@ -116,13 +116,97 @@
   </section>
 
   <div class="section-tabs" role="tablist">
-    <button class="s-tab active" onclick="showTab('tab-method', this)">0. 셋업 6원칙 · Gray 영역 거버넌스 &amp; 인터뷰</button>
+    <button class="s-tab active" onclick="showTab('tab-2027', this)">🏆 2027 공식 과제 제안서 (4대 과제 · 35명 PM · ROI)</button>
+    <button class="s-tab" onclick="showTab('tab-method', this)">0. 셋업 6원칙 · Gray 영역 거버넌스 &amp; 인터뷰</button>
     <button class="s-tab" onclick="showTab('tab-conf', this)">1. Confluence 과제 상세 페이지 원고</button>
-    <button class="s-tab" onclick="showTab('tab-exec', this)">2. 팀장·개발실장님 제출용 계획서 &amp; 15대 기능과제</button>
+    <button class="s-tab" onclick="showTab('tab-exec', this)">2. 세부 15대 기능과제 (F-01~F-15)</button>
+  </div>
+
+  <!-- TAB 2027: Official 2027 Proposal (4 Sub-tasks, 35-person PM, ROI & Business Impact) -->
+  <div id="tab-2027" class="tab-panel">
+    <div class="copy-bar">
+      <span>🏆 2027년 1~11월 공식 선행 과제 제안서 완성본 (4대 하위 기능과제 · 35명 PM · Evaluation/ROI · 개선 &amp; 사업화 효과)</span>
+      <button class="copy-btn" onclick="copySection('proposal-2027', this)">📋 2027 공식 제안서 전체 복사</button>
+    </div>
+
+    <div id="proposal-2027">
+      <h2>1. 대표 과제명 &amp; 4대 하위 기능과제 구성</h2>
+      <div class="callout">
+        <strong>📌 전체 대표 과제명:</strong> <strong>「Pre-6G/6G 대응 차세대 모뎀 서브시스템(<code>MSP/MVP</code>) · HW 오프로딩 및 Cross-Layer Zero-Wait 아키텍처 선행 연구」</strong>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:8%">코드</th><th style="width:30%">하위 기능과제명</th><th style="width:16%">주관 / 협업</th><th style="width:46%">핵심 연구 내용 및 최종 산출물 (Deliverables)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>과제 1</strong></td>
+              <td><strong>차세대 PHY 서브시스템(<code>MSP/MVP</code>) 도입을 위한 <code>1CC MSP</code> 포팅 · HW-SW Co-design 및 <code>PPA</code> 정량 평가</strong></td>
+              <td><strong>PHY</strong><br>Framework · SoC</td>
+              <td>• <code>1CC</code> PHY 핵심 경로 <code>MSP</code> 포팅 &amp; <code>TIM/TCM</code> 배치, HW-SW Co-design<br>• <strong>산출물:</strong> <code>1CC MSP 포팅 프로토타입(VP/FPGA)</code>, <code>HW-SW Co-design 스펙서</code>, <strong><code>8×A55 vs MSP/MVP PPA·ROI 최종 평가서</code></strong></td>
+            </tr>
+            <tr>
+              <td><strong>과제 2</strong></td>
+              <td><strong>MAC Layer Data Plane <code>DRAM Access</code> 부하 저감을 위한 Encoding · Scheduler <code>HW Offloading</code> 확대 연구</strong></td>
+              <td><strong>L2(MAC)</strong><br>PHY · HW</td>
+              <td>• Max TP/2-CW/4Tx 시 MAC DRAM 접근 프로파일링 및 Encoding·Scheduler HW 오프로딩 확장<br>• <strong>산출물:</strong> <code>MAC DRAM 병목 실측서</code>, <strong><code>MAC Encoding·Scheduler HW Offload HRS</code></strong>, <code>UL N2 마진 개선 시뮬레이션</code></td>
+            </tr>
+            <tr>
+              <td><strong>과제 3</strong></td>
+              <td><strong>RF 전용 <code>MCU</code> 기반 RFFE 독립 제어 확대 및 Dynamic 시나리오 저지연 직렬 I/F(<code>RFIC-BB-RFFE</code>) 운영 연구</strong></td>
+              <td><strong>RF</strong><br>PHY · L1</td>
+              <td>• <code>RF-PHY-L1</code> IPC 및 <code>RFIC-BB-RFFE</code> Serial I/F(MIPI 등) 대기 지연 개선, <code>RF MCU</code> RFFE 독립 처리 확대<br>• <strong>산출물:</strong> <code>RF-PHY-L1 제어 지연 분석서</code>, <strong><code>RF MCU RFFE 독립 제어 PoC</code></strong>, <code>Dynamic 8Rx/4Tx 타이밍 검증서</code></td>
+            </tr>
+            <tr>
+              <td><strong>과제 4</strong></td>
+              <td><strong>L1·PHY·RF <code>Rx/Tx Path On/Off</code> 통합 제어를 위한 <code>HW Sequencer</code> 기반 <code>Zero-Wait</code> · 저전력 프레임워크 연구</strong></td>
+              <td><strong>Framework</strong><br>L1 · PHY · RF</td>
+              <td>• <code>Rx/Tx Path On/Off</code> 다계층 IPC 통신을 <strong><code>HW Sequencer</code> 통합 프레임워크</strong>로 전환해 <code>Zero-Wait</code> &amp; 저전력 달성<br>• <strong>산출물:</strong> <code>Path On/Off 통합 시퀀스 규격</code>, <strong><code>Zero-Wait HW Sequencer PoC</code></strong>, <code>전환 지연·전력 절감 리포트</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 현행 8×A55 장단점 · 차세대 후보 3안 &amp; 6대 정량 Evaluation/ROI 기준</h2>
+      <div class="card">
+        <ul>
+          <li><strong>현행 <code>8×A55</code> 통합 구조 장단점:</strong> [장점] 단일 Armv8.2-A ISA·표준 툴체인·초기 TCO 최소 / [단점] <code>TIM/TCM</code> 부재 속 <code>FR2 8DL+4UL</code> 방어용 <code>PHY 5코어 + L3 75%</code> 고착 ➔ 비-PHY 4개 계층 <code>3코어 + L3 25%</code> 기아, <code>MIF/DSU</code> 저클럭 Crash, Max TP UL MAC 밀림, <code>HW MTE</code> 미지원, Multi-RAT DRAM 고갈, 6G <code>8Rx/4Tx</code> 확장 불가.</li>
+          <li><strong>정량 Evaluation 대상:</strong> <code>Option 0</code>(현행 A55 + SW Opt 기준선) vs <code>Option 1</code>(ARM 진화형: <code>PHY Cortex-R82 + L2/L3 A520/C1-Nano MTE</code>) vs <code>Option 2</code>(RISC-V 전략형: <code>PHY MSP+MVP + L2/L3 ARM</code>) + <strong>공통 HW 오프로드 3축(과제 2·3·4)</strong>.</li>
+          <li><strong>6대 ROI 평가 기준:</strong> ① 실시간성·6G 수용력(25%) · ② 면적/전력/메모리 효율(20%) · ③ 개발비·Hidden TCO(20%) · ④ 품질/보안/<code>MTE·MPU</code> 디버깅(15%) · ⑤ 상용화 일정 적기성(10%) · ⑥ Cross-Layer Gray 영역 해소(10%).</li>
+        </ul>
+      </div>
+
+      <h2>3. 2027년 1월 ~ 11월 (11개월) 인력 및 PM(Person-Month) 투입 계획 (`총 35명`)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>참여 그룹</th><th>인원</th><th>주요 담당 과제</th><th>Phase 1 (`1~3월`, 3M)</th><th>Phase 2 (`4~8월`, 5M)</th><th>Phase 3 (`9~11월`, 3M)</th><th>합계 PM (40% 병행)</th><th>(참고: 100% 전담)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PHY</strong></td><td><strong>11명</strong></td><td><strong>과제 1 주관</strong> (<code>1CC MSP</code>), 과제 3·4 협업</td><td>13.2 PM</td><td>22.0 PM</td><td>13.2 PM</td><td><strong>48.4 PM</strong></td><td>(121.0 PM)</td></tr>
+            <tr><td><strong>L1</strong></td><td><strong>6명</strong></td><td><strong>과제 4 공동 주관</strong> (<code>Path On/Off</code>), 과제 3 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr><td><strong>L2 (MAC)</strong></td><td><strong>6명</strong></td><td><strong>과제 2 주관</strong> (<code>MAC HW Offloading</code>)</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr><td><strong>RF</strong></td><td><strong>6명</strong></td><td><strong>과제 3 주관</strong> (<code>RF MCU</code> RFFE 독립), 과제 4 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr><td><strong>Framework</strong></td><td><strong>6명</strong></td><td><strong>과제 4 주관</strong> (<code>HW Sequencer</code>), 과제 1·PMU/VP</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr style="background:#f1f5f9;font-weight:700;"><td><strong>합계</strong></td><td><strong>35명</strong></td><td><strong>4대 기능과제 + 월간 <code>Cross-Layer ARB</code></strong></td><td><strong>42.0 PM</strong></td><td><strong>70.0 PM</strong></td><td><strong>42.0 PM</strong></td><td><strong>154.0 PM</strong></td><td><strong>(385.0 PM)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:#475569;margin-top:-8px;">※ 탄력 투입안 적용 시: <code>Phase 1(30%, 31.5 PM)</code> ➔ <code>Phase 2(50%, 87.5 PM)</code> ➔ <code>Phase 3(40%, 42.0 PM)</code> = <strong>총 161.0 PM</strong>.</p>
+
+      <h2>4. 기술적 개선 효과 &amp; 사업화 효과</h2>
+      <div class="card">
+        <ul>
+          <li><strong>📈 기술적 개선 효과:</strong> ① <code>1CC MSP</code>+<code>TIM/TCM</code>으로 PHY의 L3 75% 독점 해소(비-PHY 가용 캐시 <strong>3배+ 회복</strong>) 및 MIF/DSU 저클럭 무결성 확보, ② MAC Encoding·Scheduler HW 오프로딩으로 <strong>DRAM Access 대폭 절감</strong> 및 Max TP UL <code>N2</code> 마진 확보, ③ <code>RF MCU</code> 독립화 + <code>HW Sequencer</code> 통합으로 <code>Rx/Tx Path On/Off</code> 및 Serial I/F 지연 <strong><code>Zero-Wait</code> 달성</strong> 및 동적/대기 전력 절감.</li>
+          <li><strong>💼 사업화 효과:</strong> ① Qualcomm(<code>X85</code>)·Apple(<code>C2</code>)·MediaTek(<code>M90</code>) 정면 대응 가능한 <strong>차기 플래그십 5G-A/Pre-6G 저전력·고안정성 아키텍처 확보</strong>, ② DRAM/SRAM 대역폭 및 실리콘 면적(<code>PPA</code>) 최적화로 <strong>BOM 원가·8Rx/4Tx 발열 경쟁력 제고</strong>, ③ 2027년 11월 HRS/SRS 조기 동결로 <strong>차기 6G 양산 테이프아웃 일정 단축 및 재작업 리스크 제거</strong>, ④ 5개 그룹 간 Gray 영역(IPC 꼬임·타이밍 분쟁) 해소로 <strong>상용 디버깅 공수 획기적 절감</strong>.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <!-- TAB 0: Setup Methodology -->
-  <div id="tab-method" class="tab-panel">
+  <div id="tab-method" class="tab-panel" style="display:none;">
     <div class="copy-bar">
       <span>💡 출근 직후 5분 리마인드용: 타 Layer 세부 미팅 전 선행 과제를 완벽히 셋업하는 5대 원칙 &amp; 첫 30분 질문지</span>
       <button class="copy-btn" onclick="copySection('tab-method', this)">📋 이 탭 전체 텍스트 복사</button>
