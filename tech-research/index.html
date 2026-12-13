@@ -168,18 +168,31 @@
       </div>
     </div>
     <div class="hero-stats">
-      <div class="stat-box"><div class="stat-v">2 Tracks</div><div class="stat-l">핵심 엔지니어링 과제</div></div>
-      <div class="stat-box"><div class="stat-v">Phase 0–5</div><div class="stat-l">전 주기 웹 트래킹</div></div>
-      <div class="stat-box"><div class="stat-v">L1·L2·L3</div><div class="stat-l">Full-Stack 통합 범위</div></div>
-      <div class="stat-box"><div class="stat-v">FR1+FR3</div><div class="stat-l">8Rx/4Tx 타겟 대역</div></div>
+      <div class="stat-box"><div class="stat-v">5 Reports</div><div class="stat-l">#A1 · #B1~#B4 완비</div></div>
+      <div class="stat-box"><div class="stat-v">15 Tasks</div><div class="stat-l">선행 기능과제 (F-01~15)</div></div>
+      <div class="stat-box"><div class="stat-v">6 Groups</div><div class="stat-l">ARB Gray-Zone 거버넌스</div></div>
+      <div class="stat-box"><div class="stat-v">FR1+FR3</div><div class="stat-l">400MHz · 8Rx/4Tx · Multi-RAT</div></div>
     </div>
+  </section>
+
+  <!-- EXECUTIVE SYNTHESIS BANNER -->
+  <section style="background:#ffffff;border:1px solid #c7d2fe;border-left:5px solid #2e5bff;border-radius:12px;padding:22px 24px;margin-bottom:28px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <strong style="font-size:16px;color:#0f172a;">🧭 전체 연구 종합 합성 (Executive Synthesis — Track A &times; Track B 통합 결론)</strong>
+      <span style="font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;color:#2e5bff;background:#eef2ff;padding:3px 10px;border-radius:9999px;">UPDATED 2026-12-13 · ALL 5 REPORTS SYNCED</span>
+    </div>
+    <ul style="margin:0;padding-left:19px;font-size:13.8px;color:#1e293b;line-height:1.68;">
+      <li><strong>단일 근본 원인 진단:</strong> 현행 <code>8×Cortex-A55</code>의 <code>TIM/TCM</code> 부재 속 <code>FR2 DL 8CC + UL 4CC</code> 방어를 위한 <strong><code>PHY 5코어 고정(Load-Balancing 불가) + L3 75% 독점</code> vs <code>L1·L2·RF·L3 3코어 + L3 25% 기아</code></strong> 구조가 ① 저전력 DVFS(MIF/DSU 하향) Crash/Call Drop, ② Max TP UL MAC 타이밍 밀림, ③ 복잡 시나리오 L1-PHY Cold Miss를 연쇄 유발함 (<a href="modem-cpu-opt/a55-transition-roadmap.html"><strong>Report #B3</strong></a>).</li>
+      <li><strong>Pre-6G / 6G &amp; Multi-RAT 충격:</strong> <code>400MHz · 8Rx Rank 8(2-CW, ~8× 연산, 1-Slot 2.71~5.60 MB) · 4Tx Rank 4(SRS t4r8)</code>(<a href="pre6g-mimo/index.html"><strong>Report #A1</strong></a>)에 더해 <code>4G+5G+6G+NTN</code> 동시 활성 시 <strong>Cache Locality 붕괴 · IRAT HO 경합 · 사일로 코드 DRAM 고갈</strong> 및 <strong>8Rx/4Tx RFFE 제어 지연·숨은 6대 지뢰</strong>가 폭발함.</li>
+      <li><strong>아키텍처 &amp; 거버넌스 해법:</strong> 글로벌 4대 모뎀(<a href="modem-cpu-opt/index.html"><strong>Report #B1</strong></a>) 및 RISC-V <code>MSP+MVP</code>(<a href="modem-cpu-opt/riscv-modem-subsystem.html"><strong>Report #B2</strong></a>) 벤치마킹에 기반해 <strong>3-Tier 결정론 메모리(<code>TIM/TCM ➔ LLRAM ➔ DRAM</code>) + 자율 HW 체인(<code>Stage Manager</code>) + <code>UL Fast-Path/LMAC</code> + Time-Triggered <code>RF MCU</code> + <code>RAT-Agnostic</code> SW Reuse</strong>로 전환하며, 6개 그룹 분절(Gray 영역)은 <strong>월간 <code>Cross-Layer ARB</code> + 6개 그룹 지정 아키텍트(DRI) + 15대 선행 기능과제(<code>F-01~F-15</code>)</strong>로 돌파함 (<a href="modem-cpu-opt/prestudy-setup-guide.html"><strong>Report #B4 원클릭 복사 바이블 →</strong></a>).</li>
+    </ul>
   </section>
 
   <!-- TRACK B -->
   <main id="track-b" class="track-panel">
     <div class="section-head">
-      <h2>🖥️ [Track B] 모뎀 전체 SW(L1+L2+L3) &amp; CPU 시스템 파악 · 경쟁사 벤치마킹 · 최적화</h2>
-      <span class="status-pill">Current: Phase 0–1 (구조 수립 &amp; Deep Research 착수)</span>
+      <h2>🖥️ [Track B] 모뎀 전체 SW(L1+L2+L3+RF) &amp; CPU 시스템 파악 · 경쟁사 벤치마킹 · 6G 선행 과제 셋업</h2>
+      <span class="status-pill">Current: Report #B1~#B4 발행 완료 (선행 과제 셋업 &amp; Phase 0 Audit 준비 완료)</span>
     </div>
 
     <div class="phase-list">

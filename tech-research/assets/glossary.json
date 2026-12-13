@@ -164,7 +164,7 @@
     "aliases": [
       "RVV"
     ],
-    "full": "RISC-V Vector Extension (v1.0)",
+    "full": "RISC-V Vector Extension (`v1.0`)",
     "desc": "벡터 레지스터 길이에 독립적인(VLA) RISC-V 공식 벡터 연산 확장. OFDM FFT·MIMO 행렬·복소수 MAC 가속의 표준 기반",
     "cat": "CPU · DSP",
     "vendor": "RISC-V"
@@ -175,7 +175,7 @@
       "VLEN"
     ],
     "full": "Vector Register Length",
-    "desc": "RVV 하드웨어 구현에서 단일 벡터 레지스터의 비트 폭(128/256/512-bit 등). 바이너리 재컴파일 없이 성능 확장 가능",
+    "desc": "RVV 하드웨어 구현에서 단일 벡터 레지스터의 비트 폭(128~1024-bit). 바이너리 재컴파일 없이 병렬도 확장 가능",
     "cat": "CPU · DSP",
     "vendor": "RISC-V RVV"
   },
@@ -185,7 +185,7 @@
       "VCIX"
     ],
     "full": "Vector Coprocessor Interface Extension",
-    "desc": "SiFive RISC-V 코어가 외부 전용 가속기(FFT/필터/NPU)를 초저지연으로 직접 제어하기 위한 코프로세서 인터페이스",
+    "desc": "SiFive RISC-V 코어가 외부 전용 가속기(FFT/필터/NPU)를 초저지연으로 직결 제어하는 코프로세서 인터페이스",
     "cat": "CPU · DSP",
     "vendor": "SiFive / RISC-V"
   },
@@ -195,7 +195,7 @@
       "ACE"
     ],
     "full": "Andes Custom Extension",
-    "desc": "Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크",
+    "desc": "표준 RISC-V ISA 위에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크",
     "cat": "CPU · DSP",
     "vendor": "Andes / RISC-V"
   },
@@ -206,132 +206,31 @@
       "Zcmp",
       "Zcmt"
     ],
-    "full": "RISC-V Code Size Reduction Extensions (`Zce`)",
-    "desc": "16-bit 빈번 연산(Zcb), 함수 Push/Pop 블록(Zcmp), 점프 테이블(Zcmt)로 ARM Thumb-2급 코드 밀도를 달성하는 비준 확장",
+    "full": "RISC-V Code-Size Reduction Extensions (`Zce`)",
+    "desc": "16-bit 빈번 연산(Zcb), 다중 레지스터 Push/Pop(Zcmp), 점프 테이블(Zcmt)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장",
     "cat": "CPU · DSP",
     "vendor": "RISC-V"
   },
   {
-    "term": "RVV",
+    "term": "MSP / MVP",
     "aliases": [
-      "RVV"
+      "MSP",
+      "MVP"
     ],
-    "full": "RISC-V Vector Extension",
-    "desc": "벡터 길이에 독립적인(VLA) RISC-V 공식 표준 벡터 확장(v1.0). 5G FFT·MIMO 행렬 연산에 활용",
+    "full": "Modem Scalar Processor / Modem Vector Processor",
+    "desc": "차세대 모뎀에서 스칼라 실시간 제어(MSP)와 모듈형 베이스밴드 벡터 연산(MVP)을 분리·스케일링하는 이원화 서브시스템",
     "cat": "CPU · DSP",
-    "vendor": "RISC-V / PHY"
+    "vendor": "차세대 모뎀 / RISC-V"
   },
   {
-    "term": "VLEN",
+    "term": "Stage Manager",
     "aliases": [
-      "VLEN"
+      "Stage Manager"
     ],
-    "full": "Vector Register Length",
-    "desc": "RVV 벡터 레지스터 1개의 비트 폭(128/256/512-bit 등). 동일 바이너리로 하드웨어 병렬도 확장 가능",
+    "full": "Autonomous PHY Hardware Chain Sequencer",
+    "desc": "CPU 개입 없이 하위 가속기 체인(FFT➔CE➔TI➔SD➔Dec 및 UL Tx)을 자율 연속 구동하고 완료 인터럽트만 발생시키는 HW 시퀀서",
     "cat": "CPU · DSP",
-    "vendor": "RISC-V RVV"
-  },
-  {
-    "term": "VCIX",
-    "aliases": [
-      "VCIX"
-    ],
-    "full": "Vector Coprocessor Interface Extension",
-    "desc": "SiFive RISC-V 코어에서 전용 FFT/필터 HW 가속기를 초저지연으로 제어하는 커스텀 벡터 인터페이스",
-    "cat": "CPU · DSP",
-    "vendor": "SiFive / RISC-V"
-  },
-  {
-    "term": "ACE",
-    "aliases": [
-      "ACE"
-    ],
-    "full": "Andes Custom Extension",
-    "desc": "Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 프레임워크",
-    "cat": "CPU · DSP",
-    "vendor": "Andes / RISC-V"
-  },
-  {
-    "term": "Zcb",
-    "aliases": [
-      "Zcb"
-    ],
-    "full": "Basic Code Size Reduction Extension",
-    "desc": "12개 빈번한 연산을 16-bit 압축 명령어로 제공하는 RISC-V 확장 (RVA23 포함, 평균 0.5~6% 코드 절감)",
-    "cat": "CPU · DSP",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "Zcmp",
-    "aliases": [
-      "Zcmp"
-    ],
-    "full": "Push/Pop & Stack Code Size Extension",
-    "desc": "함수 진입·복귀(프롤로그/에필로그)의 다중 레지스터 Push/Pop을 단일 명령어로 압축하는 RISC-V 확장",
-    "cat": "CPU · DSP",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "Zcmt",
-    "aliases": [
-      "Zcmt"
-    ],
-    "full": "Table Jump Code Size Extension",
-    "desc": "switch/점프 테이블을 16-bit 인덱스(cm.jt/cm.jalt)로 매핑해 프로토콜 코드 크기를 줄이는 RISC-V 확장",
-    "cat": "CPU · DSP",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "RVV",
-    "aliases": [
-      "RVV"
-    ],
-    "full": "RISC-V Vector Extension",
-    "desc": "5G/Pre-6G FFT·MIMO 행렬 연산을 벡터 길이 비종속(VLA) 방식으로 가속하는 RISC-V 공식 벡터 확장 규격(RVV 1.0)",
-    "cat": "CPU · DSP",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "VLEN",
-    "aliases": [
-      "VLEN"
-    ],
-    "full": "Vector Register Length",
-    "desc": "RVV 하드웨어 벡터 레지스터의 비트 폭(128~1024-bit). 바이너리 호환성을 깨지 않고 하드웨어 병렬도만 확장 가능",
-    "cat": "CPU · DSP",
-    "vendor": "RISC-V"
-  },
-  {
-    "term": "VCIX",
-    "aliases": [
-      "VCIX"
-    ],
-    "full": "Vector Coprocessor Interface Xtension",
-    "desc": "SiFive RISC-V 코어에서 모뎀 전용 하드웨어 가속기(FFT/LDPC/필터)를 초저지연으로 직결 제어하는 코프로세서 인터페이스",
-    "cat": "CPU · DSP",
-    "vendor": "SiFive / RISC-V"
-  },
-  {
-    "term": "ACE",
-    "aliases": [
-      "ACE"
-    ],
-    "full": "Andes Custom Extension",
-    "desc": "표준 RISC-V ISA 위에 3GPP 비트 조작·채널 추정 등 도메인 특화 명령어를 추가하는 Andes 커스텀 확장 프레임워크",
-    "cat": "CPU · DSP",
-    "vendor": "Andes / RISC-V"
-  },
-  {
-    "term": "Zcb / Zcmp / Zcmt",
-    "aliases": [
-      "Zcb",
-      "Zcmp",
-      "Zcmt"
-    ],
-    "full": "RISC-V Code-Size Reduction Extensions",
-    "desc": "16-bit 압축 연산(Zcb), 다중 레지스터 push/pop(Zcmp), 점프 테이블(Zcmt)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장",
-    "cat": "CPU · DSP",
-    "vendor": "RISC-V"
+    "vendor": "모뎀 HW-SW 디커플링"
   },
   {
     "term": ":---",
@@ -482,6 +381,16 @@
     "desc": "반도체 공정에서 트랜지스터 위를 다층 금속 배선(예: Apple C1 16-layer Cu/Al)으로 연결하는 배선 층 구조",
     "cat": "메모리 · TCM",
     "vendor": "반도체 공정 / Apple C1"
+  },
+  {
+    "term": "MIF",
+    "aliases": [
+      "MIF"
+    ],
+    "full": "Memory Interface (LPDDR Controller Domain)",
+    "desc": "외부 LPDDR DRAM과 SoC 내부 버스를 연결하는 메모리 인터페이스 클럭 도메인. 저전력 DVFS 하향 시 캐시 미스 지연이 급증함",
+    "cat": "메모리 · TCM",
+    "vendor": "모뎀 DVFS / 메모리"
   },
   {
     "term": ":---",
@@ -953,5 +862,76 @@
     "desc": "4PA 동시 고출력 송신 시 PA 비선형성(ACLR/EVM)을 디지털 역보상(DPD)하고 PAPR을 억제(CFR)하는 송신 신호처리 블록",
     "cat": "MIMO · 보안",
     "vendor": "RF / Baseband"
+  },
+  {
+    "term": "DFE",
+    "aliases": [
+      "DFE"
+    ],
+    "full": "Digital Front-End",
+    "desc": "RF 트랜시버 직후단에서 DC Remover, IQ Compensation, Decimation, Digital Mixer, DGC(이득 제어)를 수행하는 디지털 전단 블록",
+    "cat": "MIMO · 보안",
+    "vendor": "L1 / PHY"
+  },
+  {
+    "term": "LMAC",
+    "aliases": [
+      "LMAC"
+    ],
+    "full": "Hardware Lower MAC",
+    "desc": "PHY와 상위 L2 MAC 사이에서 DL 디코딩 TB 전달·헤더 파싱 및 UL MAC 프레임 처리를 하드웨어로 중계·가속하는 블록",
+    "cat": "MIMO · 보안",
+    "vendor": "PHY ↔ L2 MAC"
+  },
+  {
+    "term": "SM / FEM",
+    "aliases": [
+      "SM",
+      "FEM"
+    ],
+    "full": "Supply Modulator / Front-End Module",
+    "desc": "PA 전원 전압을 포락선(ET/APT)에 맞춰 동적 조절하는 모듈(SM)과 PA·LNA·스위치·필터를 집적한 RFFE 패키지(FEM)",
+    "cat": "MIMO · 보안",
+    "vendor": "RFFE / UL Tx"
+  },
+  {
+    "term": "RF MCU",
+    "aliases": [
+      "RF MCU"
+    ],
+    "full": "RF Dedicated Microcontroller",
+    "desc": "6G 8Rx/4Tx 다중 RFFE(PA·SM·FEM·Switch)의 MIPI/제어 트랜잭션을 시간 태그(Time-Triggered) 기반으로 전담 처리해 PHY 지연을 은폐하는 보조 코어",
+    "cat": "MIMO · 보안",
+    "vendor": "PHY ↔ RF"
+  },
+  {
+    "term": "IRAT HO",
+    "aliases": [
+      "IRAT HO"
+    ],
+    "full": "Inter-RAT Handover",
+    "desc": "4G · 5G · 6G · NTN 등 서로 다른 무선 접속 기술(시간축·프레임 구조 상이) 간 끊김 없이 연결을 전환하는 핸드오버 시나리오",
+    "cat": "MIMO · 보안",
+    "vendor": "Multi-RAT L1/L3"
+  },
+  {
+    "term": "RAT-Agnostic HAL",
+    "aliases": [
+      "RAT-Agnostic HAL"
+    ],
+    "full": "Radio Access Technology Agnostic Hardware Abstraction Layer",
+    "desc": "4G/5G/6G/NTN 공통 하드웨어 제어 인터페이스를 추상화해 사일로별 코드 복제(DRAM 고갈)와 하위 레지스터 종속성을 제거하는 계층",
+    "cat": "MIMO · 보안",
+    "vendor": "Multi-RAT SW Reuse"
+  },
+  {
+    "term": "ARB",
+    "aliases": [
+      "ARB"
+    ],
+    "full": "Architecture Review Board",
+    "desc": "분리된 조직(L1·L2·L3·RF·PHY·Framework) 사이의 책임 공백(Gray 영역) 경계 계약과 HW-SW 분할을 최종 의결하는 상위 아키텍처 위원회",
+    "cat": "MIMO · 보안",
+    "vendor": "엔지니어링 거버넌스"
   }
 ]
