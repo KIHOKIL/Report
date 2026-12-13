@@ -531,6 +531,17 @@ function filterStudies(cat, btn) {
   renderStudyArchive(cat);
 }
 renderStudyArchive('all');
+if (window.location.protocol !== 'file:') {
+  fetch('studies/catalog.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(fresh) {
+      if (fresh && Array.isArray(fresh.studies)) {
+        window.TECH_STUDY_CATALOG = fresh;
+        renderStudyArchive(currentStudyFilter);
+      }
+    })
+    .catch(function() {});
+}
 </script>
 <script src="assets/glossary_data.js"></script>
 <script src="assets/glossary_widget.js"></script>

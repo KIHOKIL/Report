@@ -307,16 +307,23 @@ def render_markdown(study: Dict[str, Any], date_str: str, pages_url: str) -> str
     return "\n".join(lines).strip() + "\n"
 
 
+def fmt_inline_html(text: str) -> str:
+    s = html.escape(text or "")
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return s
+
+
 def render_html(study: Dict[str, Any], date_str: str) -> str:
     cat_key = study["category"]
     cat_info = CATEGORY_MAP.get(cat_key, CATEGORY_MAP["01_cpu"])
     esc = html.escape
 
-    takeaways_html = "".join(f"<li>{esc(t)}</li>" for t in (study.get("key_takeaways") or []))
+    takeaways_html = "".join(f"<li>{fmt_inline_html(t)}</li>" for t in (study.get("key_takeaways") or []))
     sections_html = []
     for sec in study.get("sections") or []:
-        ps = "".join(f"<p>{esc(p)}</p>" for p in (sec.get("paragraphs") or []))
-        bs = "".join(f"<li>{esc(b)}</li>" for b in (sec.get("bullets") or []))
+        ps = "".join(f"<p>{fmt_inline_html(p)}</p>" for p in (sec.get("paragraphs") or []))
+        bs = "".join(f"<li>{fmt_inline_html(b)}</li>" for b in (sec.get("bullets") or []))
         ul = f"<ul>{bs}</ul>" if bs else ""
         sections_html.append(f'<div class="card"><h2>{esc(sec.get("heading", ""))}</h2>{ps}{ul}</div>')
 
