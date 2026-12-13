@@ -178,6 +178,7 @@ Respond ONLY with a valid JSON object (no markdown fences) matching this exact s
     {{
       "heading": "1. 핵심 개념 및 동작 원리",
       "paragraphs": ["명확한 설명 문단..."],
+      "mermaid": "Optional valid Mermaid flowchart/sequenceDiagram string (quote labels containing parentheses/brackets, omit if not needed)",
       "table": {{
         "headers": ["비교 항목", "옵션 A", "옵션 B"],
         "rows": [["항목 1", "값 A", "값 B"]]
@@ -205,9 +206,10 @@ Respond ONLY with a valid JSON object (no markdown fences) matching this exact s
 Rules:
 1. Write all explanations in crisp, high-density Korean with accurate English technical terms.
 2. Whenever comparing architectures, versions, trade-offs, or specs, ALWAYS include a structured `table` (`headers` + `rows`) inside that section instead of flattening comparisons into prose bullets.
-3. Focus deeply on hardware-software co-design, real-time determinism (WCET), memory/bus bottlenecks, and 5G-A/6G modem applicability.
-4. Never fabricate undisclosed vendor internals; clearly distinguish established specs vs general design patterns.
-5. Keep JSON strictly valid (escape quotes and newlines properly).
+3. Whenever explaining a dataflow, hardware pipeline, or cross-layer interaction, include a clean `mermaid` diagram (`flowchart LR`/`flowchart TD`/`sequenceDiagram`, quoting labels with special chars) in that section.
+4. Focus deeply on hardware-software co-design, real-time determinism (WCET), memory/bus bottlenecks, and 5G-A/6G modem applicability.
+5. Never fabricate undisclosed vendor internals; clearly distinguish established specs vs general design patterns.
+6. Keep JSON strictly valid (escape quotes and newlines properly).
 """
 
 
@@ -297,6 +299,12 @@ def render_markdown(study: Dict[str, Any], date_str: str, pages_url: str) -> str
         for p in sec.get("paragraphs") or []:
             lines.append(p)
             lines.append("")
+        mmd = str(sec.get("mermaid") or "").strip()
+        if mmd:
+            lines.append("```mermaid")
+            lines.append(mmd)
+            lines.append("```")
+            lines.append("")
         tbl = sec.get("table")
         if isinstance(tbl, dict) and tbl.get("headers") and tbl.get("rows"):
             headers = [str(h) for h in tbl["headers"]]
@@ -323,6 +331,7 @@ def render_markdown(study: Dict[str, Any], date_str: str, pages_url: str) -> str
 
 def fmt_inline_html(text: str) -> str:
     s = html.escape(text or "")
+    s = s.replace("&lt;br&gt;", "<br>").replace("&lt;br/&gt;", "<br>")
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     return s
@@ -335,8 +344,14 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
 
     takeaways_html = "".join(f"<li>{fmt_inline_html(t)}</li>" for t in (study.get("key_takeaways") or []))
     sections_html = []
+    has_mermaid = False
     for sec in study.get("sections") or []:
         ps = "".join(f"<p>{fmt_inline_html(p)}</p>" for p in (sec.get("paragraphs") or []))
+        mmd_html = ""
+        mmd = str(sec.get("mermaid") or "").strip()
+        if mmd:
+            has_mermaid = True
+            mmd_html = f'<div class="mermaid-box"><pre class="mermaid">{esc(mmd)}</pre></div>'
         tbl_html = ""
         tbl = sec.get("table")
         if isinstance(tbl, dict) and tbl.get("headers") and tbl.get("rows"):
@@ -348,7 +363,7 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
             tbl_html = f'<div class="tbl-wrap" style="margin:12px 0;"><table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>'
         bs = "".join(f"<li>{fmt_inline_html(b)}</li>" for b in (sec.get("bullets") or []))
         ul = f"<ul>{bs}</ul>" if bs else ""
-        sections_html.append(f'<div class="card"><h2>{esc(sec.get("heading", ""))}</h2>{ps}{tbl_html}{ul}</div>')
+        sections_html.append(f'<div class="card"><h2>{esc(sec.get("heading", ""))}</h2>{ps}{mmd_html}{tbl_html}{ul}</div>')
 
     glossary_rows = "".join(
         f"<tr><td><strong>{esc(g.get('term',''))}</strong></td><td>{esc(g.get('full_name',''))}</td><td>{esc(g.get('desc',''))}</td></tr>"
@@ -386,6 +401,9 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
   .card ul {{ margin:0; padding-left:19px; font-size:14px; color:#1e293b; }}
   .card li {{ margin-bottom:7px; }}
   .tbl-wrap {{ overflow-x:auto; }}
+  .mermaid-box {{ background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; overflow-x:auto; text-align:center; }}
+  .mermaid-box pre.mermaid {{ margin:0; background:transparent; font-family:inherit; }}
+  code {{ font-family:ui-monospace,Consolas,monospace; background:#eef2ff; color:#1d4ed8; padding:1px 6px; border-radius:4px; font-size:12.5px; }}
   table {{ width:100%; border-collapse:collapse; font-size:13.5px; }}
   th, td {{ padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }}
   th {{ background:var(--surface2); font-weight:700; }}
@@ -419,6 +437,7 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
 
 <script src="../../assets/glossary_data.js"></script>
 <script src="../../assets/glossary_widget.js"></script>
+{('<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"default", securityLevel:"loose"});</script>' if has_mermaid else '')}
 </body>
 </html>
 """
