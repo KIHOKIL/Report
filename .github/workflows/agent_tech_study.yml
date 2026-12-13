@@ -1,0 +1,173 @@
+name: "Tech Study & Q&A Auto-Research Agent (IssueOps + MyWiki & Report Sync)"
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Study topic or technical question"
+        required: true
+      category:
+        description: "Category (auto / 01_cpu / 02_mem / 03_rtos / 04_bench / 05_opt / pre6g)"
+        required: false
+        default: "auto"
+      details:
+        description: "Additional context, questions, or reference URL"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tech-study-agent
+  cancel-in-progress: false
+
+jobs:
+  build-tech-study:
+    runs-on: ubuntu-latest
+    # Owner-Only Security Guard + Strict Non-Interference with OPIc / Book / CI issues!
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.issue.user.login == 'KIHOKIL' &&
+        !startsWith(github.event.issue.title, '[독서]') &&
+        !startsWith(github.event.issue.title, '[주제추가]') &&
+        !startsWith(github.event.issue.title, '[OPIc]') &&
+        !startsWith(github.event.issue.title, '[opic]') &&
+        !startsWith(github.event.issue.title, '[오픽]') &&
+        !startsWith(github.event.issue.title, '[🚨') &&
+        !contains(github.event.issue.labels.*.name, 'ci-failure') &&
+        !contains(github.event.issue.labels.*.name, 'opic') &&
+        (
+          startsWith(github.event.issue.title, '[TechStudy]') ||
+          startsWith(github.event.issue.title, '[스터디]') ||
+          startsWith(github.event.issue.title, '[질문]') ||
+          contains(github.event.issue.labels.*.name, 'tech-study')
+        )
+      )
+
+    steps:
+      - name: Checkout Report repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Run Tech Study & Q&A Agent
+        id: tech_agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title || '' }}
+          ISSUE_BODY: ${{ github.event.issue.body || '' }}
+          EVENT_ACTOR: ${{ github.actor }}
+          INPUT_TOPIC: ${{ github.event.inputs.topic || '' }}
+          INPUT_CATEGORY: ${{ github.event.inputs.category || 'auto' }}
+          INPUT_DETAILS: ${{ github.event.inputs.details || '' }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          title = os.environ.get("ISSUE_TITLE") or f"[TechStudy] {os.environ.get('INPUT_TOPIC', 'Untitled Study')}"
+          body = os.environ.get("ISSUE_BODY") or f"- Category: `{os.environ.get('INPUT_CATEGORY', 'auto')}`\n\n{os.environ.get('INPUT_DETAILS', '')}"
+          cmd = [
+              sys.executable, "scripts/tech_study_agent.py",
+              "--title", title,
+              "--body", body,
+              "--actor", os.environ.get("EVENT_ACTOR", ""),
+              "--output-json", "/tmp/tech_study_result.json",
+          ]
+          subprocess.run(cmd, check=True)
+          PY
+
+      - name: Commit and Push Generated Tech Study Page to Report
+        run: |
+          git config user.name "KIHOKIL"
+          git config user.email "129119428+KIHOKIL@users.noreply.github.com"
+          git add tech-research/studies tech-research/assets/glossary.json tech-research/assets/glossary_data.js
+          if git diff --staged --quiet; then
+            echo "No changes to commit in Report."
+          else
+            git commit -m "feat(tech-study): auto-generate study note from Issue #${{ github.event.issue.number || 'dispatch' }}"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Mirror Obsidian Markdown Note & Glossary to KIHOKIL/MyWiki
+        env:
+          MYWIKI_PAT: ${{ secrets.MYWIKI_PAT }}
+        run: |
+          if [ -z "$MYWIKI_PAT" ]; then
+            echo "[INFO] MYWIKI_PAT secret not configured; skipping cloud mirror to MyWiki."
+            exit 0
+          fi
+          git clone "https://x-access-token:${MYWIKI_PAT}@github.com/KIHOKIL/MyWiki.git" /tmp/mywiki
+          FOLDER=$(python -c "import json; print(json.load(open('/tmp/tech_study_result.json'))['folder'])")
+          python scripts/tech_study_agent.py --sync-folder "$FOLDER" --mywiki-root /tmp/mywiki --output-json /tmp/tech_study_result.json
+          if [ -f /tmp/mywiki/scripts/generate_index.py ]; then
+            (cd /tmp/mywiki && PYTHONIOENCODING=utf-8 python scripts/generate_index.py || true)
+          fi
+          cd /tmp/mywiki
+          git config user.name "KIHOKIL"
+          git config user.email "129119428+KIHOKIL@users.noreply.github.com"
+          git add _sources/Study references/modem-phy-glossary.md _sources/_index.md _sources/Study/_index.md || true
+          if git diff --staged --quiet; then
+            echo "No new changes to push to MyWiki."
+          else
+            git commit -m "docs(tech-study): auto-mirror study note (${FOLDER}) from KIHOKIL/Report IssueOps"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Comment GitHub Pages URL & MyWiki Sync Status, then Close Issue
+        if: github.event_name == 'issues' && success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let res = {
+              title: 'Tech Study 노트',
+              category_label: 'CPU & HW Architecture',
+              pages_url: 'https://kihokil.github.io/Report/tech-research/',
+              hub_url: 'https://kihokil.github.io/Report/tech-research/#study-archive',
+              mywiki_path: ''
+            };
+            if (fs.existsSync('/tmp/tech_study_result.json')) {
+              res = JSON.parse(fs.readFileSync('/tmp/tech_study_result.json', 'utf8'));
+            }
+            const wikiLine = res.mywiki_path
+              ? `- **📘 Obsidian MyWiki 자동 저장:** \`${res.mywiki_path}\` (자동 미러링 + 인덱스 갱신 완료!)`
+              : `- **📘 Obsidian MyWiki:** \`MYWIKI_PAT\` 미설정으로 로컬 동기화 필요`;
+            const body = [
+              `🧠 **요청하신 스터디 노트가 자동 생성되어 Report와 MyWiki에 반영되었습니다!**`,
+              ``,
+              `- **주제:** ${res.title}`,
+              `- **분류 트랙:** \`${res.category_label}\``,
+              `- **🌐 웹 리포트 바로가기 (GitHub Pages):** ${res.pages_url}`,
+              `- **📚 Tech Study 누적 아카이브:** ${res.hub_url}`,
+              wikiLine,
+              ``,
+              `> ⏱️ *GitHub Pages 반영까지 약 30~60초 소요됩니다. 신규 핵심 약어도 용어집 툴팁에 자동 추가되었습니다.*`
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });

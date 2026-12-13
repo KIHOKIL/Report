@@ -31,8 +31,12 @@ jobs:
         github.event.issue.user.login == 'KIHOKIL' &&
         !startsWith(github.event.issue.title, '[독서]') &&
         !startsWith(github.event.issue.title, '[주제추가]') &&
+        !startsWith(github.event.issue.title, '[TechStudy]') &&
+        !startsWith(github.event.issue.title, '[스터디]') &&
+        !startsWith(github.event.issue.title, '[질문]') &&
         !startsWith(github.event.issue.title, '[🚨') &&
         !contains(github.event.issue.labels.*.name, 'ci-failure') &&
+        !contains(github.event.issue.labels.*.name, 'tech-study') &&
         (
           startsWith(github.event.issue.title, '[OPIc]') ||
           startsWith(github.event.issue.title, '[opic]') ||

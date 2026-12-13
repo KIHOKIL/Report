@@ -142,6 +142,39 @@
     border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: var(--muted);
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   }
+  .study-intake {
+    background: var(--surface); border: 1px solid #bfdbfe; border-top: 4px solid var(--accent);
+    border-radius: 12px; padding: 22px 24px; margin: 34px 0 28px;
+    box-shadow: 0 2px 10px rgba(46, 91, 255, 0.06);
+  }
+  .study-intake h2 { margin: 0 0 6px; font-size: 18px; color: #0f172a; }
+  .study-intake .sub { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+  .intake-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 720px) { .intake-grid { grid-template-columns: 1fr; } }
+  .intake-field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+  .intake-field input, .intake-field select, .intake-field textarea {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px;
+    font-family: inherit; font-size: 13.5px; color: #0f172a; background: #f8fafc;
+  }
+  .intake-field input:focus, .intake-field select:focus, .intake-field textarea:focus {
+    outline: none; border-color: var(--accent); background: #ffffff;
+  }
+  .intake-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn-submit {
+    background: var(--accent); color: #ffffff; border: none; border-radius: 8px;
+    padding: 10px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-submit:hover { background: #1d4ed8; }
+  .cat-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+  .cat-pill {
+    border: 1px solid #cbd5e1; background: var(--surface); color: var(--muted);
+    border-radius: 9999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .cat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .empty-archive {
+    background: var(--surface); border: 1px dashed #cbd5e1; border-radius: 10px;
+    padding: 24px; text-align: center; color: var(--muted); font-size: 13.5px;
+  }
 </style>
 </head>
 <body>
@@ -377,11 +410,63 @@
     </div>
   </main>
 
+  <section class="study-intake" id="ask-study">
+    <h2>💡 질문 · 스터디 주제 등록하기 (Auto MyWiki &amp; Report Sync)</h2>
+    <p class="sub">
+      공부하고 싶은 <strong>CPU 아키텍처 · HW · 메모리/버스 · 6G 주제나 질문(또는 YouTube/논문 링크)</strong>을 입력해 제출하면,
+      GitHub Actions 에이전트가 자동으로 심층 스터디 노트를 작성해 <strong>Obsidian MyWiki 해당 폴더</strong>와 아래 <strong>Report 아카이브 · 용어집 툴팁</strong>에 동시 반영합니다.
+    </p>
+    <div class="intake-grid">
+      <div class="intake-field">
+        <label for="study-topic">질문 또는 스터디 주제 *</label>
+        <input id="study-topic" type="text" placeholder="예: AXI Outstanding Transaction과 NoC QoS가 모뎀 MIF 지연에 미치는 영향">
+      </div>
+      <div class="intake-field">
+        <label for="study-cat">저장 카테고리 (MyWiki &amp; Report 자동 배치)</label>
+        <select id="study-cat">
+          <option value="auto">🤖 자동 분류 (Auto)</option>
+          <option value="01_cpu">01 · CPU Core &amp; ISA (ARM/RISC-V/DSP)</option>
+          <option value="02_mem">02 · Memory · Bus · DMA (AXI/CHI/TCM/L3)</option>
+          <option value="03_rtos">03 · Full-Stack SW &amp; RTOS (IRQ/IPC/Rust)</option>
+          <option value="04_bench">04 · Competitor Benchmarking</option>
+          <option value="05_opt">05 · Optimization &amp; HW-SW Co-design</option>
+          <option value="pre6g">Track A · Pre-6G &amp; 6G MIMO (FR1/FR3/NTN)</option>
+        </select>
+      </div>
+    </div>
+    <div class="intake-field">
+      <label for="study-details">상세 질문 · 현업 맥락 또는 참고 URL (YouTube / 논문 / 블로그 링크 선택)</label>
+      <textarea id="study-details" rows="3" placeholder="궁금한 포인트나 참고할 유튜브/논문 URL을 자유롭게 적어주세요."></textarea>
+    </div>
+    <div class="intake-actions">
+      <span style="font-size:12px;color:#64748b;">🔒 Owner-Only IssueOps (<code>KIHOKIL</code> 계정만 실행 · 반영까지 약 30~60초)</span>
+      <button class="btn-submit" onclick="submitTechStudy()">🚀 질문 / 스터디 요청 제출 (GitHub IssueOps) →</button>
+    </div>
+  </section>
+
+  <section id="study-archive" style="margin-bottom:36px;">
+    <div class="section-head">
+      <h2>📚 누적 스터디 노트 &amp; Q&amp;A 아카이브 (자동 동기화)</h2>
+      <span class="status-pill" id="archive-count-pill">0건 등록</span>
+    </div>
+    <div class="cat-filters" id="cat-filters">
+      <button class="cat-pill active" onclick="filterStudies('all', this)">전체</button>
+      <button class="cat-pill" onclick="filterStudies('01_cpu', this)">CPU Core &amp; ISA</button>
+      <button class="cat-pill" onclick="filterStudies('02_mem', this)">Memory · Bus · DMA</button>
+      <button class="cat-pill" onclick="filterStudies('03_rtos', this)">SW &amp; RTOS</button>
+      <button class="cat-pill" onclick="filterStudies('04_bench', this)">Benchmarking</button>
+      <button class="cat-pill" onclick="filterStudies('05_opt', this)">Optimization &amp; HW</button>
+      <button class="cat-pill" onclick="filterStudies('pre6g', this)">Pre-6G &amp; 6G</button>
+    </div>
+    <div id="study-archive-grid" class="report-grid"></div>
+  </section>
+
   <footer class="footer-note">
     <span>© 2026 KIHOKIL Report Hub · Light Editorial Theme</span>
     <span>🔒 Internal SoC/Modem data stays strictly in local <code>_local_only/</code> (git-ignored)</span>
   </footer>
 
+<script src="studies/catalog_data.js"></script>
 <script>
 function switchTrack(trackId, btn) {
   document.querySelectorAll('.track-panel').forEach(function(p) { p.style.display = 'none'; });
@@ -392,6 +477,60 @@ function switchTrack(trackId, btn) {
 function togglePhase(el) {
   el.classList.toggle('open');
 }
+function submitTechStudy() {
+  var topic = (document.getElementById('study-topic').value || '').trim();
+  if (!topic) {
+    alert('공부하고 싶은 주제나 질문을 입력해 주세요.');
+    document.getElementById('study-topic').focus();
+    return;
+  }
+  var cat = document.getElementById('study-cat').value || 'auto';
+  var details = (document.getElementById('study-details').value || '').trim();
+  var title = '[TechStudy] ' + topic;
+  var body = [
+    '### 🎯 카테고리',
+    '- Category: `' + cat + '`',
+    '',
+    '### ❓ 질문 또는 스터디하고 싶은 내용',
+    details || topic,
+    '',
+    '*(Report Tech Study Hub에서 자동 생성된 요청)*'
+  ].join('\n');
+  var url = 'https://github.com/KIHOKIL/Report/issues/new?template=tech_study.md&labels=tech-study'
+    + '&title=' + encodeURIComponent(title)
+    + '&body=' + encodeURIComponent(body);
+  window.open(url, '_blank', 'noopener');
+}
+var currentStudyFilter = 'all';
+function renderStudyArchive(filterCat) {
+  currentStudyFilter = filterCat || 'all';
+  var data = (window.TECH_STUDY_CATALOG && window.TECH_STUDY_CATALOG.studies) ? window.TECH_STUDY_CATALOG.studies : [];
+  var pill = document.getElementById('archive-count-pill');
+  if (pill) pill.textContent = data.length + '건 등록';
+  var grid = document.getElementById('study-archive-grid');
+  if (!grid) return;
+  var list = currentStudyFilter === 'all' ? data : data.filter(function(s) { return s.category === currentStudyFilter; });
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-archive" style="grid-column:1/-1;">아직 등록된 개별 스터디 노트가 없습니다. 위 <strong>💡 질문 · 스터디 주제 등록하기</strong>에서 첫 주제를 입력해 보세요!</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(s) {
+    var color = s.badge_color || '#2e5bff';
+    return '<div class="report-card" style="border-top:3px solid ' + color + ';">'
+      + '<div><div class="rc-top"><span class="pill" style="color:' + color + ';">' + s.track + ' · ' + s.category_label + '</span><span>' + s.date + '</span></div>'
+      + '<h3>' + s.title + '</h3><p>' + s.summary + '</p></div>'
+      + '<div class="rc-meta" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
+      + '<span><code>' + s.mywiki_subdir + '</code></span>'
+      + '<a href="' + s.href + '" style="background:' + color + ';color:#fff;padding:6px 12px;border-radius:6px;font-weight:600;text-decoration:none;">📖 노트 열기 →</a>'
+      + '</div></div>';
+  }).join('');
+}
+function filterStudies(cat, btn) {
+  document.querySelectorAll('.cat-pill').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  renderStudyArchive(cat);
+}
+renderStudyArchive('all');
 </script>
 <script src="assets/glossary_data.js"></script>
 <script src="assets/glossary_widget.js"></script>
