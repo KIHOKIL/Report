@@ -178,6 +178,10 @@ Respond ONLY with a valid JSON object (no markdown fences) matching this exact s
     {{
       "heading": "1. 핵심 개념 및 동작 원리",
       "paragraphs": ["명확한 설명 문단..."],
+      "table": {{
+        "headers": ["비교 항목", "옵션 A", "옵션 B"],
+        "rows": [["항목 1", "값 A", "값 B"]]
+      }},
       "bullets": ["**포인트:** 구체적 설명..."]
     }},
     {{
@@ -200,9 +204,10 @@ Respond ONLY with a valid JSON object (no markdown fences) matching this exact s
 
 Rules:
 1. Write all explanations in crisp, high-density Korean with accurate English technical terms.
-2. Focus deeply on hardware-software co-design, real-time determinism (WCET), memory/bus bottlenecks, and 5G-A/6G modem applicability.
-3. Never fabricate undisclosed vendor internals; clearly distinguish established specs vs general design patterns.
-4. Keep JSON strictly valid (escape quotes and newlines properly).
+2. Whenever comparing architectures, versions, trade-offs, or specs, ALWAYS include a structured `table` (`headers` + `rows`) inside that section instead of flattening comparisons into prose bullets.
+3. Focus deeply on hardware-software co-design, real-time determinism (WCET), memory/bus bottlenecks, and 5G-A/6G modem applicability.
+4. Never fabricate undisclosed vendor internals; clearly distinguish established specs vs general design patterns.
+5. Keep JSON strictly valid (escape quotes and newlines properly).
 """
 
 
@@ -292,6 +297,15 @@ def render_markdown(study: Dict[str, Any], date_str: str, pages_url: str) -> str
         for p in sec.get("paragraphs") or []:
             lines.append(p)
             lines.append("")
+        tbl = sec.get("table")
+        if isinstance(tbl, dict) and tbl.get("headers") and tbl.get("rows"):
+            headers = [str(h) for h in tbl["headers"]]
+            lines.append("| " + " | ".join(headers) + " |")
+            lines.append("| " + " | ".join([":---"] * len(headers)) + " |")
+            for row in tbl["rows"]:
+                cells = [str(c).replace("\n", "<br>") for c in row]
+                lines.append("| " + " | ".join(cells) + " |")
+            lines.append("")
         for b in sec.get("bullets") or []:
             lines.append(f"- {b}")
         lines.append("")
@@ -323,9 +337,18 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
     sections_html = []
     for sec in study.get("sections") or []:
         ps = "".join(f"<p>{fmt_inline_html(p)}</p>" for p in (sec.get("paragraphs") or []))
+        tbl_html = ""
+        tbl = sec.get("table")
+        if isinstance(tbl, dict) and tbl.get("headers") and tbl.get("rows"):
+            ths = "".join(f"<th>{fmt_inline_html(str(h))}</th>" for h in tbl["headers"])
+            trs = "".join(
+                "<tr>" + "".join(f"<td>{fmt_inline_html(str(c))}</td>" for c in row) + "</tr>"
+                for row in tbl["rows"]
+            )
+            tbl_html = f'<div class="tbl-wrap" style="margin:12px 0;"><table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>'
         bs = "".join(f"<li>{fmt_inline_html(b)}</li>" for b in (sec.get("bullets") or []))
         ul = f"<ul>{bs}</ul>" if bs else ""
-        sections_html.append(f'<div class="card"><h2>{esc(sec.get("heading", ""))}</h2>{ps}{ul}</div>')
+        sections_html.append(f'<div class="card"><h2>{esc(sec.get("heading", ""))}</h2>{ps}{tbl_html}{ul}</div>')
 
     glossary_rows = "".join(
         f"<tr><td><strong>{esc(g.get('term',''))}</strong></td><td>{esc(g.get('full_name',''))}</td><td>{esc(g.get('desc',''))}</td></tr>"
