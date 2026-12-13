@@ -77,7 +77,47 @@
         UCIBUF --&gt; MUX
         SIZE -.-&gt;|&quot;RE 배치 디스크립터&quot;| MUX
         MUX --&gt; TX[&quot;Scrambling -&gt; Mod -&gt; IFFT -&gt; RF&quot;]
-    end</pre></div><div class="tbl-wrap" style="margin:12px 0;"><table><thead><tr><th>단계</th><th>담당 주체</th><th>구체적 역할 (What it does)</th><th>핵심 Co-Design 포인트</th></tr></thead><tbody><tr><td><strong>1. Sizing &amp; RE 예약</strong></td><td><strong><code>MSP</code></strong></td><td><code>DCI</code> + <code>Slot Timeline Board</code>로 <code>O_ACK</code>, <code>O_CSI1/2</code> 길이, <code>beta_offset</code>, <strong><code>Q&#x27;_ACK</code>/<code>Q&#x27;_CSI</code>/<code>G_ULSCH</code></strong> 선계산</td><td>실제 ACK/CSI <strong>값을 기다리지 않고</strong> <code>O(1)</code> LUT로 크기만 먼저 확정 ➔ <code>UL-SCH</code> 즉시 출발</td></tr><tr><td><strong>2. MAC TB &amp; LDPC 선행</strong></td><td><strong><code>HW LMAC</code> + <code>UL LDPC HW</code></strong></td><td>MAC PDU 조립(<code>과제 2</code>) ➔ CRC ➔ CB 분할 ➔ LDPC 인코딩 후 <strong>내부 SRAM Circular Buffer</strong> 대기</td><td><code>MSP</code>는 MAC 데이터 바이트를 <strong>단 1바이트도 복사·접근하지 않음</strong> (Zero-Copy)</td></tr><tr><td><strong>3. Late-Binding UCI 공급</strong></td><td><strong><code>DL HW</code> / <code>MVP</code> / <code>MSP</code></strong></td><td>• <strong>HARQ-ACK:</strong> <code>DL LDPC HW</code> CRC 결과를 <code>UL UCI Buffer</code>에 <strong>HW 직결(또는 <code>MSP</code> 1~2 레지스터 기입)</strong><br>• <strong>CSI-1/2:</strong> <code>MVP</code> 계산 후 버퍼 기입, 용량 초과 시 <code>CSI Part 2</code> Drop 비트마스크만 <code>MSP</code> 확정</td><td><code>HARQ-ACK</code> 도착 마감 시점을 <strong>전송 직전 심볼(Late-Binding)</strong>까지 최대한 늦춰 <code>N1/N2</code> 동시 마진 확보</td></tr><tr><td><strong>4. UCI 인코딩 &amp; RE 다중화</strong></td><td><strong><code>UL Multiplexer HW</code> (100% HW)</strong></td><td>• UCI Polar / Reed-Muller / Repetition 인코딩<br>• <strong><code>O_ACK ≤ 2bit</code> HW Puncturing</strong> / <strong><code>&gt; 2bit</code> Rate-Matching</strong><br>• <code>TS 38.212</code> DMRS 회피 RE 인터리빙 ➔ Scrambling ➔ Mod ➔ IFFT 발사</td><td><code>MSP</code>는 슬롯당 <strong>단 1개의 Multiplexer Descriptor</strong>만 내리고, 비트·RE 레벨 연산은 100% HW 자율 수행</td></tr></tbody></table></div><ul><li><strong>2027 선행 과제(<code>과제 1</code> + <code>과제 2</code>) Killer Benchmark 적용:</strong> <code>UCI-on-PUSCH</code>를 <code>과제 1(MSP HW-SW Co-design)</code>과 <code>과제 2(MAC HW Offload)</code>의 대표 합동 검증 시나리오로 지정하면, 가장 어려운 결합 케이스에서 <code>MSP ↔ MAC HW ↔ UL Multiplexer HW</code> 경계를 실증할 수 있다.</li></ul></div>
+    end</pre></div><div class="tbl-wrap" style="margin:12px 0;"><table><thead><tr><th>단계</th><th>담당 주체</th><th>구체적 역할 (What it does)</th><th>핵심 Co-Design 포인트</th></tr></thead><tbody><tr><td><strong>1. Sizing &amp; RE 예약</strong></td><td><strong><code>MSP</code></strong></td><td><code>DCI</code> + <code>Slot Timeline Board</code>로 <code>O_ACK</code>, <code>O_CSI1/2</code> 길이, <code>beta_offset</code>, <strong><code>Q&#x27;_ACK</code>/<code>Q&#x27;_CSI</code>/<code>G_ULSCH</code></strong> 선계산</td><td>실제 ACK/CSI <strong>값을 기다리지 않고</strong> <code>O(1)</code> LUT로 크기만 먼저 확정 ➔ <code>UL-SCH</code> 즉시 출발</td></tr><tr><td><strong>2. MAC TB &amp; LDPC 선행</strong></td><td><strong><code>HW LMAC</code> + <code>UL LDPC HW</code></strong></td><td>MAC PDU 조립(<code>과제 2</code>) ➔ CRC ➔ CB 분할 ➔ LDPC 인코딩 후 <strong>내부 SRAM Circular Buffer</strong> 대기</td><td><code>MSP</code>는 MAC 데이터 바이트를 <strong>단 1바이트도 복사·접근하지 않음</strong> (Zero-Copy)</td></tr><tr><td><strong>3. Late-Binding UCI 공급</strong></td><td><strong><code>DL HW</code> / <code>MVP</code> / <code>MSP</code></strong></td><td>• <strong>HARQ-ACK:</strong> <code>DL LDPC HW</code> CRC 결과를 <code>UL UCI Buffer</code>에 <strong>HW 직결(또는 <code>MSP</code> 1~2 레지스터 기입)</strong><br>• <strong>CSI-1/2:</strong> <code>MVP</code> 계산 후 버퍼 기입, 용량 초과 시 <code>CSI Part 2</code> Drop 비트마스크만 <code>MSP</code> 확정</td><td><code>HARQ-ACK</code> 도착 마감 시점을 <strong>전송 직전 심볼(Late-Binding)</strong>까지 최대한 늦춰 <code>N1/N2</code> 동시 마진 확보</td></tr><tr><td><strong>4. UCI 인코딩 &amp; RE 다중화</strong></td><td><strong><code>UL Multiplexer HW</code> (100% HW)</strong></td><td>• UCI Polar / Reed-Muller / Repetition 인코딩<br>• <strong><code>O_ACK ≤ 2bit</code> HW Puncturing</strong> / <strong><code>&gt; 2bit</code> Rate-Matching</strong><br>• <code>TS 38.212</code> DMRS 회피 RE 인터리빙 ➔ Scrambling ➔ Mod ➔ IFFT 발사</td><td><code>MSP</code>는 슬롯당 <strong>단 1개의 Multiplexer Descriptor</strong>만 내리고, 비트·RE 레벨 연산은 100% HW 자율 수행</td></tr></tbody></table></div><ul><li><strong>2027 선행 과제(<code>과제 1</code> + <code>과제 2</code>) Killer Benchmark 적용:</strong> <code>UCI-on-PUSCH</code>를 <code>과제 1(MSP HW-SW Co-design)</code>과 <code>과제 2(MAC HW Offload)</code>의 대표 합동 검증 시나리오로 지정하면, 가장 어려운 결합 케이스에서 <code>MSP ↔ MAC HW ↔ UL Multiplexer HW</code> 경계를 실증할 수 있다.</li></ul></div><div class="card"><h2>4. 선도 기업 설계 방향 도식: 3GPP UCI 결합 · Payload Size 결정 · 타이밍 End-to-End 시퀀스</h2><p>Qualcomm(<code>Hexagon L1FW</code>)·MediaTek·Apple 등 선도 모뎀의 핵심 설계 방향은 <strong>&#x27;순차 대기(Sequential Wait)를 없애고, 3GPP 표준의 크기·결합 판단과 실제 비트 생성을 시간축(<code>K0/K1/K2</code>, <code>N1/N2</code>) 위에서 3갈래 병렬 파이프라인으로 쪼개어 전송 직전 HW에서 단일 결합&#x27;</strong>하는 것이다.</p><p>아래 시퀀스 다이어그램은 <strong>RRC 사전 적재(Phase 0) ➔ DCI 수신 및 UCI 충돌·크기·RE 예약 판정(Phase 1) ➔ MAC/LDPC · DL HARQ · CSI 3중 병렬 실행 ➔ <code>O_ACK &lt;= 2bit</code> Puncturing vs <code>&gt; 2bit</code> Rate-Matching 분기 및 100% HW 발사(Phase 2)</strong>의 전체 흐름을 시간 순서대로 보여준다.</p><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    autonumber
+    participant L1Host as Host L1/RRC (Slow-Path)
+    participant PDCCH as PDCCH/DL HW (Polar·LDPC)
+    participant MSP as MSP / mDSP (Control·Sizing)
+    participant LMAC as L2 HW LMAC + UL LDPC
+    participant MVP as MVP / Vector DSP (CSI)
+    participant ULMUX as UL UCI/PUSCH Mux HW + RF
+
+    Note over L1Host,MSP: Phase 0 — RRC Reconfig 시점 (수십 ms 전, 1회만 IPC)
+    L1Host-&gt;&gt;MSP: Pre-Compiled Compact LUT 적재 (beta_offset, K1/K2, HARQ Codebook, CSI Config)
+
+    Note over PDCCH,ULMUX: Phase 1 — Slot n: DCI 수신 &amp; 크기·결합 즉시 판정 (실제 값 대기 X)
+    PDCCH-&gt;&gt;MSP: DCI 0_1 (UL Grant, K2, CSI Req) + DCI 1_1 (DL, K1)
+    MSP-&gt;&gt;MSP: ① 충돌 판정 (TS 38.213 9.2.5): PUCCH vs PUSCH 중첩 -&gt; UCI-on-PUSCH 결정
+    MSP-&gt;&gt;MSP: ② Size &amp; RE 예약 (TS 38.212 6.3.2): O_ACK, O_CSI1 -&gt; Q_ACK, Q_CSI1, G_ULSCH 선계산
+
+    par 3중 병렬 파이프라인 동시 착수 (선도 기업 핵심: 순차 대기 제거)
+        Note over MSP,LMAC: [경로 A] UL-SCH MAC Data 선행 (N2 예산)
+        MSP-&gt;&gt;LMAC: Lock-Free UL Grant (TB Size, MCS, G_ULSCH, Deadline n+K2)
+        LMAC-&gt;&gt;LMAC: HW LMAC TB 조립 + CRC + CB 분할 + LDPC Enc -&gt; SRAM 대기 (Zero-Copy)
+    and
+        Note over PDCCH,ULMUX: [경로 B] DL PDSCH -&gt; HARQ-ACK Late-Binding (N1/K1 예산)
+        PDCCH-&gt;&gt;PDCCH: PDSCH LDPC 디코딩 + CRC 판정
+        PDCCH-&gt;&gt;ULMUX: HARQ-ACK 비트 (O_ACK) HW 직결 -&gt; UL UCI Buffer
+    and
+        Note over MSP,MVP: [경로 C] Aperiodic CSI Part 1/2 계산 &amp; 동적 Drop
+        MSP-&gt;&gt;MVP: CSI-RS LUT 인덱스 O(1) 트리거
+        MVP-&gt;&gt;MSP: CSI Part 1 (RI 확정) -&gt; O_CSI2 실제 길이 통보
+        MSP-&gt;&gt;MSP: ③ 용량 초과 시 TS 38.214 우선순위로 CSI Part 2 Drop/Truncate 판정
+        MVP-&gt;&gt;ULMUX: 확정된 CSI Part 1 + Part 2 비트 -&gt; UL UCI Buffer
+    end
+
+    Note over MSP,ULMUX: Phase 2 — Slot n+K2 직전: 단일 Descriptor 발사 &amp; 100% HW 결합
+    MSP-&gt;&gt;ULMUX: Single Multiplexer Descriptor (Q_ACK, Q_CSI1/2, Puncturing vs RM Flag)
+    alt O_ACK &lt;= 2 bits (HW Puncturing)
+        ULMUX-&gt;&gt;ULMUX: UL-SCH Rate-Match 유지 + 예약 RE에 HARQ-ACK 덮어쓰기 (Puncturing)
+    else O_ACK &gt; 2 bits 또는 CSI 포함 (HW Rate-Matching)
+        ULMUX-&gt;&gt;ULMUX: UCI Polar/RM Enc + UL-SCH Rate-Match around UCI + DMRS 회피 RE 인터리빙
+    end
+    ULMUX-&gt;&gt;ULMUX: Scrambling -&gt; Modulation -&gt; IFFT -&gt; RF MCU Time-Tag 발사</pre></div><div class="tbl-wrap" style="margin:12px 0;"><table><thead><tr><th>판단 / 실행 단계</th><th>3GPP 표준 근거</th><th>수행 주체</th><th>선도 기업 설계 핵심 (왜 이 주체가 맡는가?)</th></tr></thead><tbody><tr><td><strong>① PUCCH vs PUSCH 충돌 판정</strong></td><td><code>TS 38.213</code> 9.2.5</td><td><strong><code>MSP</code></strong> (Slot Board 조회)</td><td>시간축 캘린더(<code>[Slot % N]</code>)에서 동일 슬롯 중첩 여부를 O(1) 비트마스크로 즉시 판정해 <code>UCI-on-PUSCH</code> 피기백(Piggyback) 결정</td></tr><tr><td><strong>② Payload Size &amp; RE 예약량 산출</strong></td><td><code>TS 38.212</code> 6.3.2.4</td><td><strong><code>MSP</code></strong> (LUT 조회)</td><td><code>beta_offset</code>과 <code>O_ACK</code>/<code>O_CSI1</code>으로 <code>Q&#x27;_ACK</code>, <code>Q&#x27;_CSI1</code>, <code>G_ULSCH</code>를 먼저 확정해야 <strong>MAC/LDPC가 HARQ-ACK 도착 전 즉시 출발</strong> 가능</td></tr><tr><td><strong>③ CSI Part 2 동적 길이 &amp; Drop</strong></td><td><code>TS 38.214</code> 5.2.3</td><td><strong><code>MVP</code> ➔ <code>MSP</code></strong></td><td><code>Part 1</code>의 RI 값에 따라 <code>Part 2</code> 길이가 바뀜. <code>MVP</code>가 RI를 뽑는 즉시 <code>MSP</code>가 3GPP 우선순위 테이블로 초과분 Drop 비트마스크 확정</td></tr><tr><td><strong>④ HARQ-ACK Late-Binding 주입</strong></td><td><code>TS 38.213</code> <code>N1/K1</code></td><td><strong><code>DL HW</code> ➔ <code>UL Buffer</code></strong></td><td><code>PDSCH</code> CRC 완료 직후 SW IPC를 거치지 않고 <code>UL UCI Buffer</code>로 직결해 <code>N1</code>·<code>N2</code> 동시 마진 극대화</td></tr><tr><td><strong>⑤ Puncturing vs Rate-Matching &amp; RE 매핑</strong></td><td><code>TS 38.212</code> 6.2.7</td><td><strong><code>UL Multiplexer HW</code></strong></td><td><code>O_ACK &lt;= 2bit</code> 덮어쓰기(Puncturing)와 <code>&gt; 2bit</code> 우회(Rate-Matching)·DMRS 회피 RE 인터리빙은 비트 단위 연산이므로 100% HW 전담</td></tr></tbody></table></div></div>
   
   <div class="card">
     <h2>📖 본 노트 핵심 약어 정리</h2>
