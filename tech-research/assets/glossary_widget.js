@@ -32,7 +32,7 @@
 
   // 1. Auto-annotate text nodes inside content containers
   var SKIP_TAGS = {
-    SCRIPT: 1, STYLE: 1, A: 1, BUTTON: 1, INPUT: 1, TEXTAREA: 1, H1: 1, TITLE: 1
+    SCRIPT: 1, STYLE: 1, A: 1, BUTTON: 1, INPUT: 1, TEXTAREA: 1, H1: 1, TITLE: 1, PRE: 1, SVG: 1
   };
 
   function annotateNode(root) {
@@ -40,7 +40,7 @@
       acceptNode: function (node) {
         var p = node.parentElement;
         if (!p || SKIP_TAGS[p.tagName]) return NodeFilter.FILTER_REJECT;
-        if (p.closest(".gl-term, #gl-tooltip, #gl-drawer, header, footer")) {
+        if (p.closest(".gl-term, #gl-tooltip, #gl-drawer, header, footer, pre, svg, .mermaid, .mermaid-box")) {
           return NodeFilter.FILTER_REJECT;
         }
         return pattern.test(node.nodeValue)
