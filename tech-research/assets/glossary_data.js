@@ -1,4 +1,3 @@
-// Auto-generated from MyWiki/references/modem-phy-glossary.md
 window.TECH_GLOSSARY = [
   {
     "term": ":---",
@@ -934,5 +933,23 @@ window.TECH_GLOSSARY = [
     "desc": "분리된 조직(L1·L2·L3·RF·PHY·Framework) 사이의 책임 공백(Gray 영역) 경계 계약과 HW-SW 분할을 최종 의결하는 상위 아키텍처 위원회",
     "cat": "MIMO · 보안",
     "vendor": "엔지니어링 거버넌스"
+  },
+  {
+    "term": "NoC",
+    "full": "Network-on-Chip",
+    "desc": "SoC 내부의 CPU, DSP, 가속기, 메모리 간 데이터를 라우터 기반 패킷 통신으로 고속 중재하는 온칩 네트워크 백본",
+    "domain": "SoC / Bus Interconnect"
+  },
+  {
+    "term": "I/O Coherency",
+    "full": "Input/Output Cache Coherency",
+    "desc": "DMA 또는 베이스밴드 가속기가 CPU 캐시 플러시 없이도 최신 CPU 캐시 데이터를 직접 스누핑하여 읽고 쓰는 구조",
+    "domain": "HW-SW Co-design"
+  },
+  {
+    "term": "QoS",
+    "full": "Quality of Service",
+    "desc": "NoC 상에서 대역폭 점유율과 전송 지연 시간을 트래픽 클래스별로 차등 보장하여 모뎀 실시간 데드라인을 유지하는 기법",
+    "domain": "Bus Architecture"
   }
 ];
