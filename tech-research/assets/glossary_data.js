@@ -1,3 +1,4 @@
+// Auto-generated from MyWiki/references/modem-phy-glossary.md
 window.TECH_GLOSSARY = [
   {
     "term": ":---",
@@ -1082,8 +1083,84 @@ window.TECH_GLOSSARY = [
   },
   {
     "term": "SVE2",
+    "aliases": [
+      "SVE2"
+    ],
     "full": "Scalable Vector Extension 2",
     "desc": "벡터 길이 비종속(VLA) ARMv9 차세대 벡터 확장(A510부터 도입)",
-    "domain": "ARMv9"
+    "cat": "MIMO · 보안",
+    "vendor": "ARMv9"
+  },
+  {
+    "term": "UCI",
+    "aliases": [
+      "UCI"
+    ],
+    "full": "Uplink Control Information",
+    "desc": "단말이 기지국으로 보내는 상향링크 제어 정보(HARQ-ACK, SR, CSI Part 1/2). PUCCH 또는 PUSCH에 다중화(UCI-on-PUSCH)되어 전송됨.",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP PHY / UL"
+  },
+  {
+    "term": "K0/K1/K2",
+    "aliases": [
+      "K0",
+      "K1",
+      "K2"
+    ],
+    "full": "3GPP NR Slot Timing Offsets (DCI->PDSCH, PDSCH->HARQ, DCI->PUSCH)",
+    "desc": "NR 슬롯 타이밍 예산 파라미터. K0는 DCI->PDSCH, K1은 PDSCH->HARQ-ACK, K2는 DCI->PUSCH 전송까지의 슬롯 간격을 정의.",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP PHY / Timing"
+  },
+  {
+    "term": "Demand Paging",
+    "aliases": [
+      "Demand Paging"
+    ],
+    "full": "On-Demand Code/Data Paging",
+    "desc": "전체 펌웨어가 TCM보다 클 때 Cold 코드/데이터를 DDR에 두고 실행 시점에만 동적으로 TCM/캐시에 적재하는 RTOS(QuRT 등) 메모리 기법.",
+    "cat": "MIMO · 보안",
+    "vendor": "RTOS / Memory"
+  },
+  {
+    "term": "Overlay",
+    "aliases": [
+      "Overlay"
+    ],
+    "full": "Dynamic Memory Overlay",
+    "desc": "상호 배타적인 RAT/모드별 코드(예: LTE vs NR vs Idle)를 동일한 소용량 TCM 영역에 시분할로 교체 적재해 SRAM 면적을 절감하는 기법.",
+    "cat": "MIMO · 보안",
+    "vendor": "Embedded Memory"
+  },
+  {
+    "term": "Late-Binding",
+    "aliases": [
+      "Late-Binding"
+    ],
+    "full": "Late-Binding Hardware/Data Injection",
+    "desc": "UCI-on-PUSCH 등에서 MAC TB/LDPC를 크기 정보만으로 병렬 선행하고, 늦게 확정되는 HARQ-ACK/CSI 값만 전송 직전 HW 버퍼에 직결하는 파이프라인 기법.",
+    "cat": "MIMO · 보안",
+    "vendor": "PHY HW-SW Co-Design"
+  },
+  {
+    "term": "Puncturing",
+    "aliases": [
+      "Puncturing"
+    ],
+    "full": "Bit/RE Puncturing (TS 38.212)",
+    "desc": "O_ACK <= 2bit 등 소량 UCI를 PUSCH에 실을 때 UL-SCH Rate-Matching을 다시 하지 않고 이미 매핑된 RE 위에 덮어써 지연을 줄이는 기법.",
+    "cat": "MIMO · 보안",
+    "vendor": "3GPP PHY / Coding"
+  },
+  {
+    "term": "RVC",
+    "aliases": [
+      "RVC"
+    ],
+    "full": "RISC-V Compressed Instruction Set Extension",
+    "desc": "16-bit 압축 명령어를 도입하는 RISC-V 확장. Zcb/Zcmp/Zcmt와 결합해 AArch64 대비 코드 크기를 25~35% 줄여 소용량 TIM 수용력을 극대화.",
+    "cat": "MIMO · 보안",
+    "vendor": "RISC-V / ISA"
   }
 ];

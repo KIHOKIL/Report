@@ -2,6 +2,18 @@ window.TECH_STUDY_CATALOG = {
   "updated": "2026-12-13",
   "studies": [
     {
+      "folder": "2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-",
+      "date": "2026-12-13",
+      "title": "소용량 TIM/TCM PHY 코드 이관 · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW 4단 분할 아키텍처",
+      "summary": "수 MB 규모의 현행 A55 PHY 코드를 소용량 TIM/TCM 기반 MSP/MVP로 이관하는 4대 전략(Hot 5~10% 분리·Overlay/Demand Paging·RVC/Zcb 압축·LUT), DCI 수신 후 DL/UL HARQ·CSI·SRS를 Zero-IPC로 직결하는 Slot Timeline Board 구조, 그리고 5G/6G 최고 난제인 UCI-on-PUSCH(HARQ-ACK+CSI Part1/2+MAC TB)의 MSP vs HW 4단 분할(값과 크기 분리 + Late-Binding HW Multiplexer) 설계를 정리.",
+      "category": "03_rtos",
+      "category_label": "Full-Stack SW & RTOS",
+      "track": "Track B",
+      "badge_color": "#0f766e",
+      "href": "studies/2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-/index.html",
+      "mywiki_subdir": "Modem-CPU-Architecture/03_FullStack-SW-and-RTOS"
+    },
+    {
       "folder": "2026-12-13_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa",
       "date": "2026-12-13",
       "title": "ARM Cortex-A55 ➔ A510/A520/C1-Nano · Cortex-R82 비교, Custom vs ARM 판단 및 핵심 CPU/HW 용어 6대 Q&A",

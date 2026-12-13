@@ -12,7 +12,7 @@
 
 | 분야 | 항목 | 주요 내용 | 바로가기 | 상태 |
 | :---: | :--- | :--- | :---: | :---: |
-| **🖥️ Tech Study** | **모뎀 CPU 최적화 & Pre-6G/6G MIMO 허브** | · **5대 핵심 리포트 (`#A1`, `#B1~#B4`)** + Executive Synthesis 통합 배너<br>· **질문/스터디 입력 폼 ➔ IssueOps 자동 정리 (`[TechStudy]`)** ➔ Report + `MyWiki` 동시 반영<br>· **106종 모뎀·PHY·CPU 용어 사전** 인라인 호버/탭 툴팁 & 검색 서랍 내장 | [🖥️ Tech Study 허브](https://kihokil.github.io/Report/tech-research/)<br>[+ 질문/스터디 추가](https://kihokil.github.io/Report/tech-research/#ask-study) | `Active (5+2)` |
+| **🖥️ Tech Study** | **모뎀 CPU 최적화 & Pre-6G/6G MIMO 허브** | · **5대 핵심 리포트 (`#A1`, `#B1~#B4`)** + Executive Synthesis 통합 배너<br>· **질문/스터디 입력 폼 ➔ IssueOps 자동 정리 (`[TechStudy]`)** ➔ Report + `MyWiki` 동시 반영<br>· **113종 모뎀·PHY·CPU 용어 사전** 인라인 호버/탭 툴팁 & 검색 서랍 내장 | [🖥️ Tech Study 허브](https://kihokil.github.io/Report/tech-research/)<br>[+ 질문/스터디 추가](https://kihokil.github.io/Report/tech-research/#ask-study) | `Active (5+3)` |
 | **🎓 Study** | **OPIc 강의 정리 & 강화 쉐도잉 랩** | · 모바일 YouTube 링크 등록 ➔ 1분 자동 생성 (`[OPIc]` IssueOps)<br>· 6대 쉐도잉 기능 (TTS · 에코 반복 · 녹음 A/B · AI STT 채점 · Blur · 카운터)<br>· Obsidian `MyWiki/_sources/Study/Opic/` 마크다운 노트 자동 미러링 | [🎙️ OPIc 허브](https://kihokil.github.io/Report/study/opic/)<br>[+ YouTube 추가](https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md) | `Active (6강)` |
 | **🧭 조직문화** | **PHY SW Group 1on1 조직문화 진단 (v2.0)** | · 구성원 21명 전원 173건 피드백 전수 분석<br>· 12대 카테고리 히트맵, Stop-List 10선, 15대 대책, 빅테크 벤치마크 | [📊 대시보드](https://kihokil.github.io/Report/culture/2026-10-phy-sw-1on1/dashboard/)<br>[📄 보고서](culture/2026-10-phy-sw-1on1/docs/) | `Done (v2.0)` |
 | **📈 금융/경제** | **채권 래더링(Bond Laddering) 전략** | · 금리 변동기 만기 분산 포트폴리오 시뮬레이션 | [📁 폴더](finance/) | `Planning` |
