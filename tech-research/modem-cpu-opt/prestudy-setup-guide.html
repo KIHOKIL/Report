@@ -116,7 +116,7 @@
   </section>
 
   <div class="section-tabs" role="tablist">
-    <button class="s-tab active" onclick="showTab('tab-2027', this)">🏆 2027 공식 과제 제안서 (1+4 과제 · 35명 PM · 첫 단추 가이드)</button>
+    <button class="s-tab active" onclick="showTab('tab-2027', this)">🏆 2027 공식 과제 제안서 (1+4 과제 · 41명 PM · 첫 단추 가이드)</button>
     <button class="s-tab" onclick="showTab('tab-method', this)">0. 셋업 6원칙 · Gray 영역 거버넌스 &amp; 인터뷰</button>
     <button class="s-tab" onclick="showTab('tab-conf', this)">1. Confluence 과제 상세 페이지 원고</button>
     <button class="s-tab" onclick="showTab('tab-exec', this)">2. 세부 15대 기능과제 (F-01~F-15)</button>
@@ -125,15 +125,15 @@
   <!-- TAB 2027: Official 2027 Proposal (4 Sub-tasks, 35-person PM, ROI & Business Impact) -->
   <div id="tab-2027" class="tab-panel">
     <div class="copy-bar">
-      <span>🏆 2027년 1~11월 공식 선행 과제 제안서 완성본 (1 공통 과제 + 4대 기능과제 · 35명 PM · Phase 1 첫 단추 실행 가이드)</span>
+      <span>🏆 2027년 1~11월 공식 선행 과제 제안서 완성본 (1 공통 과제 + 4대 기능과제 · 41명 PM · Phase 1 첫 단추 실행 가이드)</span>
       <button class="copy-btn" onclick="copySection('proposal-2027', this)">📋 2027 공식 제안서 전체 복사</button>
     </div>
 
     <div id="proposal-2027">
       <h2>1. 대표 과제명 &amp; 1 공통 과제(과제 0) + 4대 하위 기능과제(과제 1~4) 포트폴리오</h2>
       <div class="callout">
-        <strong>📌 전체 대표 과제명:</strong> <strong>「Pre-6G/6G 대응 차세대 모뎀 서브시스템(<code>MSP/MVP</code>) · HW 오프로딩 및 Cross-Layer Zero-Wait 아키텍처 선행 연구」</strong><br>
-        <span style="font-size:12.5px;">※ <strong><code>과제 0 (공통)</code></strong>이 전 계층 진단·Evaluation/ROI·Interface Contract 통합 우산 역할을 수행하며, 기존 35명 내 각 그룹 대표 아키텍트 1~2인이 10~15% 겸임 배분(<strong>추가 인원 증원 불필요</strong>).</span>
+        <strong>📌 전체 대표 과제명:</strong> <strong>「6G 대비 차세대 모뎀 Full-Stack 아키텍처 혁신 선행 연구」</strong><br>
+        <span style="font-size:12.5px;">※ <strong>기술 TL(간사)</strong>이 기술 총괄·중립 의결을 맡고, <strong>직속(PMO·아키텍처 3명) · Power KPI(3명)</strong>가 <strong><code>과제 0(공통)</code></strong>을 중심으로 전 계층 진단·전력/DVFS 기준선·Multi-RAT SW Reuse·ROI를 총괄하며 5개 실행 그룹(35명)이 <code>과제 1~4</code>를 실행합니다. (<strong>총 41명</strong>, 기술 TL 별도 합산 시 42명)</span>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -143,33 +143,33 @@
           <tbody>
             <tr style="background:#eef2ff;">
               <td><strong>과제 0<br>(공통)</strong></td>
-              <td><strong>[공통] 차세대 모뎀 Full-Stack(L1·L2·L3·RF·PHY) 아키텍처 진단 · 후보 구조 Evaluation 및 ROI 정량 검증</strong></td>
-              <td><strong>전 계층 합동</strong><br>Framework·PHY 간사 + L1·L2·RF DRI</td>
-              <td>• 현행 <code>8×A55</code> 전 계층 통합 구조 장단점 정량 진단(4대 Audit) · 후보 3안(<code>Option 0/1/2</code>) 6대 지표 Evaluation &amp; ROI 검증 · <code>과제 1~4</code> Interface Contract 통합 &amp; 월간 <code>Cross-Layer ARB</code> 운영<br>• <strong>산출물:</strong> <code>현행 8×A55 정량 진단서</code>, <code>Interface Contract v1.0</code>, <strong><code>차세대 모뎀 아키텍처 최종 Evaluation·ROI 의사결정서(ARB 의결)</code></strong></td>
+              <td><strong><code>[공통]</code> 차세대 모뎀 Full-Stack 아키텍처 진단 · Evaluation 및 ROI 검증</strong></td>
+              <td><strong>기술 TL (간사)</strong><br>직속(PMO) · Power KPI · 5개 그룹 DRI</td>
+              <td>• 현행 <code>8×A55</code> 정량 진단(4대 Audit) · <strong>Power KPI 주도 MIF/DSU DVFS 전력-지연 파레토 실측</strong> · <strong>Multi-RAT 메모리/L3 Cold 격리·SW Reuse 기준선</strong> · 후보 3안(<code>Option 0/1/2</code>) 6대 지표 Evaluation &amp; ROI 검증 · <code>IF-1~5</code> 통합 &amp; 월간 <code>ARB</code><br>• <strong>산출물:</strong> <code>현행 8×A55 정량 진단서</code>, <code>Interface Contract v1.0</code>, <strong><code>차세대 모뎀 아키텍처 최종 Evaluation·ROI 의사결정서(ARB 의결)</code></strong></td>
             </tr>
             <tr>
               <td><strong>과제 1</strong></td>
-              <td><strong>차세대 PHY 서브시스템(<code>MSP/MVP</code>) 도입을 위한 <code>1CC MSP</code> 포팅 · HW-SW Co-design 및 <code>PPA</code> 정량 평가</strong></td>
-              <td><strong>PHY</strong><br>Framework · SoC</td>
-              <td>• <code>1CC</code> PHY 핵심 경로 <code>MSP</code> 포팅 &amp; <code>TIM/TCM</code> 배치, HW-SW Co-design<br>• <strong>산출물:</strong> <code>1CC MSP 포팅 프로토타입(VP/FPGA)</code>, <code>HW-SW Co-design 스펙서</code>, <strong><code>8×A55 vs MSP/MVP PPA·ROI 최종 평가서</code></strong></td>
+              <td><strong><code>MSP</code> 포팅 기반 차세대 PHY(<code>MSP/MVP</code>) HW-SW Co-design 및 PPA 검증</strong></td>
+              <td><strong>PHY</strong><br>Framework · Power KPI · SoC</td>
+              <td>• PHY 핵심 경로(1CC 기준 PoC) <code>MSP</code> 포팅 &amp; <code>TIM/TCM</code> 배치, HW-SW Co-design 및 <code>PPA</code> 검증<br>• <strong>산출물:</strong> <code>MSP 포팅 프로토타입(VP/FPGA)</code>, <code>HW-SW Co-design 스펙서</code>, <strong><code>8×A55 vs MSP/MVP PPA·ROI 최종 평가서</code></strong></td>
             </tr>
             <tr>
               <td><strong>과제 2</strong></td>
-              <td><strong>MAC Layer Data Plane <code>DRAM Access</code> 부하 저감을 위한 Encoding · Scheduler <code>HW Offloading</code> 확대 연구</strong></td>
-              <td><strong>L2(MAC)</strong><br>PHY · HW</td>
-              <td>• Max TP/2-CW/4Tx 시 MAC DRAM 접근 프로파일링 및 Encoding·Scheduler HW 오프로딩 확장<br>• <strong>산출물:</strong> <code>MAC DRAM 병목 실측서</code>, <strong><code>MAC Encoding·Scheduler HW Offload HRS</code></strong>, <code>UL N2 마진 개선 시뮬레이션</code></td>
+              <td><strong>MAC Data Plane DRAM 저감을 위한 Encoding · Scheduler HW 오프로딩 확대</strong></td>
+              <td><strong>L2(MAC)</strong><br>PHY · Power KPI · HW</td>
+              <td>• Max TP/2-CW/4Tx 시 MAC DRAM 접근 프로파일링 및 Encoding·Scheduler HW 오프로딩 확장<br>• <strong>산출물:</strong> <code>MAC DRAM 병목 실측서</code>, <strong><code>MAC Encoding·Scheduler HW Offload HRS</code></strong>, <code>UL N2 마진·DDR 전력 절감 시뮬레이션</code></td>
             </tr>
             <tr>
               <td><strong>과제 3</strong></td>
-              <td><strong>RF 전용 <code>MCU</code> 기반 RFFE 독립 제어 확대 및 Dynamic 시나리오 저지연 직렬 I/F(<code>RFIC-BB-RFFE</code>) 운영 연구</strong></td>
-              <td><strong>RF</strong><br>PHY · L1</td>
+              <td><strong>전용 <code>RF MCU</code> 기반 RFFE 독립 제어 및 Dynamic 저지연 인터페이스 고도화</strong></td>
+              <td><strong>RF</strong><br>PHY · L1 · Power KPI</td>
               <td>• <code>RF-PHY-L1</code> IPC 및 <code>RFIC-BB-RFFE</code> Serial I/F(MIPI 등) 대기 지연 개선, <code>RF MCU</code> RFFE 독립 처리 확대<br>• <strong>산출물:</strong> <code>RF-PHY-L1 제어 지연 분석서</code>, <strong><code>RF MCU RFFE 독립 제어 PoC</code></strong>, <code>Dynamic 8Rx/4Tx 타이밍 검증서</code></td>
             </tr>
             <tr>
               <td><strong>과제 4</strong></td>
-              <td><strong>L1·PHY·RF <code>Rx/Tx Path On/Off</code> 통합 제어를 위한 <code>HW Sequencer</code> 기반 <code>Zero-Wait</code> · 저전력 프레임워크 연구</strong></td>
-              <td><strong>Framework</strong><br>L1 · PHY · RF</td>
-              <td>• <code>Rx/Tx Path On/Off</code> 다계층 IPC 통신을 <strong><code>HW Sequencer</code> 통합 프레임워크</strong>로 전환해 <code>Zero-Wait</code> &amp; 저전력 달성<br>• <strong>산출물:</strong> <code>Path On/Off 통합 시퀀스 규격</code>, <strong><code>Zero-Wait HW Sequencer PoC</code></strong>, <code>전환 지연·전력 절감 리포트</code></td>
+              <td><strong>L1·PHY·RF 통합 <code>HW Sequencer</code> 기반 <code>Zero-Wait</code> · 저전력 Path 제어 연구</strong></td>
+              <td><strong>Framework · L1</strong><br>PHY · RF · Power KPI</td>
+              <td>• <code>Rx/Tx Path On/Off</code> 다계층 IPC 통신을 <strong><code>HW Sequencer</code> 통합 프레임워크</strong>로 전환해 <code>Zero-Wait</code> &amp; 저전력(<code>Power KPI</code> 검증) 달성<br>• <strong>산출물:</strong> <code>Path On/Off 통합 시퀀스 규격</code>, <strong><code>Zero-Wait HW Sequencer PoC</code></strong>, <code>전환 지연·전력 절감 KPI 검증서</code></td>
             </tr>
           </tbody>
         </table>
@@ -184,23 +184,25 @@
         </ul>
       </div>
 
-      <h2>3. 2027년 1월 ~ 11월 (11개월) 인력 및 PM(Person-Month) 투입 계획 (`총 35명`)</h2>
+      <h2>3. 2027년 1월 ~ 11월 (11개월) 인력 및 PM(Person-Month) 투입 계획 (총 41명 + 기술 TL 간사)</h2>
       <div class="tbl-wrap">
         <table>
           <thead>
-            <tr><th>참여 그룹</th><th>인원</th><th>주요 담당 과제 (과제 0 공통 10~15% 겸임 포함)</th><th>Phase 1 (1~3월, 3M)</th><th>Phase 2 (4~8월, 5M)</th><th>Phase 3 (9~11월, 3M)</th><th>합계 PM (40% 병행)</th><th>(참고: 100% 전담)</th></tr>
+            <tr><th>참여 조직</th><th>인원</th><th>주요 담당 과제 (기술 TL 간사 총괄 + 1 공통 + 4 기능과제)</th><th>Phase 1 (1~3월, 3M)</th><th>Phase 2 (4~8월, 5M)</th><th>Phase 3 (9~11월, 3M)</th><th>합계 PM (40% 병행)</th><th>(참고: 100% 전담)</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>PHY</strong></td><td><strong>11명</strong></td><td><strong>과제 0 공동 간사</strong> + <strong>과제 1 주관</strong> (<code>1CC MSP</code>), 과제 3·4 협업</td><td>13.2 PM</td><td>22.0 PM</td><td>13.2 PM</td><td><strong>48.4 PM</strong></td><td>(121.0 PM)</td></tr>
-            <tr><td><strong>L1</strong></td><td><strong>6명</strong></td><td><strong>과제 0 DRI</strong> + <strong>과제 4 공동 주관</strong> (<code>Path On/Off</code>), 과제 3 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
-            <tr><td><strong>L2 (MAC)</strong></td><td><strong>6명</strong></td><td><strong>과제 0 DRI</strong> + <strong>과제 2 주관</strong> (<code>MAC HW Offloading</code>)</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
-            <tr><td><strong>RF</strong></td><td><strong>6명</strong></td><td><strong>과제 0 DRI</strong> + <strong>과제 3 주관</strong> (<code>RF MCU</code> RFFE 독립), 과제 4 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
-            <tr><td><strong>Framework</strong></td><td><strong>6명</strong></td><td><strong>과제 0 공동 간사</strong> + <strong>과제 4 주관</strong> (<code>HW Sequencer</code>), 과제 1·PMU/VP</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
-            <tr style="background:#f1f5f9;font-weight:700;"><td><strong>합계</strong></td><td><strong>35명</strong></td><td><strong>1 공통 과제(과제 0) + 4대 기능과제 + 월간 <code>Cross-Layer ARB</code></strong></td><td><strong>42.0 PM</strong></td><td><strong>70.0 PM</strong></td><td><strong>42.0 PM</strong></td><td><strong>154.0 PM</strong></td><td><strong>(385.0 PM)</strong></td></tr>
+            <tr style="background:#eef2ff;"><td><strong>직속 (PMO·아키텍처)</strong></td><td><strong>3명</strong></td><td><strong>과제 0 주관/간사 지원</strong> (<code>기술 TL</code> 보좌 · Evaluation·ROI·ARB·Gray 중재)</td><td>3.6 PM</td><td>6.0 PM</td><td>3.6 PM</td><td><strong>13.2 PM</strong></td><td>(33.0 PM)</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong>Power KPI</strong></td><td><strong>3명</strong></td><td><strong>과제 0·4 핵심</strong> (전력/DVFS/Thermal 기준선 · <code>PPA</code> 전력 KPI 검증)</td><td>3.6 PM</td><td>6.0 PM</td><td>3.6 PM</td><td><strong>13.2 PM</strong></td><td>(33.0 PM)</td></tr>
+            <tr><td><strong>PHY</strong></td><td><strong>11명</strong></td><td><strong>과제 1 주관</strong> (<code>MSP</code> 포팅·Co-design·PPA), 과제 0·3·4 협업</td><td>13.2 PM</td><td>22.0 PM</td><td>13.2 PM</td><td><strong>48.4 PM</strong></td><td>(121.0 PM)</td></tr>
+            <tr><td><strong>L1</strong></td><td><strong>6명</strong></td><td><strong>과제 4 공동 주관</strong> (<code>Path On/Off</code>), 과제 0·3 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr><td><strong>L2 (MAC)</strong></td><td><strong>6명</strong></td><td><strong>과제 2 주관</strong> (<code>MAC HW Offloading</code>), 과제 0 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr><td><strong>RF</strong></td><td><strong>6명</strong></td><td><strong>과제 3 주관</strong> (<code>RF MCU</code> RFFE 독립), 과제 0·4 협업</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr><td><strong>Framework</strong></td><td><strong>6명</strong></td><td><strong>과제 4 주관</strong> (<code>HW Sequencer</code>), 과제 0·1(PMU/VP)</td><td>7.2 PM</td><td>12.0 PM</td><td>7.2 PM</td><td><strong>26.4 PM</strong></td><td>(66.0 PM)</td></tr>
+            <tr style="background:#f1f5f9;font-weight:700;"><td><strong>합계</strong></td><td><strong>41명</strong></td><td><strong>기술 TL(간사) + 1 공통(과제 0) + 4대 기능과제 + 월간 <code>ARB</code></strong></td><td><strong>49.2 PM</strong></td><td><strong>82.0 PM</strong></td><td><strong>49.2 PM</strong></td><td><strong>180.4 PM</strong></td><td><strong>(451.0 PM)</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:12.5px;color:#475569;margin-top:-8px;">※ 탄력 투입안 적용 시: <code>Phase 1(30%, 31.5 PM)</code> ➔ <code>Phase 2(50%, 87.5 PM)</code> ➔ <code>Phase 3(40%, 42.0 PM)</code> = <strong>총 161.0 PM</strong> (<code>과제 0</code>은 Phase 1·3에 집중, Phase 2는 월간 ARB 점검 유지).</p>
+      <p style="font-size:12.5px;color:#475569;margin-top:-8px;">※ 탄력 투입안 적용 시: <code>Phase 1(30%, 36.9 PM)</code> ➔ <code>Phase 2(50%, 102.5 PM)</code> ➔ <code>Phase 3(40%, 49.2 PM)</code> = <strong>총 188.6 PM</strong> (기술 TL 간사 1명 별도 합산 시 <strong>총 42명 · 184.8 PM[탄력 193.2 PM]</strong>).</p>
 
       <h2>4. 기술적 개선 효과 &amp; 사업화 효과</h2>
       <div class="card">
