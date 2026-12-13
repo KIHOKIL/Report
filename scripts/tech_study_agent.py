@@ -351,7 +351,15 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
         mmd = str(sec.get("mermaid") or "").strip()
         if mmd:
             has_mermaid = True
-            mmd_html = f'<div class="mermaid-box"><pre class="mermaid">{esc(mmd)}</pre></div>'
+            mmd_html = (
+                '<div class="mermaid-box">'
+                '<div class="mermaid-toolbar">'
+                '<span class="mmd-hint">💡 도식을 클릭하거나 버튼을 눌러 전체화면 확대·드래그 이동</span>'
+                '<button type="button" class="mmd-btn" onclick="openMermaidModal(this)">🔍 크게 보기 / 확대</button>'
+                '</div>'
+                f'<div class="mermaid-scroll"><pre class="mermaid">{esc(mmd)}</pre></div>'
+                '</div>'
+            )
         tbl_html = ""
         tbl = sec.get("table")
         if isinstance(tbl, dict) and tbl.get("headers") and tbl.get("rows"):
@@ -401,8 +409,23 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
   .card ul {{ margin:0; padding-left:19px; font-size:14px; color:#1e293b; }}
   .card li {{ margin-bottom:7px; }}
   .tbl-wrap {{ overflow-x:auto; }}
-  .mermaid-box {{ background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; overflow-x:auto; text-align:center; }}
-  .mermaid-box pre.mermaid {{ margin:0; background:transparent; font-family:inherit; }}
+  .mermaid-box {{ background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px 14px 16px; margin:14px 0; }}
+  .mermaid-toolbar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #cbd5e1; }}
+  .mmd-hint {{ font-size:12px; color:var(--muted); }}
+  .mmd-btn {{ background:#eef2ff; color:#1d4ed8; border:1px solid #c7d2fe; border-radius:6px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }}
+  .mmd-btn:hover {{ background:#2e5bff; color:#ffffff; border-color:#2e5bff; }}
+  .mermaid-scroll {{ overflow-x:auto; cursor:zoom-in; padding:4px 0; text-align:center; }}
+  .mermaid-scroll pre.mermaid {{ margin:0; background:transparent; font-family:inherit; }}
+  .mermaid-scroll svg {{ max-width:none !important; height:auto !important; min-width:100%; }}
+  #mmd-modal {{ display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.82); backdrop-filter:blur(4px); flex-direction:column; padding:16px; }}
+  #mmd-modal.open {{ display:flex; }}
+  .mmd-modal-bar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#ffffff; border-radius:10px 10px 0 0; padding:10px 16px; border-bottom:1px solid #e2e8f0; }}
+  .mmd-modal-controls {{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }}
+  .mmd-zoom-val {{ font-family:ui-monospace,Consolas,monospace; font-size:12.5px; font-weight:700; color:#0f172a; min-width:48px; text-align:center; }}
+  #mmd-stage {{ flex:1; background:#ffffff; border-radius:0 0 10px 10px; overflow:auto; position:relative; cursor:grab; padding:24px; }}
+  #mmd-stage.dragging {{ cursor:grabbing; user-select:none; }}
+  #mmd-canvas {{ transform-origin:0 0; display:inline-block; min-width:100%; }}
+  #mmd-canvas svg {{ max-width:none !important; height:auto !important; }}
   code {{ font-family:ui-monospace,Consolas,monospace; background:#eef2ff; color:#1d4ed8; padding:1px 6px; border-radius:4px; font-size:12.5px; }}
   table {{ width:100%; border-collapse:collapse; font-size:13.5px; }}
   th, td {{ padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }}
@@ -437,7 +460,72 @@ def render_html(study: Dict[str, Any], date_str: str) -> str:
 
 <script src="../../assets/glossary_data.js"></script>
 <script src="../../assets/glossary_widget.js"></script>
-{('<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"default", securityLevel:"loose"});</script>' if has_mermaid else '')}
+{('''<div id="mmd-modal" role="dialog" aria-modal="true">
+  <div class="mmd-modal-bar">
+    <strong style="font-size:14px;color:#0f172a;">🔎 아키텍처 도식 / MSC 확대 뷰어 (휠·버튼으로 확대, 드래그로 이동)</strong>
+    <div class="mmd-modal-controls">
+      <button type="button" class="mmd-btn" onclick="zoomMermaid(-0.25)">➖ 축소</button>
+      <span id="mmd-zoom-val" class="mmd-zoom-val">130%</span>
+      <button type="button" class="mmd-btn" onclick="zoomMermaid(0.25)">➕ 확대</button>
+      <button type="button" class="mmd-btn" onclick="setMermaidZoom(1.0)">100%</button>
+      <button type="button" class="mmd-btn" onclick="setMermaidZoom(1.6)">160%</button>
+      <button type="button" class="mmd-btn" onclick="setMermaidZoom(2.2)">220%</button>
+      <button type="button" class="mmd-btn" style="background:#fee2e2;color:#be123c;border-color:#fecaca;" onclick="closeMermaidModal()">✕ 닫기 (ESC)</button>
+    </div>
+  </div>
+  <div id="mmd-stage"><div id="mmd-canvas"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true, theme:"default", securityLevel:"loose", flowchart:{useMaxWidth:false}, sequence:{useMaxWidth:false}});
+(function(){
+  var zoom = 1.3;
+  var modal = document.getElementById("mmd-modal");
+  var stage = document.getElementById("mmd-stage");
+  var canvas = document.getElementById("mmd-canvas");
+  var zLabel = document.getElementById("mmd-zoom-val");
+  function applyZoom(){
+    canvas.style.transform = "scale(" + zoom + ")";
+    zLabel.textContent = Math.round(zoom * 100) + "%";
+  }
+  window.setMermaidZoom = function(v){ zoom = Math.min(4.0, Math.max(0.5, v)); applyZoom(); };
+  window.zoomMermaid = function(d){ window.setMermaidZoom(zoom + d); };
+  window.openMermaidModal = function(el){
+    var box = el.closest(".mermaid-box");
+    var svg = box && box.querySelector("svg");
+    if(!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute("style");
+    canvas.innerHTML = "";
+    canvas.appendChild(clone);
+    zoom = 1.3;
+    applyZoom();
+    modal.classList.add("open");
+    stage.scrollLeft = 0; stage.scrollTop = 0;
+  };
+  window.closeMermaidModal = function(){ modal.classList.remove("open"); };
+  document.addEventListener("click", function(e){
+    var sc = e.target.closest && e.target.closest(".mermaid-scroll");
+    if(sc && sc.querySelector("svg")) window.openMermaidModal(sc);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") window.closeMermaidModal(); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) window.closeMermaidModal(); });
+  stage.addEventListener("wheel", function(e){
+    if(e.ctrlKey || e.metaKey){ e.preventDefault(); window.zoomMermaid(e.deltaY < 0 ? 0.15 : -0.15); }
+  }, {passive:false});
+  var down = false, sx = 0, sy = 0, sl = 0, st = 0;
+  stage.addEventListener("mousedown", function(e){
+    down = true; stage.classList.add("dragging");
+    sx = e.pageX; sy = e.pageY; sl = stage.scrollLeft; st = stage.scrollTop;
+  });
+  window.addEventListener("mouseup", function(){ down = false; stage.classList.remove("dragging"); });
+  window.addEventListener("mousemove", function(e){
+    if(!down) return;
+    stage.scrollLeft = sl - (e.pageX - sx);
+    stage.scrollTop = st - (e.pageY - sy);
+  });
+})();
+</script>''' if has_mermaid else '')}
 </body>
 </html>
 """
