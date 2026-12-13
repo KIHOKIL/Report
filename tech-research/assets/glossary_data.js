@@ -223,6 +223,90 @@ window.TECH_GLOSSARY = [
     "vendor": "차세대 모뎀 / RISC-V"
   },
   {
+    "term": "SIMD",
+    "aliases": [
+      "SIMD"
+    ],
+    "full": "Single Instruction, Multiple Data",
+    "desc": "명령어 1개로 여러 데이터를 동시에 연산하는 범용 병렬 처리 개념 (ARM NEON/SVE2, x86 AVX, RISC-V RVV, 퀄컴 HVX 모두 SIMD 계열)",
+    "cat": "CPU · DSP",
+    "vendor": "공통 CPU/DSP"
+  },
+  {
+    "term": "NEON",
+    "aliases": [
+      "NEON"
+    ],
+    "full": "ARM Advanced SIMD Engine",
+    "desc": "ARM CPU에 내장된 128-bit 고정폭 SIMD 벡터 연산 엔진의 브랜드명 (A55는 64-bit Load 폭 한계)",
+    "cat": "CPU · DSP",
+    "vendor": "ARM"
+  },
+  {
+    "term": "SVE / SVE2",
+    "aliases": [
+      "SVE",
+      "SVE2"
+    ],
+    "full": "Scalable Vector Extension (v1/v2)",
+    "desc": "벡터 길이에 독립적(VLA)으로 동작하는 ARMv9 차세대 벡터 확장 (Cortex-A510부터 도입, 128~2048-bit)",
+    "cat": "CPU · DSP",
+    "vendor": "ARMv9"
+  },
+  {
+    "term": "SME2",
+    "aliases": [
+      "SME2"
+    ],
+    "full": "Scalable Matrix Extension 2",
+    "desc": "2D 행렬 곱셈·외적 연산을 CPU 파이프라인에서 직접 가속하는 ARMv9.3+ AI/신호처리 확장 (Arm C1-Nano 탑재)",
+    "cat": "CPU · DSP",
+    "vendor": "ARMv9.3 / AI"
+  },
+  {
+    "term": "Thumb / Thumb-2",
+    "aliases": [
+      "Thumb",
+      "Thumb-2"
+    ],
+    "full": "ARM 16/32-bit Compressed Instruction Mode",
+    "desc": "32-bit ARM(AArch32)에서 빈번한 명령어를 16-bit로 압축해 코드 크기를 25~30% 줄이는 모드 (AArch64에서는 제거됨)",
+    "cat": "CPU · DSP",
+    "vendor": "ARM 32-bit"
+  },
+  {
+    "term": "AArch64 / AArch32",
+    "aliases": [
+      "AArch64",
+      "AArch32"
+    ],
+    "full": "ARM 64-bit / 32-bit Execution State",
+    "desc": "64-bit 실행 상태(AArch64: 31개 64b 레지스터, MTE/SVE2 지원)와 레거시 32-bit 상태(AArch32: A520/C1-Nano부터 제거)",
+    "cat": "CPU · DSP",
+    "vendor": "ARM"
+  },
+  {
+    "term": "LLVM",
+    "aliases": [
+      "LLVM"
+    ],
+    "full": "Low Level Virtual Machine (Compiler Infrastructure)",
+    "desc": "C/C++(Clang)·Rust 등을 공통 중간언어(LLVM IR)로 최적화(LTO/PGO)해 ARM·RISC-V·Hexagon 기계어로 번역하는 현대 표준 컴파일러 플랫폼",
+    "cat": "CPU · DSP",
+    "vendor": "컴파일러 공통"
+  },
+  {
+    "term": "LTO / PGO",
+    "aliases": [
+      "LTO",
+      "PGO"
+    ],
+    "full": "Link-Time Optimization / Profile-Guided Optimization",
+    "desc": "전체 바이너리 링크 단계에서 불필요 코드를 줄이고(LTO), 실제 실행 빈도 데이터를 반영해 핫 경로를 밀집 배치(PGO)하는 컴파일러 최적화",
+    "cat": "CPU · DSP",
+    "vendor": "컴파일러 최적화"
+  },
+  {
     "term": "Stage Manager",
     "aliases": [
       "Stage Manager"
@@ -391,6 +475,37 @@ window.TECH_GLOSSARY = [
     "desc": "외부 LPDDR DRAM과 SoC 내부 버스를 연결하는 메모리 인터페이스 클럭 도메인. 저전력 DVFS 하향 시 캐시 미스 지연이 급증함",
     "cat": "메모리 · TCM",
     "vendor": "모뎀 DVFS / 메모리"
+  },
+  {
+    "term": "MMU / MPU",
+    "aliases": [
+      "MMU",
+      "MPU"
+    ],
+    "full": "Memory Management Unit / Memory Protection Unit",
+    "desc": "MMU는 가상주소 변환+보호(Linux용, TLB 지연 존재), MPU는 물리주소 그대로 영역별 R/W/X 권한만 0-wait으로 차단(RTOS/PHY 결정론 격리)",
+    "cat": "메모리 · TCM",
+    "vendor": "ARM / RISC-V 메모리"
+  },
+  {
+    "term": "MTE",
+    "aliases": [
+      "MTE"
+    ],
+    "full": "Memory Tagging Extension (`Armv8.5-A` / `Armv9`)",
+    "desc": "포인터와 메모리에 4-bit 태그(열쇠·자물쇠)를 붙여 Buffer Overflow/Use-After-Free를 HW가 실시간 탐지 (Asymmetric 모드는 저오버헤드 상용 적용 가능)",
+    "cat": "메모리 · TCM",
+    "vendor": "ARMv9 메모리 안전"
+  },
+  {
+    "term": "PAC",
+    "aliases": [
+      "PAC"
+    ],
+    "full": "Pointer Authentication Code",
+    "desc": "함수 복귀 주소·포인터 상위 비트에 암호 서명을 삽입해 스택/포인터 변조 공격을 차단하는 하드웨어 보안 기능 (QARMA3 <1% 오버헤드)",
+    "cat": "메모리 · TCM",
+    "vendor": "ARMv8.3+/v9 보안"
   },
   {
     "term": ":---",
@@ -936,20 +1051,39 @@ window.TECH_GLOSSARY = [
   },
   {
     "term": "NoC",
+    "aliases": [
+      "NoC"
+    ],
     "full": "Network-on-Chip",
     "desc": "SoC 내부의 CPU, DSP, 가속기, 메모리 간 데이터를 라우터 기반 패킷 통신으로 고속 중재하는 온칩 네트워크 백본",
-    "domain": "SoC / Bus Interconnect"
+    "cat": "MIMO · 보안",
+    "vendor": "SoC / Bus Interconnect"
   },
   {
     "term": "I/O Coherency",
+    "aliases": [
+      "I",
+      "O Coherency"
+    ],
     "full": "Input/Output Cache Coherency",
     "desc": "DMA 또는 베이스밴드 가속기가 CPU 캐시 플러시 없이도 최신 CPU 캐시 데이터를 직접 스누핑하여 읽고 쓰는 구조",
-    "domain": "HW-SW Co-design"
+    "cat": "MIMO · 보안",
+    "vendor": "HW-SW Co-design"
   },
   {
     "term": "QoS",
+    "aliases": [
+      "QoS"
+    ],
     "full": "Quality of Service",
     "desc": "NoC 상에서 대역폭 점유율과 전송 지연 시간을 트래픽 클래스별로 차등 보장하여 모뎀 실시간 데드라인을 유지하는 기법",
-    "domain": "Bus Architecture"
+    "cat": "MIMO · 보안",
+    "vendor": "Bus Architecture"
+  },
+  {
+    "term": "SVE2",
+    "full": "Scalable Vector Extension 2",
+    "desc": "벡터 길이 비종속(VLA) ARMv9 차세대 벡터 확장(A510부터 도입)",
+    "domain": "ARMv9"
   }
 ];

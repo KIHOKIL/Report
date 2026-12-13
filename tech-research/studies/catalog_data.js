@@ -2,6 +2,18 @@ window.TECH_STUDY_CATALOG = {
   "updated": "2026-12-13",
   "studies": [
     {
+      "folder": "2026-12-13_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa",
+      "date": "2026-12-13",
+      "title": "ARM Cortex-A55 ➔ A510/A520/C1-Nano · Cortex-R82 비교, Custom vs ARM 판단 및 핵심 CPU/HW 용어 6대 Q&A",
+      "summary": "Cortex-A55(Armv8.2-A)의 64-bit·NEON·MTE 미지원 한계부터 후속 세대(A510·A520·C1-Nano·Cortex-R82) 비교, Custom CPU vs ARM 계층별 하이브리드 판단, 그리고 MTE·PAC·MPU/MMU·cL4·Embedded Rust·64-bit 유불리·NEON/SIMD/SIMT·Thumb·LLVM 핵심 Q&A 완전 정복.",
+      "category": "01_cpu",
+      "category_label": "CPU Core & ISA",
+      "track": "Track B",
+      "badge_color": "#2e5bff",
+      "href": "studies/2026-12-13_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa/index.html",
+      "mywiki_subdir": "Modem-CPU-Architecture/01_CPU-Core-and-ISA"
+    },
+    {
       "folder": "2026-12-13_scu-and-noc-modem-architecture",
       "date": "2026-12-13",
       "title": "SCU(Snoop Control Unit)와 Interconnect(NoC)의 하드웨어 구조 및 모뎀 서브시스템 동작 원리",
