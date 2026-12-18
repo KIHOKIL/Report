@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaTek 5G 모뎀(M80·M85·M90·T900) 아키텍처 분석: ARM CPU 및 Vector DSP 하이브리드 구조와 HW-SW Co-design — KIHOKIL Tech Study</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/glossary_widget.css">
+<style>
+  :root { --bg:#f8fafc; --surface:#ffffff; --surface2:#f1f5f9; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#2e5bff; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:26px 22px 84px; max-width:1060px; margin-inline:auto; background:var(--bg); color:var(--text); font-family:'Pretendard','Segoe UI',system-ui,sans-serif; line-height:1.7; }
+  a { color:#2e5bff; text-decoration:none; } a:hover { text-decoration:underline; }
+  .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:24px; font-size:13px; }
+  .pill { background:#eef2ff; color:var(--accent); border:1px solid #c7d2fe; padding:3px 10px; border-radius:9999px; font-size:11.5px; font-weight:700; }
+  .hero { background:var(--surface); border:1px solid var(--border); border-left:5px solid var(--accent); border-radius:12px; padding:26px; margin-bottom:22px; box-shadow:0 2px 10px rgba(15,23,42,0.04); }
+  h1 { margin:10px 0 10px; font-size:clamp(22px,3vw,30px); line-height:1.28; }
+  .lead { margin:0; color:var(--muted); font-size:14.5px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; box-shadow:0 1px 4px rgba(15,23,42,0.03); }
+  .card h2 { margin:0 0 12px; font-size:17.5px; border-left:4px solid var(--accent); padding-left:10px; }
+  .card p { margin:0 0 10px; font-size:14.2px; color:#1e293b; }
+  .card ul { margin:0; padding-left:19px; font-size:14px; color:#1e293b; }
+  .card li { margin-bottom:7px; }
+  .tbl-wrap { overflow-x:auto; }
+  .mermaid-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px 14px 16px; margin:14px 0; }
+  .mermaid-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #cbd5e1; }
+  .mmd-hint { font-size:12px; color:var(--muted); }
+  .mmd-btn { background:#eef2ff; color:#1d4ed8; border:1px solid #c7d2fe; border-radius:6px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .mmd-btn:hover { background:#2e5bff; color:#ffffff; border-color:#2e5bff; }
+  .mermaid-scroll { overflow-x:auto; cursor:zoom-in; padding:4px 0; text-align:center; }
+  .mermaid-scroll pre.mermaid { margin:0; background:transparent; font-family:inherit; }
+  .mermaid-scroll svg { max-width:none !important; height:auto !important; min-width:100%; }
+  #mmd-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.82); backdrop-filter:blur(4px); flex-direction:column; padding:16px; }
+  #mmd-modal.open { display:flex; }
+  .mmd-modal-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#ffffff; border-radius:10px 10px 0 0; padding:10px 16px; border-bottom:1px solid #e2e8f0; }
+  .mmd-modal-controls { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .mmd-zoom-val { font-family:ui-monospace,Consolas,monospace; font-size:12.5px; font-weight:700; color:#0f172a; min-width:48px; text-align:center; }
+  #mmd-stage { flex:1; background:#ffffff; border-radius:0 0 10px 10px; overflow:auto; position:relative; cursor:grab; padding:24px; }
+  #mmd-stage.dragging { cursor:grabbing; user-select:none; }
+  #mmd-canvas { transform-origin:0 0; display:inline-block; min-width:100%; }
+  #mmd-canvas svg { max-width:none !important; height:auto !important; }
+  code { font-family:ui-monospace,Consolas,monospace; background:#eef2ff; color:#1d4ed8; padding:1px 6px; border-radius:4px; font-size:12.5px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:var(--surface2); font-weight:700; }
+  .footer-note { margin-top:36px; padding:14px 18px; background:var(--surface); border:1px solid var(--border); border-radius:10px; font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="../../index.html#study-archive" style="font-weight:700;color:#0f172a;">← Tech Study &amp; Q&amp;A 허브로 돌아가기</a>
+    <span class="pill">Track B · CPU Core &amp; ISA · 2026-12-18</span>
+  </header>
+
+  <section class="hero">
+    <div style="font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;color:var(--accent);">AUTO-CURATED TECH STUDY NOTE · 2026-12-18</div>
+    <h1>MediaTek 5G 모뎀(M80·M85·M90·T900) 아키텍처 분석: ARM CPU 및 Vector DSP 하이브리드 구조와 HW-SW Co-design</h1>
+    <p class="lead">MediaTek 5G 모뎀(M80·M85·M90·T900)은 단일 CPU가 아닌, 프로토콜 상위 계층(L2/L3) 제어를 담당하는 ARM Cortex-R/A 시리즈 CPU와 신호처리(L1 PHY)를 담당하는 고성능 Vector DSP 및 전용 HW 가속기가 결합된 하이브리드 헤테로지니어스(Heterogeneous) 아키텍처입니다.</p>
+  </section>
+
+  <div class="card" style="background:#f0fdf4;border-color:#bbf7d0;">
+    <h2 style="border-left-color:#047857;">🎯 핵심 요약 (Key Takeaways)</h2>
+    <ul><li>MediaTek 5G 모뎀 프로세서는 Control Plane(L2/L3)에 ARM Cortex-R82/R8/A55 코어를 사용하고, PHY Signal Processing(L1)에는 전용 Vector DSP 및 하드웨어 가속기를 결합한 하이브리드 아키텍처를 채택하고 있습니다.</li><li>M80(Rel-16, mmWave/Sub-6)부터 M85·M90·T900(Rel-17/18 5G-Advanced 및 RedCap/Automotive)으로 진화하면서 64-bit ARMv8-R 아키텍처 도입 및 캐시 일관성(Cache Coherency) 기반 L1-L2 하드웨어 인터페이스가 강화되었습니다.</li><li>실시간성 확보를 위해 L1 PHY 가속기는 DMA 및 TCM(Tightly Coupled Memory)을 직렬 연결하고, ARM CP 코어는 Deterministic RTOS 환경에서 Slot 단위(37.5µs~1ms)의 WCET(최악 실행 시간)를 보장하도록 설계되었습니다.</li></ul>
+  </div>
+
+  <div class="card"><h2>1. 핵심 개념 및 아키텍처 구별: ARM 기반 유무 및 시스템 구조</h2><p>질문에 대한 직접적인 답을 내리자면, MediaTek의 5G 모뎀(M80, M85, M90, T900 등)은 <strong>&#x27;순수 ARM 단일 코어&#x27;가 아니라 &#x27;ARM CPU + Baseband Vector DSP + ASIC HW Accelerator&#x27;로 구성된 하이브리드 SOC 아키텍처</strong>입니다.</p><p>상위 프로토콜 스택(L2 RLC/MAC, L3 NAS/RRC, IMS 등) 및 시스템 컨트롤은 실시간 특성이 우수한 ARM Cortex-R 시리즈(Cortex-R8, Cortex-R82) 또는 Cortex-A 코어가 담당합니다. 반면, OFDM 변복조, LDPC/Polar 채널 코딩, 채널 추정(Channel Estimation), Massive MIMO Beamforming 등 초당 수 테라플롭스급 연산이 필요한 L1 PHY Physical Layer는 Cadence Tensilica ConnX/CEVA 기반의 커스텀 Vector DSP와 전용 HW 가속 엔진(Hardwired ASIC)이 분단하여 처리합니다.</p><div class="mermaid-box"><div class="mermaid-toolbar"><span class="mmd-hint">💡 도식을 클릭하거나 버튼을 눌러 전체화면 확대·드래그 이동</span><button type="button" class="mmd-btn" onclick="openMermaidModal(this)">🔍 크게 보기 / 확대</button></div><div class="mermaid-scroll"><pre class="mermaid">flowchart TD
+    subgraph Subsystem_ARM [ARM Control &amp; L2/L3 Processing Subsystem]
+        CP_Core[&quot;ARM Cortex-R82 / Cortex-R8 (L2/L3 Protocol Stack &amp; RTOS)&quot;]
+        AP_Interface[&quot;PCIe / Shared Memory Interface to AP&quot;]
+    end
+
+    subgraph Interconnect [High-Speed NoC / AXI Bus]
+        NoC[&quot;Coherent NoC / AXI5-Lite &amp; Shared SRAM Buffer&quot;]
+    end
+
+    subgraph Subsystem_PHY [L1 PHY Baseband Subsystem]
+        DSP_Core[&quot;Multi-Core Vector DSP (CEVA/Tensilica ConnX)&quot;]
+        HW_Acc[&quot;ASIC HW Engines (LDPC Decoding, FFT/IFFT, MIMO Precoding)&quot;]
+    end
+
+    CP_Core &lt;--&gt; NoC
+    AP_Interface &lt;--&gt; NoC
+    NoC &lt;--&gt; DSP_Core
+    NoC &lt;--&gt; HW_Acc
+    DSP_Core &lt;--&gt; HW_Acc</pre></div></div><div class="tbl-wrap" style="margin:12px 0;"><table><thead><tr><th>모뎀 칩셋/IP</th><th>주요 규격 (3GPP)</th><th>Control Plane (L2/L3 CPU)</th><th>Data Plane (L1 PHY / DSP)</th><th>주요 응용 분야 및 특징</th></tr></thead><tbody><tr><td>M80</td><td>Rel-16 (Sub-6 + mmWave)</td><td>ARM Cortex-R8 / Cortex-A55</td><td>Multi-core Vector DSP + LDPC Accelerator</td><td>Dimensity 9000 시리즈 탑재, UltraSave 5G 적용</td></tr><tr><td>M85</td><td>Rel-17 (5G-Advanced Prep)</td><td>ARM Cortex-R82 (64-bit ARMv8-R)</td><td>Enhanced Vector DSP + Massive MIMO HW Engine</td><td>mmWave beam management 및 AI 기반 채널 추정 강화</td></tr><tr><td>M90</td><td>Rel-17/18 (5G-Advanced)</td><td>ARM Cortex-R82 / DynamIQ Complex</td><td>Next-Gen Vector/Tensor Core DSP</td><td>초저지연(URLLC), Satellite NTN 지원, 차세대 깃발급</td></tr><tr><td>T900</td><td>Rel-17 (Automotive / RedCap / IoT)</td><td>ARM Cortex-R52/R82 (Functional Safety)</td><td>Low-Power Vector DSP Engine</td><td>전장용(ISO 26262 ASIL-D), 스마트 팩토리, 산업용 IoT</td></tr></tbody></table></div><ul><li><strong>Control Plane (ARM Core):</strong> RRC/NAS 메시지 파싱, L2 MAC/RLC 스케줄링, 데이터 버퍼링 및 QoS 제어를 주관하며, RTOS(예: Nucleus, ThreadX 또는 자사 RTOS)를 구동합니다.</li><li><strong>Data Plane (DSP &amp; HW Acc):</strong> 5G NR의 짧은 TTI(Symbol level scheduling) 내에 FFT, Channel Equalization, Soft Demap, LDPC Decoding을 하드웨어 파이프라인으로 수행합니다.</li></ul></div><div class="card"><h2>2. 모뎀 PHY · L1/L2/L3 · HW-SW Co-design 관점 심층 분석</h2><p>5G-Advanced(Rel-17/18) 시스템에서는 10Gbps 이상의 DL 수신 속도와 sub-1ms의 초저지연(URLLC)을 만족해야 합니다. 이를 위해 ARM CPU와 L1 PHY DSP 간의 인터럽트 지연과 데이터 전달 오버헤드를 극소화하는 <strong>HW-SW Co-design 기법</strong>이 필수적으로 요구됩니다.</p><p>ARM Cortex-R82와 같은 64-bit Real-time CPU의 도입으로 4GB 이상의 메모리 주소 공간을 MMU/MPU 통합 환경에서 평탄화(Flat Mapping)하여 참조할 수 있게 되었으며, 64-bit DMA 파이프라인과 결합해 L2/L3 패킷 처리 버퍼링 지연을 획기적으로 낮췄습니다.</p><div class="mermaid-box"><div class="mermaid-toolbar"><span class="mmd-hint">💡 도식을 클릭하거나 버튼을 눌러 전체화면 확대·드래그 이동</span><button type="button" class="mmd-btn" onclick="openMermaidModal(this)">🔍 크게 보기 / 확대</button></div><div class="mermaid-scroll"><pre class="mermaid">sequenceDiagram
+    autonumber
+    participant L23_ARM as ARM Cortex-R82 (L2/L3 Scheduler)
+    participant Mailbox as HW Inter-Core Mailbox / Shared SRAM
+    participant L1_DSP as L1 Vector DSP Engine
+    participant HW_Dec as LDPC / FFT HW Accelerator
+
+    L23_ARM-&gt;&gt;Mailbox: Slot Allocation &amp; Control Information (DCI/HARQ Config)
+    L23_ARM-&gt;&gt;L1_DSP: Trigger Task (HW Interrupt / Doorbell Ring)
+    L1_DSP-&gt;&gt;HW_Dec: Configure Register &amp; Start Baseband Processing
+    HW_Dec--&gt;&gt;L1_DSP: Decode Complete Interrupt + Status (CRC Pass/Fail)
+    L1_DSP-&gt;&gt;Mailbox: Write RX Transport Block &amp; L1 Status
+    L1_DSP--&gt;&gt;L23_ARM: Fast L1-L2 Slot Done Signal (Within TTI Boundary)</pre></div></div><ul><li><strong>Real-time Determinism (WCET Control):</strong> ARM Cortex-R 코어는 분기 예측 미스 및 캐시 미스로 인한 지연을 방지하기 위해 Tightly Coupled Memory(TCM)에 최상위 L1-L2 인터페이스 interrupt handler와 슬롯 스케줄러 코드를 상주시킵니다.</li><li><strong>Heterogeneous Shared Memory &amp; Coherency:</strong> ARM CPU와 DSP/HW 가속기 간에 SRAM Shared Memory 영역을 공유하며, ACE-Lite 또는 AXI5 Coherent NoC를 통해 데이터 가공 후 캐시 플러시(Cache Flush/Invalidate) 비용을 최소화합니다.</li><li><strong>HW/SW Partitions in 5G-A:</strong> 빔포밍 가중치 계산, Doppler Shift 보정 등 정형화된 복잡한 행렬 연산은 DSP 내 Vector/Tensor 가속기에 위임하고, L2 MAC PDU 조립 및 RLC ARQ 재전송 제어는 ARM CPU의 SW 스택이 담당합니다.</li></ul></div><div class="card"><h2>3. 실무 적용 체크리스트 및 트레이드오프</h2><p>모뎀 프로토콜 소프트웨어 및 PHY 임베디드 개발자가 MediaTek M80~T900 기반 플랫폼에서 아키텍처를 설계하고 디버깅할 때 고려해야 하는 실무 제약사항 및 트레이드오프 분석입니다.</p><ul><li><strong>[체크] Slot Boundary Deadline Compliance:</strong> 15kHz~120kHz SCS(Subcarrier Spacing)에 따른 TTI 지연 시간에 맞춰 ARM RTOS의 Task Switch 및 DSP IPC 메일박스 응답 시간이 제한시간(SCS 120kHz 기준 약 125µs 내)을 이탈하지 않는지 확인해야 합니다.</li><li><strong>[체크] Power vs Latency (UltraSave Optimization):</strong> MediaTek UltraSave 파워 세이빙 기술은 CPU/DSP 락 타임(Clock Gating)과 DVFS를 극단적으로 적용하므로, C-DRX wake-up 타이밍에서 ARM CPU의 Cold Boot / Dynamic RAM wake-up 오버헤드로 인한 Paging Miss 여부를 검증해야 합니다.</li><li><strong>[트레이드오프] General Purpose ARM SW vs Fixed ASIC Accelerator:</strong> SW-defined Radio(DSP) 비중을 높이면 규격 변경(Rel-17-&gt;18)에 대한 유연한 patch 대응이 가능하나 power/area 코스트가 증가하고, ASIC 가속기를 높이면 면적/전력 효율은 최상이나 표준 변경 대응이 불가하므로 결합비율 설계가 핵심입니다.</li><li><strong>[디버깅 및 메모리] Cache Coherency Out-of-Sync:</strong> DSP가 작성한 L1 Descriptor/TB 데이터를 ARM CPU가 읽을 때, Coherent Interconnect 미지원 블록 구간에서 Memory Barrier(DMB/DSB) 및 Invalidating 작업 누락으로 인한 Data Corruption 이슈를 최우선 정밀 점검해야 합니다.</li></ul></div>
+  
+  <div class="card">
+    <h2>📖 본 노트 핵심 약어 정리</h2>
+    <div class="tbl-wrap"><table><thead><tr><th>약어</th><th>원어</th><th>모뎀 · PHY 관점 설명</th></tr></thead><tbody><tr><td><strong>ARM Cortex-R82</strong></td><td>ARM Cortex-R82 Real-Time Processor</td><td>64-bit ARMv8-R 아키텍처 기반 최초의 실시간 프로세서로, 하드웨어 실시간성과 MMU 기반 림식 메모리 관리를 동시에 제공하여 차세대 5G 모뎀 L2/L3 통신에 활용됨.</td></tr><tr><td><strong>Vector DSP</strong></td><td>Vector Digital Signal Processor</td><td>SIMD/VLIW 아키텍처 기반으로 기저대역(Baseband) 신호의 복소수 연산, FFT, 빔포밍 Matrix 연산을 병렬 처리하는 모뎀 core 칩셋.</td></tr><tr><td><strong>WCET</strong></td><td>Worst-Case Execution Time</td><td>시스템 내에서 태스크가 실행될 때 발생할 수 있는 최악의 실행 시간. 모뎀 L1/L2 스케줄링의 3GPP 슬롯 타이밍 충족을 위해 통제되어야 함.</td></tr><tr><td><strong>TCM</strong></td><td>Tightly Coupled Memory</td><td>CPU/DSP 코어 파이프라인에 직접 결합되어 캐시 미스 없이 1- cycle 접근 지연을 보장하는 고속 전용 SRAM.</td></tr></tbody></table></div>
+  </div>
+
+  <footer class="footer-note">
+    <span>© 2026 KIHOKIL Tech Study Hub · Auto-synced with Obsidian MyWiki</span>
+    <a href="../../index.html#study-archive">📚 전체 스터디 아카이브 보기 →</a>
+  </footer>
+
+<script src="../../assets/glossary_data.js"></script>
+<script src="../../assets/glossary_widget.js"></script>
+<div id="mmd-modal" role="dialog" aria-modal="true">
+  <div class="mmd-modal-bar">
+    <strong style="font-size:14px;color:#0f172a;">🔎 아키텍처 도식 / MSC 확대 뷰어 (휠·버튼으로 확대, 드래그로 이동)</strong>
+    <div class="mmd-modal-controls">
+      <button type="button" class="mmd-btn" onclick="zoomMermaid(-0.25)">➖ 축소</button>
+      <span id="mmd-zoom-val" class="mmd-zoom-val">130%</span>
+      <button type="button" class="mmd-btn" onclick="zoomMermaid(0.25)">➕ 확대</button>
+      <button type="button" class="mmd-btn" onclick="setMermaidZoom(1.0)">100%</button>
+      <button type="button" class="mmd-btn" onclick="setMermaidZoom(1.6)">160%</button>
+      <button type="button" class="mmd-btn" onclick="setMermaidZoom(2.2)">220%</button>
+      <button type="button" class="mmd-btn" style="background:#fee2e2;color:#be123c;border-color:#fecaca;" onclick="closeMermaidModal()">✕ 닫기 (ESC)</button>
+    </div>
+  </div>
+  <div id="mmd-stage"><div id="mmd-canvas"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true, theme:"default", securityLevel:"loose", flowchart:{useMaxWidth:false}, sequence:{useMaxWidth:false}});
+(function(){
+  var zoom = 1.3;
+  var modal = document.getElementById("mmd-modal");
+  var stage = document.getElementById("mmd-stage");
+  var canvas = document.getElementById("mmd-canvas");
+  var zLabel = document.getElementById("mmd-zoom-val");
+  function applyZoom(){
+    canvas.style.transform = "scale(" + zoom + ")";
+    zLabel.textContent = Math.round(zoom * 100) + "%";
+  }
+  window.setMermaidZoom = function(v){ zoom = Math.min(4.0, Math.max(0.5, v)); applyZoom(); };
+  window.zoomMermaid = function(d){ window.setMermaidZoom(zoom + d); };
+  window.openMermaidModal = function(el){
+    var box = el.closest(".mermaid-box");
+    var svg = box && box.querySelector("svg");
+    if(!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute("style");
+    canvas.innerHTML = "";
+    canvas.appendChild(clone);
+    zoom = 1.3;
+    applyZoom();
+    modal.classList.add("open");
+    stage.scrollLeft = 0; stage.scrollTop = 0;
+  };
+  window.closeMermaidModal = function(){ modal.classList.remove("open"); };
+  document.addEventListener("click", function(e){
+    var sc = e.target.closest && e.target.closest(".mermaid-scroll");
+    if(sc && sc.querySelector("svg")) window.openMermaidModal(sc);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") window.closeMermaidModal(); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) window.closeMermaidModal(); });
+  stage.addEventListener("wheel", function(e){
+    if(e.ctrlKey || e.metaKey){ e.preventDefault(); window.zoomMermaid(e.deltaY < 0 ? 0.15 : -0.15); }
+  }, {passive:false});
+  var down = false, sx = 0, sy = 0, sl = 0, st = 0;
+  stage.addEventListener("mousedown", function(e){
+    down = true; stage.classList.add("dragging");
+    sx = e.pageX; sy = e.pageY; sl = stage.scrollLeft; st = stage.scrollTop;
+  });
+  window.addEventListener("mouseup", function(){ down = false; stage.classList.remove("dragging"); });
+  window.addEventListener("mousemove", function(e){
+    if(!down) return;
+    stage.scrollLeft = sl - (e.pageX - sx);
+    stage.scrollTop = st - (e.pageY - sy);
+  });
+})();
+</script>
+</body>
+</html>

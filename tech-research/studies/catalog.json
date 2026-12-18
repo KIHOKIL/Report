@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-18",
   "studies": [
+    {
+      "folder": "2026-12-18_mediatek-5g-modem-architecture-arm-dsp",
+      "date": "2026-12-18",
+      "title": "MediaTek 5G 모뎀(M80·M85·M90·T900) 아키텍처 분석: ARM CPU 및 Vector DSP 하이브리드 구조와 HW-SW Co-design",
+      "summary": "MediaTek 5G 모뎀(M80·M85·M90·T900)은 단일 CPU가 아닌, 프로토콜 상위 계층(L2/L3) 제어를 담당하는 ARM Cortex-R/A 시리즈 CPU와 신호처리(L1 PHY)를 담당하는 고성능 Vector DSP 및 전용 HW 가속기가 결합된 하이브리드 헤테로지니어스(Heterogeneous) 아키텍처입니다.",
+      "category": "01_cpu",
+      "category_label": "CPU Core & ISA",
+      "track": "Track B",
+      "badge_color": "#2e5bff",
+      "href": "studies/2026-12-18_mediatek-5g-modem-architecture-arm-dsp/index.html",
+      "mywiki_subdir": "Modem-CPU-Architecture/01_CPU-Core-and-ISA"
+    },
     {
       "folder": "2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-",
       "date": "2026-12-13",
