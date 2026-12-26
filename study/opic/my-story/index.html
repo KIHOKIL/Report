@@ -57,7 +57,6 @@
   .btn.purple { background:var(--purple); color:#fff; border-color:var(--purple); }
   .btn.emerald { background:#ecfdf5; color:var(--emerald); border-color:#a7f3d0; }
   .btn.danger { background:#fee2e2; color:var(--rose); border-color:#fecaca; }
-  .ih-box { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 15px; margin-bottom:12px; font-size:13.3px; color:#78350f; display:none; }
   .ai-gen-box { display:none; background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid var(--purple); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
   .ai-gen-box.open { display:block; }
   .ai-gen-box select, .ai-gen-box input { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.5px; background:#fff; margin-bottom:9px; }
@@ -190,7 +189,6 @@
       <div class="controls">
         <button class="btn primary" onclick="playCurrentQuestionContinuous()" id="btn-story-cont">▶ 전체 쭉 듣기</button>
         <button class="btn" style="border-color:#2563eb;color:#1d4ed8;" onclick="playCurrentQuestionEcho()" id="btn-story-echo">🔁 끊어 따라하기 (에코)</button>
-        <button class="btn" onclick="toggleIhBox()">📜 원본 IH 초안 비교</button>
         <button class="btn" onclick="cycleBlurMode()" id="btn-blur">👁️ 암기: 전체</button>
         <label style="font-size:12.5px;font-weight:600;">속도:
           <select id="focus-rate" style="padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;">
@@ -204,7 +202,6 @@
         <span id="rep-total" style="margin-left:auto;font-size:12.5px;font-weight:700;color:var(--emerald);">🔥 누적 0회</span>
       </div>
 
-      <div class="ih-box" id="ih-box"></div>
       <div id="chunk-list"></div>
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
@@ -376,7 +373,6 @@
       return '<span class="yt-chip">✨ ' + esc(expr) + '</span>';
     }).join("");
 
-    document.getElementById("ih-box").innerHTML = "<strong>📜 오픽노잼 원본 IH 초안 (" + esc(qObj.slide_ref || "") + "):</strong><br>" + esc(qObj.ih_draft || "");
 
     var cl = document.getElementById("chunk-list");
     cl.innerHTML = (qObj.al_chunks || []).map(function(ch, idx){
@@ -411,7 +407,6 @@
     incRep(qObj.qid + "_" + idx);
     speak(qObj.al_chunks[idx].en, rate);
   };
-  window.toggleIhBox = function(){ var b = document.getElementById("ih-box"); b.style.display = b.style.display==="block"?"none":"block"; };
   window.cycleBlurMode = function(){
     blurMode = blurMode==="full"?"keywords":(blurMode==="keywords"?"blind":"full");
     document.getElementById("btn-blur").textContent = {full:"👁️ 암기: 전체", keywords:"🧩 암기: 키워드", blind:"🙈 암기: Blind"}[blurMode];
