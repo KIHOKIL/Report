@@ -30,7 +30,7 @@ I had to go **all the way there** to pick it up and **ended up wasting** about 2
 *거기까지 먼 길을 가느라 20분 정도를 허비했어요. 생각해보니 이것도 그다지 특별한 경험은 아니네요. 와, 이 오픽 시험 생각보다 어렵네요!*
 
 ### 대중교통 문제점 (과거 경험)
-> **Q.** You might have had difficulty while using public transportation. Please tell me about any problems you've experienced during using transportation. What happened? When did it occur? How did you handle the situation?
+> **Q.** You might have had difficulty while using public transportation. Please tell me about any problems you've experienced while using transportation. What happened? When did it occur? How did you handle the situation?
 - **팁:** 교통 체증으로 시험에 늦었던 경험이나 버스/지하철을 착각하거나 멍때리다 정류장을 놓친 일상을 원어민 감정 표현(nervous, frustrated)과 함께 과거 시제로 묘사하세요.
 
 **[도입 · 가장 먼저 생각나는 일]**

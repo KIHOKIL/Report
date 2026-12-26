@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report Hub — KIHOKIL</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e5bff">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/pwa_shell.css">
 <style>
   :root {
     color-scheme: light;
@@ -264,8 +268,31 @@
       </div>
 
       <div class="card-actions">
-        <a href="study/opic/index.html" class="btn btn-primary" style="background:#2e5bff;">🎙️ OPIc 학습 허브 열기</a>
-        <a href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank" class="btn btn-sub">+ YouTube 추가</a>
+        <a href="study/opic/index.html" class="btn btn-primary" style="background:#2e5bff;">🎙️ 강의 허브</a>
+        <a href="study/opic/overall.html" class="btn btn-sub">📚 Overall 표현 (72+)</a>
+      </div>
+    </div>
+    <!-- Active Study Hub 1-B: Independent My OPIc Story Bank (IH -> AL) -->
+    <div class="card" style="border-color:rgba(4,120,87,0.35);">
+      <div>
+        <div class="card-meta">
+          <span class="pill study" style="background:#ecfdf5;color:#047857;">My Story / IH ➔ AL</span>
+          <span style="font-size:12px;color:var(--muted)">2026-12-26</span>
+          <span class="badge" style="margin-left:auto;background:#ecfdf5;color:#047857;border-color:#a7f3d0;">[MyStory] Auto</span>
+        </div>
+        <h2>📖 나의 OPIc 스토리북 (Living Story Bank)</h2>
+        <p>1차 IH 달성 대본(134슬라이드)을 뼈대로 매일 단편 생각과 강의 AL 표현을 점진적으로 병합해 진화시키는 독립 리포트. <strong>스토리별 집중 + 전체 연속 플레이리스트</strong> 2모드 쉐도잉 지원.</p>
+
+        <div class="card-stats">
+          <div class="stat-item"><div class="stat-val" style="color:#047857;">11개</div><div class="stat-lbl">핵심 스토리</div></div>
+          <div class="stat-item"><div class="stat-val" style="color:#047857;">10종</div><div class="stat-lbl">Survey 커버</div></div>
+          <div class="stat-item"><div class="stat-val" style="color:#047857;">2모드</div><div class="stat-lbl">집중·연속 쉐도잉</div></div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <a href="study/opic-my-story/index.html" class="btn btn-primary" style="background:#047857;">📖 나의 스토리북 열기</a>
+        <button type="button" onclick="openQuickCapture('mystory')" class="btn btn-sub" style="cursor:pointer;">+ 생각 추가</button>
       </div>
     </div>
     <!-- Active Study Hub 2: Tech Study & Modem Engineering -->
@@ -369,9 +396,10 @@
   </div>
 </main>
 
-<footer>
-  © 2026 Report Hub by KIHOKIL. Hosted on GitHub Pages.
+<footer style="padding-bottom:84px;">
+  © 2026 Report Hub by KIHOKIL. Hosted on GitHub Pages (PWA Mobile App Ready).
 </footer>
 
+<script src="assets/pwa_shell.js"></script>
 </body>
 </html>

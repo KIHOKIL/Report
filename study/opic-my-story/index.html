@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 OPIc 스토리북 (IH ➔ AL) — KIHOKIL Lab</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#2e5bff">
+<link rel="stylesheet" href="../../assets/pwa_shell.css">
+<style>
+  :root {
+    --bg:#ffffff; --surface:#f7f6f6; --surface-2:#f4f6ff; --border:#e0e0df;
+    --text:#201f20; --text-2:#494949; --muted:#606060; --accent:#2e5bff;
+    --emerald:#047857; --amber:#b45309; --rose:#be123c;
+    --font:'Pretendard','Segoe UI',system-ui,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.65; padding-bottom:90px; }
+  a { color:var(--accent); text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:22px 18px 40px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:22px; font-size:13.5px; }
+  .hero { background:var(--surface); border:1px solid var(--border); border-left:5px solid var(--accent); border-radius:12px; padding:22px; margin-bottom:20px; }
+  .kicker { font-size:11.5px; font-weight:700; color:var(--accent); letter-spacing:0.06em; margin-bottom:6px; }
+  h1 { margin:0 0 8px; font-size:clamp(22px,3.2vw,31px); line-height:1.25; }
+  .lead { margin:0 0 12px; color:var(--text-2); font-size:14px; }
+  .survey-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { background:#fff; border:1px solid var(--border); border-radius:9999px; padding:3px 10px; font-size:11.5px; font-weight:600; color:var(--text-2); }
+  .mode-switch { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+  .mode-btn { border:2px solid var(--border); background:#fff; border-radius:12px; padding:14px 16px; text-align:left; cursor:pointer; font-family:inherit; transition:all 0.15s; }
+  .mode-btn strong { display:block; font-size:15px; color:var(--text); margin-bottom:3px; }
+  .mode-btn span { font-size:12px; color:var(--muted); }
+  .mode-btn.active { border-color:var(--accent); background:var(--surface-2); }
+  .mode-btn.active strong { color:var(--accent); }
+  .filter-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .f-tab { border:1px solid var(--border); background:#fff; color:var(--muted); border-radius:9999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .f-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .story-picker { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .s-pill { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:10px; padding:8px 13px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .s-pill.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .panel { background:#fff; border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px; }
+  .panel-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .ver-badge { background:#ecfdf5; color:var(--emerald); border:1px solid #a7f3d0; padding:3px 10px; border-radius:9999px; font-size:11.5px; font-weight:700; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:16px; }
+  .btn { border:1px solid var(--border); background:#fff; color:var(--text); border-radius:9999px; padding:7px 13px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.emerald { background:#ecfdf5; color:var(--emerald); border-color:#a7f3d0; }
+  .btn.danger { background:#fee2e2; color:var(--rose); border-color:#fecaca; }
+  .chunk-card { border:1px solid var(--border); border-radius:10px; padding:15px 16px; margin-bottom:12px; background:#fff; }
+  .chunk-card.active-chunk { border:2px solid var(--accent); background:#f4f6ff; }
+  .chunk-label { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; }
+  .en-line { font-size:16px; color:#0f172a; line-height:1.65; margin-bottom:6px; }
+  .ko-line { font-size:13.5px; color:var(--text-2); margin-bottom:10px; }
+  mark.al-mark { background:#dbeafe; color:#1e40af; padding:1px 5px; border-radius:4px; font-weight:700; }
+  .blur-word { background:#e2e8f0; color:transparent; border-radius:4px; padding:0 4px; cursor:pointer; user-select:none; }
+  .blur-word.revealed { background:#fef3c7; color:#0f172a; }
+  .chunk-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .stt-box { margin-top:8px; font-size:13px; padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid var(--border); display:none; }
+  .ih-box { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:14px 16px; margin-bottom:14px; font-size:13.5px; color:#78350f; display:none; }
+  .evo-list { margin:0; padding-left:18px; font-size:13px; color:var(--text-2); }
+  .playlist-stage { background:#0f172a; color:#f8fafc; border-radius:12px; padding:24px; margin-bottom:16px; text-align:center; }
+  .playlist-stage .p-topic { font-size:13px; color:#93c5fd; font-weight:700; margin-bottom:8px; }
+  .playlist-stage .p-en { font-size:clamp(18px,2.8vw,24px); font-weight:700; line-height:1.5; margin-bottom:10px; }
+  .playlist-stage .p-ko { font-size:14.5px; color:#cbd5e1; margin-bottom:14px; }
+  .playlist-stage .p-status { display:inline-block; background:rgba(46,91,255,0.28); border:1px solid #60a5fa; color:#dbeafe; padding:4px 12px; border-radius:9999px; font-size:12.5px; font-weight:700; }
+  .check-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; margin-bottom:14px; }
+  .chk-item { display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:13px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="../../index.html" style="font-weight:700;color:#0f172a;">← KIHOKIL Report Hub</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="../opic/index.html">🎙️ OPIc 강의 허브</a>
+      <a href="../opic/overall.html" style="font-weight:700;">📚 Overall 표현 은행 →</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="kicker">MY OPIC STORY BANK · LIVING IH ➔ AL EVOLUTION</div>
+    <h1>📖 나의 OPIc 스토리북 (Kai · IH ➔ AL)</h1>
+    <p class="lead">1차 IH 달성 대본(<code>오픽노잼 134슬라이드</code>)을 뼈대로, 매일 떠오르는 단편 생각과 강의 AL 표현을 계속 접목해 진화시키는 <strong>나만의 실전 스토리북</strong>입니다.</p>
+    <div class="survey-chips" id="survey-chips"></div>
+  </section>
+
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btn-mode-focus" onclick="switchMode('focus')">
+      <strong>🎯 모드 1: 스토리별 집중 연습</strong>
+      <span>주제 1개 집중 · IH vs AL 비교 · 녹음 A/B · STT 채점 · Blur 암기</span>
+    </button>
+    <button class="mode-btn" id="btn-mode-playlist" onclick="switchMode('playlist')">
+      <strong>🎧 모드 2: 전체 연속 연습 (출퇴근용)</strong>
+      <span>내 모든 스토리 선택 · 핸즈프리 연속 재생 + 3초 에코 갭</span>
+    </button>
+  </div>
+
+  <!-- MODE 1: Story Focus -->
+  <div id="view-focus">
+    <div class="filter-row" id="bucket-tabs"></div>
+    <div class="story-picker" id="story-picker"></div>
+
+    <div class="panel" id="story-panel">
+      <div class="panel-head">
+        <div>
+          <span class="ver-badge" id="st-ver">v1.1 AL</span>
+          <h2 id="st-title" style="margin:6px 0 4px;font-size:21px;"></h2>
+          <p id="st-outline" style="margin:0;font-size:13.5px;color:var(--text-2);"></p>
+        </div>
+        <button class="btn primary" onclick="openStoryEnhance()">➕ 이 스토리에 내 생각·표현 추가</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" onclick="playCurrentStoryEcho()" id="btn-story-echo">🔁 이 스토리 연속 에코</button>
+        <button class="btn" onclick="toggleIhBox()">📜 IH 원본 뼈대 비교</button>
+        <button class="btn" onclick="cycleBlurMode()" id="btn-blur">👁️ 암기 모드: 전체 보기</button>
+        <label style="font-size:12.5px;font-weight:600;">속도:
+          <select id="focus-rate" style="padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;">
+            <option value="0.85">0.85x</option><option value="0.95" selected>0.95x</option><option value="1.05">1.05x</option>
+          </select>
+        </label>
+        <span id="rep-total" style="margin-left:auto;font-size:12.5px;font-weight:700;color:var(--emerald);">🔥 누적 0회</span>
+      </div>
+
+      <div class="ih-box" id="ih-box"></div>
+      <div id="chunk-list"></div>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+        <strong style="font-size:13.5px;">📈 스토리 진화 히스토리 (Evolution Log)</strong>
+        <ul class="evo-list" id="evo-list" style="margin-top:6px;"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE 2: Full Continuous Playlist -->
+  <div id="view-playlist" style="display:none;">
+    <div class="playlist-stage">
+      <div class="p-topic" id="pl-topic">전체 연속 연습 대기 중</div>
+      <div class="p-en" id="pl-en">아래에서 연습할 스토리를 선택하고 [▶ 전체 연속 쉐도잉 시작]을 누르세요.</div>
+      <div class="p-ko" id="pl-ko">영어 TTS 재생 ➔ 3초 무음 에코 갭(따라 말하기) ➔ 다음 문장/스토리로 자동 진행됩니다.</div>
+      <div class="p-status" id="pl-status">준비 완료</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btn-pl-toggle" onclick="toggleFullPlaylist()">▶ 전체 연속 쉐도잉 시작</button>
+      <button class="btn" onclick="selectPreset('all')">전체 선택</button>
+      <button class="btn" onclick="selectPreset('survey')">🎯 Survey만 선택</button>
+      <button class="btn" onclick="selectPreset('defense')">⚡ 돌발 + RP 선택</button>
+      <label style="font-size:12.5px;font-weight:600;margin-left:auto;">에코 갭:
+        <select id="pl-gap" style="padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;">
+          <option value="2500">2.5초</option><option value="3500" selected>3.5초</option><option value="5000">5초</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="check-grid" id="pl-checklist"></div>
+  </div>
+</div>
+
+<script src="stories_data.js"></script>
+<script src="../../assets/pwa_shell.js"></script>
+<script>
+(function(){
+  var DATA = window.OPIC_MY_STORIES || { survey_profile:{selected_topics:[]}, stories:[] };
+  var stories = DATA.stories || [];
+  var REP_KEY = "opic_mystory_reps_v1";
+  var reps = {};
+  try { reps = JSON.parse(localStorage.getItem(REP_KEY) || "{}"); } catch(e) {}
+
+  var activeBucket = "all";
+  var currentStory = stories[0] || null;
+  var blurMode = "full"; // full | keywords | blind
+  var echoTimer = null;
+  var storyEchoOn = false;
+  var fullPlOn = false;
+  var plQueue = [];
+  var plIdx = 0;
+  var mediaRec = null, recChunks = [], recUrls = {}, activeRecIdx = -1;
+
+  // Render Survey chips
+  var scEl = document.getElementById("survey-chips");
+  (DATA.survey_profile.selected_topics || []).forEach(function(t){
+    var sp = document.createElement("span");
+    sp.className = "chip";
+    sp.textContent = "✓ " + t;
+    scEl.appendChild(sp);
+  });
+
+  // Render Bucket filter tabs
+  var buckets = [
+    ["all", "전체 (" + stories.length + ")"],
+    ["survey", "🎯 Survey 핵심"],
+    ["unexpected", "⚡ 돌발 3줄 방어"],
+    ["roleplay", "🎭 Role Play"],
+    ["toolkit", "🧩 만능 무기함"]
+  ];
+  var btEl = document.getElementById("bucket-tabs");
+  buckets.forEach(function(b){
+    var btn = document.createElement("button");
+    btn.className = "f-tab" + (b[0] === "all" ? " active" : "");
+    btn.textContent = b[1];
+    btn.onclick = function(){
+      activeBucket = b[0];
+      document.querySelectorAll(".f-tab").forEach(function(x){ x.classList.remove("active"); });
+      btn.classList.add("active");
+      renderPicker();
+    };
+    btEl.appendChild(btn);
+  });
+
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function strip(s){ return String(s||"").replace(/\[([^\]]+)\]/g, "$1").replace(/[\/]/g, " ").replace(/\s+/g, " ").trim(); }
+
+  function formatEn(raw){
+    if(blurMode === "blind") return '<span style="color:#64748b;font-style:italic;">🙈 Blind 모드 — 아래 한글 뜻을 보고 영어로 직접 말해보세요!</span>';
+    if(blurMode === "keywords"){
+      var words = strip(raw).split(/\s+/);
+      return words.map(function(w, i){
+        if(i % 3 === 0 || w.length >= 7) return "<strong>" + esc(w) + "</strong>";
+        return '<span class="blur-word" onclick="this.classList.toggle(\'revealed\')">' + esc(w) + '</span>';
+      }).join(" ");
+    }
+    return esc(raw).replace(/\[([^\]]+)\]/g, '<mark class="al-mark">$1</mark>');
+  }
+
+  function speak(text, rate, onEnd){
+    if(!window.speechSynthesis){ if(onEnd) onEnd(); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(strip(text));
+    u.lang = "en-US";
+    u.rate = rate || 0.95;
+    if(onEnd) u.onend = onEnd;
+    window.speechSynthesis.speak(u);
+  }
+
+  function incRep(id){
+    reps[id] = (reps[id] || 0) + 1;
+    try { localStorage.setItem(REP_KEY, JSON.stringify(reps)); } catch(e) {}
+    updateRepLabel();
+  }
+  function updateRepLabel(){
+    var total = Object.values(reps).reduce(function(a,b){ return a+b; }, 0);
+    document.getElementById("rep-total").textContent = "🔥 누적 " + total + "회";
+  }
+
+  function renderPicker(){
+    var list = stories.filter(function(s){ return activeBucket === "all" || s.bucket === activeBucket; });
+    if(!list.some(function(s){ return currentStory && s.id === currentStory.id; })) currentStory = list[0] || stories[0];
+    var pk = document.getElementById("story-picker");
+    pk.innerHTML = "";
+    list.forEach(function(st){
+      var b = document.createElement("button");
+      b.className = "s-pill" + (currentStory && st.id === currentStory.id ? " active" : "");
+      b.textContent = st.topic;
+      b.onclick = function(){ currentStory = st; stopAllAudio(); renderPicker(); renderStory(); };
+      pk.appendChild(b);
+    });
+    renderStory();
+  }
+
+  function renderStory(){
+    if(!currentStory) return;
+    document.getElementById("st-ver").textContent = currentStory.version + " · " + currentStory.bucket_label;
+    document.getElementById("st-title").textContent = currentStory.topic;
+    document.getElementById("st-outline").textContent = "💡 뼈대: " + currentStory.korean_outline;
+    var ih = document.getElementById("ih-box");
+    ih.innerHTML = "<strong>📜 1차 IH 원본 뼈대:</strong><br>" + esc(currentStory.ih_script);
+
+    var cl = document.getElementById("chunk-list");
+    cl.innerHTML = (currentStory.al_chunks || []).map(function(ch, idx){
+      var hasRec = !!recUrls[currentStory.id + "_" + idx];
+      return '<div class="chunk-card" id="ch-' + idx + '">' +
+        '<div class="chunk-label"><span>' + (idx+1) + '. ' + esc(ch.label) + '</span><span>🔥 ' + (reps[currentStory.id + "_" + idx] || 0) + '회</span></div>' +
+        '<div class="en-line">' + formatEn(ch.en) + '</div>' +
+        '<div class="ko-line">' + esc(ch.ko) + '</div>' +
+        '<div class="chunk-actions">' +
+          '<button class="btn primary" onclick="playChunk(' + idx + ')">🔊 듣기</button>' +
+          '<button class="btn" onclick="toggleRecord(' + idx + ')" id="rec-btn-' + idx + '">🎙️ 녹음</button>' +
+          (hasRec ? '<button class="btn emerald" onclick="playRec(' + idx + ')">▶️ 내 녹음</button>' : '') +
+          '<button class="btn" onclick="runStt(' + idx + ')">🤖 STT 채점</button>' +
+        '</div>' +
+        '<div class="stt-box" id="stt-' + idx + '"></div>' +
+      '</div>';
+    }).join("");
+
+    var ev = document.getElementById("evo-list");
+    ev.innerHTML = (currentStory.evolution_log || []).map(function(e){
+      return "<li><strong>[" + esc(e.version) + " · " + esc(e.date) + "]</strong> " + esc(e.note) + "</li>";
+    }).join("");
+    updateRepLabel();
+  }
+
+  window.playChunk = function(idx){
+    var ch = currentStory.al_chunks[idx];
+    var rate = parseFloat(document.getElementById("focus-rate").value || "0.95");
+    incRep(currentStory.id + "_" + idx);
+    speak(ch.en, rate);
+  };
+
+  window.toggleIhBox = function(){
+    var b = document.getElementById("ih-box");
+    b.style.display = b.style.display === "block" ? "none" : "block";
+  };
+
+  window.cycleBlurMode = function(){
+    blurMode = blurMode === "full" ? "keywords" : (blurMode === "keywords" ? "blind" : "full");
+    var labels = { full:"👁️ 암기 모드: 전체 보기", keywords:"🧩 암기 모드: 키워드만", blind:"🙈 암기 모드: Blind (한글만)" };
+    document.getElementById("btn-blur").textContent = labels[blurMode];
+    renderStory();
+  };
+
+  window.toggleRecord = function(idx){
+    if(mediaRec && mediaRec.state === "recording"){ mediaRec.stop(); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alert("HTTPS 환경에서 마이크 권한을 허용해 주세요."); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      recChunks = []; activeRecIdx = idx;
+      mediaRec = new MediaRecorder(stream);
+      mediaRec.ondataavailable = function(e){ if(e.data.size > 0) recChunks.push(e.data); };
+      mediaRec.onstop = function(){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        var blob = new Blob(recChunks, {type:"audio/webm"});
+        recUrls[currentStory.id + "_" + activeRecIdx] = URL.createObjectURL(blob);
+        renderStory();
+      };
+      mediaRec.start();
+      var b = document.getElementById("rec-btn-" + idx);
+      if(b){ b.textContent = "⏹ 녹음 정지"; b.classList.add("danger"); }
+    }).catch(function(){ alert("마이크 권한이 필요합니다."); });
+  };
+
+  window.playRec = function(idx){
+    var url = recUrls[currentStory.id + "_" + idx];
+    if(url) new Audio(url).play();
+  };
+
+  window.runStt = function(idx){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var box = document.getElementById("stt-" + idx);
+    box.style.display = "block";
+    if(!SR){ box.textContent = "이 브라우저에서는 Web Speech STT를 지원하지 않습니다 (Chrome 권장)."; return; }
+    var rec = new SR();
+    rec.lang = "en-US"; rec.interimResults = false;
+    box.textContent = "🎙️ 지금 영어로 말씀해 주세요...";
+    rec.onresult = function(ev){
+      var said = ev.results[0][0].transcript || "";
+      var targetWords = strip(currentStory.al_chunks[idx].en).toLowerCase().replace(/[^a-z0-9'\s]/g,"").split(/\s+/);
+      var saidSet = new Set(said.toLowerCase().replace(/[^a-z0-9'\s]/g,"").split(/\s+/));
+      var hit = targetWords.filter(function(w){ return saidSet.has(w); }).length;
+      var pct = Math.round((hit / Math.max(1, targetWords.length)) * 100);
+      box.innerHTML = "<strong>인식 결과 (" + pct + "% 일치):</strong> " + esc(said);
+      incRep(currentStory.id + "_" + idx);
+    };
+    rec.onerror = function(){ box.textContent = "음성 인식 실패 — 다시 시도해 주세요."; };
+    rec.start();
+  };
+
+  function stopAllAudio(){
+    storyEchoOn = false; fullPlOn = false;
+    clearTimeout(echoTimer);
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    document.getElementById("btn-story-echo").textContent = "🔁 이 스토리 연속 에코";
+    document.getElementById("btn-pl-toggle").textContent = "▶ 전체 연속 쉐도잉 시작";
+    document.querySelectorAll(".chunk-card").forEach(function(c){ c.classList.remove("active-chunk"); });
+  }
+
+  window.playCurrentStoryEcho = function(){
+    if(storyEchoOn){ stopAllAudio(); return; }
+    stopAllAudio();
+    storyEchoOn = true;
+    document.getElementById("btn-story-echo").textContent = "⏹ 연속 에코 정지";
+    var idx = 0;
+    function next(){
+      if(!storyEchoOn || idx >= currentStory.al_chunks.length){ stopAllAudio(); return; }
+      document.querySelectorAll(".chunk-card").forEach(function(c){ c.classList.remove("active-chunk"); });
+      var el = document.getElementById("ch-" + idx);
+      if(el){ el.classList.add("active-chunk"); el.scrollIntoView({behavior:"smooth", block:"center"}); }
+      var rate = parseFloat(document.getElementById("focus-rate").value || "0.95");
+      incRep(currentStory.id + "_" + idx);
+      speak(currentStory.al_chunks[idx].en, rate, function(){
+        if(!storyEchoOn) return;
+        echoTimer = setTimeout(function(){ idx++; next(); }, 3000);
+      });
+    }
+    next();
+  };
+
+  window.openStoryEnhance = function(){
+    if(window.openQuickCapture && currentStory){
+      window.openQuickCapture("mystory", "[" + currentStory.id + " / " + currentStory.topic + "]\n추가할 생각/표현: ");
+    }
+  };
+
+  // Mode 2: Full Continuous Playlist
+  var clBox = document.getElementById("pl-checklist");
+  stories.forEach(function(st){
+    var lbl = document.createElement("label");
+    lbl.className = "chk-item";
+    lbl.innerHTML = '<input type="checkbox" class="pl-chk" value="' + esc(st.id) + '" data-bucket="' + esc(st.bucket) + '" checked> <span><strong>' + esc(st.bucket_label) + '</strong> ' + esc(st.topic) + '</span>';
+    clBox.appendChild(lbl);
+  });
+
+  window.selectPreset = function(kind){
+    document.querySelectorAll(".pl-chk").forEach(function(c){
+      var b = c.getAttribute("data-bucket");
+      if(kind === "all") c.checked = true;
+      else if(kind === "survey") c.checked = (b === "survey");
+      else if(kind === "defense") c.checked = (b === "unexpected" || b === "roleplay" || b === "toolkit");
+    });
+  };
+
+  window.toggleFullPlaylist = function(){
+    if(fullPlOn){ stopAllAudio(); document.getElementById("pl-status").textContent = "정지됨"; return; }
+    var checkedIds = new Set(Array.from(document.querySelectorAll(".pl-chk:checked")).map(function(c){ return c.value; }));
+    plQueue = [];
+    stories.forEach(function(st){
+      if(!checkedIds.has(st.id)) return;
+      (st.al_chunks || []).forEach(function(ch){
+        plQueue.push({ topic: st.topic, label: ch.label, en: ch.en, ko: ch.ko });
+      });
+    });
+    if(!plQueue.length){ alert("연습할 스토리를 1개 이상 선택해 주세요."); return; }
+    stopAllAudio();
+    fullPlOn = true; plIdx = 0;
+    document.getElementById("btn-pl-toggle").textContent = "⏹ 전체 연속 쉐도잉 정지";
+    function runPl(){
+      if(!fullPlOn) return;
+      if(plIdx >= plQueue.length) plIdx = 0;
+      var item = plQueue[plIdx];
+      document.getElementById("pl-topic").textContent = "[" + (plIdx+1) + "/" + plQueue.length + "] " + item.topic + " · " + item.label;
+      document.getElementById("pl-en").textContent = strip(item.en);
+      document.getElementById("pl-ko").textContent = item.ko;
+      document.getElementById("pl-status").textContent = "🔊 원어민 음성 재생 중...";
+      var gap = parseInt(document.getElementById("pl-gap").value || "3500", 10);
+      speak(item.en, 0.95, function(){
+        if(!fullPlOn) return;
+        document.getElementById("pl-status").textContent = "🗣️ 따라 말해보세요 (" + (gap/1000) + "초 에코 갭)...";
+        echoTimer = setTimeout(function(){ plIdx++; runPl(); }, gap);
+      });
+    }
+    runPl();
+  };
+
+  window.switchMode = function(mode){
+    stopAllAudio();
+    document.getElementById("view-focus").style.display = mode === "focus" ? "block" : "none";
+    document.getElementById("view-playlist").style.display = mode === "playlist" ? "block" : "none";
+    document.getElementById("btn-mode-focus").classList.toggle("active", mode === "focus");
+    document.getElementById("btn-mode-playlist").classList.toggle("active", mode === "playlist");
+  };
+
+  renderPicker();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "KIHOKIL Lab — OPIc & Tech Study Hub",
+  "short_name": "KIHOKIL Lab",
+  "description": "OPIc 강의 쉐도잉 · Overall 표현 은행 · 나의 OPIc 스토리북(IH->AL) · 6G 모뎀 Tech Study 통합 개인 학습 앱",
+  "start_url": "/Report/",
+  "scope": "/Report/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#2e5bff",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

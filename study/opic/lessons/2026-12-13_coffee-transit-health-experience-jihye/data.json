@@ -42,7 +42,7 @@
       "short_tab": "Q2. 대중교통 문제",
       "badge": "대중교통 문제점 (과거 경험)",
       "yt_start": 165,
-      "question": "You might have had difficulty while using public transportation. Please tell me about any problems you've experienced during using transportation. What happened? When did it occur? How did you handle the situation?",
+      "question": "You might have had difficulty while using public transportation. Please tell me about any problems you've experienced while using transportation. What happened? When did it occur? How did you handle the situation?",
       "tip": "교통 체증으로 시험에 늦었던 경험이나 버스/지하철을 착각하거나 멍때리다 정류장을 놓친 일상을 원어민 감정 표현(nervous, frustrated)과 함께 과거 시제로 묘사하세요.",
       "chunks": [
         {
@@ -235,5 +235,6 @@
   "youtube_url": "https://youtu.be/jsVXms5-lO0",
   "raw_title": "오픽 경험 문제! 경험해보지 않아도 그렇듯(?) 하게 답변 이렇게 하세요 | 해커스 임지혜",
   "channel": "해커스 토익스피킹·오픽",
-  "created": "2026-12-13"
+  "created": "2026-12-13",
+  "grammar_audit": []
 }

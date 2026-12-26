@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPIc Study Hub — KIHOKIL Report Hub</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#2e5bff">
+<link rel="stylesheet" href="../../assets/pwa_shell.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +18,7 @@
     --font:'Host Grotesk','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; padding-bottom:84px; }
   a { color:var(--accent); text-decoration:none; }
   .wrap { max-width:1120px; margin:0 auto; padding:24px 20px 72px; }
   .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:32px; font-size:13.5px; }
@@ -72,8 +75,9 @@
       <h1>OPIc 강의 &amp; 강화 쉐도잉 허브</h1>
       <p>유튜브 OPIc 강의를 모바일 GitHub Issue에 링크만 올려 자동 정리하고, <strong>원어민 TTS · 에코 반복 · 마이크 녹음 A/B 비교 · AI 실시간 발음 채점(STT) · Blur 암기 모드</strong>로 바로 쉐도잉할 수 있는 개인 학습실입니다.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 YouTube 강의 자동 생성 (IssueOps)</a>
-        <a class="btn-pill" href="../../index.html">📚 Report Hub 홈</a>
+        <a class="btn-pill primary" href="overall.html">📚 전체 강의 Overall 표현 연습실</a>
+        <a class="btn-pill" href="../opic-my-story/index.html" style="border-color:#2e5bff;color:#2e5bff;font-weight:700;">📖 나의 OPIc 스토리북 (IH➔AL)</a>
+        <a class="btn-pill" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 YouTube 강의 추가</a>
       </div>
     </div>
     <div class="stats">
@@ -259,5 +263,6 @@ function filterLessons(q) {
   });
 }
 </script>
+<script src="../../assets/pwa_shell.js"></script>
 </body>
 </html>

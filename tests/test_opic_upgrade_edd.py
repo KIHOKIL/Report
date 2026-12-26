@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""
+5-Gate EDD Verification Suite for OPIc Study v3.0 Upgrade
+(YouTube Dedup · Grammar QA · Overall Expression Bank · My Story Evolution & PII Guard · PWA Shell)
+"""
+
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import opic_youtube_agent as yt
+import opic_mystory_agent as ms
+
+
+def test_gate1_duplicate_video_blocking():
+    cat = yt.load_catalog()
+    assert cat["lessons"], "Catalog must have at least 1 lesson"
+    sample_id = cat["lessons"][0]["youtube_id"]
+    for url in [
+        f"https://youtu.be/{sample_id}",
+        f"https://www.youtube.com/watch?v={sample_id}&t=42s",
+        f"https://www.youtube.com/shorts/{sample_id}",
+    ]:
+        _, parsed_id = yt.extract_youtube_url_and_id(url)
+        assert parsed_id == sample_id, f"Failed to parse ID from {url}"
+        dup = yt.find_duplicate_video_id(parsed_id, catalog=cat)
+        assert dup is not None, f"Duplicate not detected for {url}"
+    assert yt.find_duplicate_video_id("NONEXIST999", catalog=cat) is None
+    print("✅ PASS | Gate 1: YouTube Duplicate Video Blocking (youtu.be / watch / shorts)")
+
+
+def test_gate2_grammar_qa():
+    dirty = {
+        "combos": [{
+            "id": "q1",
+            "question": "Tell me about problems during using a app.",
+            "chunks": [{
+                "label": "test",
+                "en": "We had a unbelievable time at an university, and I didn't went because I was go to discuss about more better informations."
+            }]
+        }],
+        "cards": [{"good": "a honest mistake"}]
+    }
+    clean = yt.run_grammar_qa_gate(dirty, use_gemini=False)
+    q = clean["combos"][0]["question"]
+    en = clean["combos"][0]["chunks"][0]["en"]
+    card = clean["cards"][0]["good"]
+    assert "while using" in q and "an app" in q, f"Question not fixed: {q}"
+    assert "an unbelievable" in en and "a university" in en, f"Articles not fixed: {en}"
+    assert "didn't go" in en and "I went" in en, f"Verb tense not fixed: {en}"
+    assert "discuss about" not in en and "much better" in en and "information." in en, f"Idioms/nouns not fixed: {en}"
+    assert card == "an honest mistake", f"Card not fixed: {card}"
+    assert len(clean["grammar_audit"]) >= 7
+    print(f"✅ PASS | Gate 2: Grammar QA Gate ({len(clean['grammar_audit'])} defects caught & fixed)")
+
+
+def test_gate3_overall_expression_bank():
+    items = yt.collect_overall_expressions()
+    assert len(items) >= 60, f"Expected >=60 aggregated expressions, got {len(items)}"
+    funcs = {it["func"] for it in items}
+    assert len(funcs) >= 4, f"Expected diverse functional categories, got {funcs}"
+    overall_html = (REPO_ROOT / "study" / "opic" / "overall.html").read_text(encoding="utf-8")
+    assert "overall_data.js" in overall_html and "pwa_shell.js" in overall_html
+    assert overall_html.count("pwa_shell.js") == 1, "Duplicate pwa_shell.js detected in overall.html"
+    print(f"✅ PASS | Gate 3: Overall Expression Bank ({len(items)} unique expressions across {len(funcs)} categories)")
+
+
+def test_gate4_mystory_evolution_and_pii_guard():
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        sj = tmp / "stories.json"
+        sjs = tmp / "stories_data.js"
+        shutil.copy(REPO_ROOT / "study" / "opic-my-story" / "stories.json", sj)
+        before = json.loads(sj.read_text(encoding="utf-8"))
+        cafe_before = next(s for s in before["stories"] if s["id"] == "survey-cafe-cooking")
+        orig_ih = cafe_before["ih_script"]
+
+        res = ms.apply_mystory_update(
+            raw_title="[MyStory] 카페 에피소드",
+            body="카페에서 Kiho Kil이 Samsung 직원과 a unbelievable 커피를 마신 썰",
+            actor="KIHOKIL",
+            api_key="",
+            stories_json=sj,
+            stories_js=sjs,
+            mywiki_root=tmp,
+        )
+        assert res["story_id"] == "survey-cafe-cooking"
+        assert res["version"] == "v1.1 AL"
+        after_txt = sj.read_text(encoding="utf-8")
+        assert "Kiho Kil" not in after_txt, "PII leak: real full name found!"
+        assert "Samsung" not in after_txt, "Company name leak found!"
+        after = json.loads(after_txt)
+        cafe_after = next(s for s in after["stories"] if s["id"] == "survey-cafe-cooking")
+        assert "a unbelievable" not in json.dumps(cafe_after, ensure_ascii=False), "Grammar error leaked into story!"
+        assert cafe_after["ih_script"] == orig_ih, "Original IH backbone was altered!"
+        assert (tmp / "_sources" / "Study" / "Opic" / "My-Story" / "00_My_OPIc_Story_Bank_Seed.md").exists()
+
+        # Unauthorized actor must be blocked
+        blocked = False
+        try:
+            ms.apply_mystory_update("[MyStory]", "hack", actor="random_user", stories_json=sj, stories_js=sjs)
+        except PermissionError:
+            blocked = True
+        assert blocked, "Unauthorized actor was not blocked!"
+    print("✅ PASS | Gate 4: My Story Incremental Evolution, IH Backbone Preservation, Owner-Only & 0% PII Leak")
+
+
+def test_gate5_pwa_and_non_interference():
+    manifest = json.loads((REPO_ROOT / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["display"] == "standalone"
+    for p in [
+        REPO_ROOT / "sw.js",
+        REPO_ROOT / "assets" / "icon-192.png",
+        REPO_ROOT / "assets" / "icon-512.png",
+        REPO_ROOT / "assets" / "pwa_shell.css",
+        REPO_ROOT / "assets" / "pwa_shell.js",
+        REPO_ROOT / "study" / "opic-my-story" / "index.html",
+    ]:
+        assert p.exists() and p.stat().st_size > 0, f"Missing PWA/App file: {p}"
+    wf_opic = (REPO_ROOT / ".github" / "workflows" / "agent_opic_study.yml").read_text(encoding="utf-8")
+    wf_ms = (REPO_ROOT / ".github" / "workflows" / "agent_opic_mystory.yml").read_text(encoding="utf-8")
+    assert "!startsWith(github.event.issue.title, '[MyStory]')" in wf_opic
+    assert "!startsWith(github.event.issue.title, '[OPIc]')" in wf_ms
+    print("✅ PASS | Gate 5: PWA Manifest/Icons/SW & Cross-Workflow Non-Interference")
+
+
+if __name__ == "__main__":
+    test_gate1_duplicate_video_blocking()
+    test_gate2_grammar_qa()
+    test_gate3_overall_expression_bank()
+    test_gate4_mystory_evolution_and_pii_guard()
+    test_gate5_pwa_and_non_interference()
+    print("\n🎉 ALL 5 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")

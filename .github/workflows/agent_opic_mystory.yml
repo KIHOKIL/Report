@@ -1,0 +1,138 @@
+name: "My OPIc Story Bank Incremental Evolution Agent ([MyStory] IssueOps)"
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+    inputs:
+      story_topic:
+        description: "Target story ID or keyword (e.g., survey-cafe-cooking, 해변, 돌발)"
+        required: true
+      idea:
+        description: "New Korean episode/idea or AL expression to merge"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: opic-mystory-agent
+  cancel-in-progress: false
+
+jobs:
+  evolve-my-story:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.issue.user.login == 'KIHOKIL' &&
+        !startsWith(github.event.issue.title, '[독서]') &&
+        !startsWith(github.event.issue.title, '[OPIc]') &&
+        !startsWith(github.event.issue.title, '[TechStudy]') &&
+        !contains(github.event.issue.labels.*.name, 'ci-failure') &&
+        (
+          startsWith(github.event.issue.title, '[MyStory]') ||
+          startsWith(github.event.issue.title, '[내스토리]') ||
+          contains(github.event.issue.labels.*.name, 'my-story')
+        )
+      )
+
+    steps:
+      - name: Checkout Report repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run My OPIc Story Evolution Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title || '[MyStory] Manual Dispatch' }}
+          ISSUE_BODY: ${{ github.event.issue.body || '' }}
+          EVENT_ACTOR: ${{ github.actor }}
+          INPUT_TOPIC: ${{ github.event.inputs.story_topic || '' }}
+          INPUT_IDEA: ${{ github.event.inputs.idea || '' }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          body = os.environ.get("ISSUE_BODY", "")
+          if os.environ.get("INPUT_IDEA"):
+              body = f"[{os.environ.get('INPUT_TOPIC', '')}]\n{os.environ['INPUT_IDEA']}"
+          cmd = [
+              sys.executable, "scripts/opic_mystory_agent.py",
+              "--title", os.environ.get("ISSUE_TITLE", "[MyStory]"),
+              "--body", body,
+              "--actor", os.environ.get("EVENT_ACTOR", ""),
+              "--output-json", "/tmp/mystory_result.json",
+          ]
+          subprocess.run(cmd, check=True)
+          PY
+
+      - name: Commit and Push Updated Story Bank to Report
+        run: |
+          git config user.name "KIHOKIL"
+          git config user.email "129119428+KIHOKIL@users.noreply.github.com"
+          git add study/opic-my-story
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "feat(opic-mystory): evolve personal OPIc story from Issue #${{ github.event.issue.number || 'dispatch' }}"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Mirror Updated Story Bank to KIHOKIL/MyWiki
+        env:
+          MYWIKI_PAT: ${{ secrets.MYWIKI_PAT }}
+        run: |
+          if [ -z "$MYWIKI_PAT" ]; then
+            echo "[INFO] MYWIKI_PAT not configured; skipping MyWiki mirror."
+            exit 0
+          fi
+          git clone "https://x-access-token:${MYWIKI_PAT}@github.com/KIHOKIL/MyWiki.git" /tmp/mywiki
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          import opic_mystory_agent as agent
+          payload = json.loads(Path("study/opic-my-story/stories.json").read_text(encoding="utf-8"))
+          rel = agent.export_mystory_to_mywiki(payload, Path("/tmp/mywiki"))
+          res = json.loads(Path("/tmp/mystory_result.json").read_text(encoding="utf-8"))
+          res["mywiki_path"] = rel
+          Path("/tmp/mystory_result.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          cd /tmp/mywiki
+          git config user.name "KIHOKIL"
+          git config user.email "129119428+KIHOKIL@users.noreply.github.com"
+          git add _sources/Study/Opic/My-Story || true
+          if ! git diff --staged --quiet; then
+            git commit -m "docs(opic-mystory): mirror evolved OPIc Story Bank from Report IssueOps"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Comment Updated Story Link and Close Issue
+        if: github.event_name == 'issues' && success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const res = JSON.parse(fs.readFileSync('/tmp/mystory_result.json', 'utf8'));
+            const body = [
+              `📖 **나의 OPIc 스토리북이 한 단계 업그레이드되었습니다!**`,
+              ``,
+              `- **대상 스토리:** ${res.topic} (\`${res.version}\`)`,
+              `- **반영 요약:** ${res.change_summary}`,
+              `- **🚀 바로 쉐도잉 연습하기:** ${res.pages_url}`,
+              res.mywiki_path ? `- **📘 MyWiki 자동 동기화:** \`${res.mywiki_path}\`` : ``
+            ].filter(Boolean).join('\n');
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body });
+            await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, state: 'closed' });

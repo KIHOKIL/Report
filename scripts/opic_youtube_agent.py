@@ -68,6 +68,419 @@ def extract_youtube_url_and_id(text: str) -> Tuple[str, str]:
     return "", ""
 
 
+def find_duplicate_video_id(video_id: str, catalog: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """Checks if a YouTube 11-char video_id is already registered in catalog.json."""
+    vid = (video_id or "").strip()
+    if not vid:
+        return None
+    cat = catalog if catalog is not None else load_catalog()
+    for item in cat.get("lessons", []):
+        existing_id = (item.get("youtube_id") or "").strip()
+        if not existing_id and item.get("youtube_url"):
+            _, existing_id = extract_youtube_url_and_id(item.get("youtube_url", ""))
+        if existing_id and existing_id == vid:
+            return item
+    return None
+
+
+GRAMMAR_RULES: List[Tuple[str, str, str]] = [
+    (r"\bduring\s+([a-z]+ing)\b", r"while \1", "전치사 during + 동명사 -> 접속사 while + V-ing 교정"),
+    (r"\ba\s+(unbelievable|interesting|exciting|amazing|awesome|awful|honest|hour|hours|app|exam|experience|important|issue|idea|opportunity|episode|umbrella|accident|appointment)\b", r"an \1", "모음 발음 앞 부정관사 a -> an 교정"),
+    (r"\bA\s+(unbelievable|interesting|exciting|amazing|awesome|awful|honest|hour|hours|app|exam|experience|important|issue|idea|opportunity|episode|umbrella|accident|appointment)\b", r"An \1", "모음 발음 앞 부정관사 A -> An 교정"),
+    (r"\ban\s+(university|unique|useful|usual|user|unit|european|one-time)\b", r"a \1", "자음 발음 앞 부정관사 an -> a 교정"),
+    (r"\bAn\s+(university|unique|useful|usual|user|unit|european|one-time)\b", r"A \1", "자음 발음 앞 부정관사 An -> A 교정"),
+    (r"\bdidn['’]t\s+went\b", "didn't go", "조동사 didn't 뒤 과거형 -> 동사원형(go) 교정"),
+    (r"\bdidn['’]t\s+ate\b", "didn't eat", "조동사 didn't 뒤 과거형 -> 동사원형(eat) 교정"),
+    (r"\bdidn['’]t\s+saw\b", "didn't see", "조동사 didn't 뒤 과거형 -> 동사원형(see) 교정"),
+    (r"\bdidn['’]t\s+had\b", "didn't have", "조동사 didn't 뒤 과거형 -> 동사원형(have) 교정"),
+    (r"\bI\s+was\s+go\b", "I went", "be + 동사원형 오류(I was go) -> I went 교정"),
+    (r"\bdiscuss\s+about\b", "discuss", "타동사 discuss 뒤 불필요한 about 제거"),
+    (r"\bmarry\s+with\b", "marry", "타동사 marry 뒤 불필요한 with 제거"),
+    (r"\bmore\s+better\b", "much better", "이중 비교급 more better -> much better 교정"),
+    (r"\binformations\b", "information", "불가산명사 informations -> information 교정"),
+    (r"\badvices\b", "advice", "불가산명사 advices -> advice 교정"),
+    (r"\bequipments\b", "equipment", "불가산명사 equipments -> equipment 교정"),
+]
+
+
+def sanitize_english_grammar(text: str) -> Tuple[str, List[str]]:
+    """Deterministic Pass-1 grammar fixer for common spoken/LLM/transcript errors."""
+    if not text:
+        return text, []
+    fixed = text
+    notes: List[str] = []
+    for pat, repl, desc in GRAMMAR_RULES:
+        new_fixed, cnt = re.subn(pat, repl, fixed, flags=re.IGNORECASE if pat.startswith((r"\bduring", r"\bdidn", r"\bdiscuss", r"\bmarry", r"\bmore", r"\binformations", r"\badvices", r"\bequipments")) else 0)
+        if cnt > 0 and new_fixed != fixed:
+            notes.append(f"{desc} ({cnt}건)")
+            fixed = new_fixed
+    fixed = re.sub(r"  +", " ", fixed).strip()
+    return fixed, notes
+
+
+def run_grammar_qa_gate(data: Dict[str, Any], use_gemini: bool = False) -> Dict[str, Any]:
+    """2-Pass Grammar QA Gate over all English questions, combo chunks, and AL cards."""
+    audit_log: List[str] = []
+    for combo in data.get("combos", []):
+        if combo.get("question"):
+            q_fixed, q_notes = sanitize_english_grammar(combo["question"])
+            combo["question"] = q_fixed
+            for n in q_notes:
+                audit_log.append(f"[{combo.get('id', 'combo')} Q] {n}")
+        for idx, ch in enumerate(combo.get("chunks", []), 1):
+            if ch.get("en"):
+                e_fixed, e_notes = sanitize_english_grammar(ch["en"])
+                ch["en"] = e_fixed
+                for n in e_notes:
+                    audit_log.append(f"[{combo.get('id', 'combo')}#{idx}] {n}")
+    for idx, card in enumerate(data.get("cards", []), 1):
+        if card.get("good"):
+            g_fixed, g_notes = sanitize_english_grammar(card["good"])
+            card["good"] = g_fixed
+            for n in g_notes:
+                audit_log.append(f"[Card#{idx}] {n}")
+
+    # Optional Pass-2: Gemini Native AL Grammar Critic (only when GEMINI_API_KEY is available)
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if use_gemini and api_key and data.get("combos"):
+        try:
+            payload_items = []
+            for c in data.get("combos", []):
+                payload_items.append({"id": f"{c.get('id')}_q", "text": c.get("question", "")})
+                for i, ch in enumerate(c.get("chunks", [])):
+                    payload_items.append({"id": f"{c.get('id')}_c{i}", "text": ch.get("en", "")})
+            prompt = (
+                "You are a strict native American English OPIc AL grammar editor.\n"
+                "Inspect each English string below ONLY for real grammatical errors (subject-verb agreement, wrong preposition, article a/an error, broken tense, Konglish). "
+                "Preserve ALL [bracket] highlights and / chunk slashes verbatim.\n"
+                "Return ONLY valid JSON: {\"fixes\": [{\"id\": \"...\", \"corrected\": \"...\", \"reason\": \"short Korean reason\"}]}. "
+                "If all strings are grammatically sound, return {\"fixes\": []}.\n"
+                + json.dumps(payload_items, ensure_ascii=False)
+            )
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL_CANDIDATES[0]}:generateContent?key={api_key}"
+            resp = requests.post(
+                url,
+                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}},
+                timeout=35,
+            )
+            if resp.status_code == 200:
+                raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                parsed = json.loads(raw_txt)
+                fix_map = {f["id"]: f for f in parsed.get("fixes", []) if f.get("id") and f.get("corrected")}
+                for c in data.get("combos", []):
+                    qk = f"{c.get('id')}_q"
+                    if qk in fix_map:
+                        c["question"] = fix_map[qk]["corrected"]
+                        audit_log.append(f"[AI QA {qk}] {fix_map[qk].get('reason', '문법 교정')}")
+                    for i, ch in enumerate(c.get("chunks", [])):
+                        ck = f"{c.get('id')}_c{i}"
+                        if ck in fix_map:
+                            ch["en"] = fix_map[ck]["corrected"]
+                            audit_log.append(f"[AI QA {ck}] {fix_map[ck].get('reason', '문법 교정')}")
+        except Exception as exc:
+            audit_log.append(f"[AI QA fallback] Pass-1 규칙 검증 완료 (Pass-2 skipped: {type(exc).__name__})")
+
+    data["grammar_audit"] = audit_log
+    return data
+
+
+EXPRESSION_FUNCTIONS = [
+    ("도입·필러", ["honest", "well", "let me think", "come to mind", "pops into", "actually", "you know", "guess", "first thing", "tough question", "start", "도입", "필러", "오프닝", "생각"]),
+    ("감정·묘사", ["frustrated", "nervous", "thrilled", "awesome", "incredible", "unbelievable", "vibe", "mood", "stress", "comfort", "relax", "enjoy", "love", "감정", "묘사", "기분", "분위기", "힐링"]),
+    ("과거·경험", ["other day", "back then", "back in", "ended up", "overslept", "remember", "used to", "last time", "memorable", "happened", "과거", "경험", "회상", "시제", "결국"]),
+    ("비교·변화", ["compared", "change", "different", "these days", "nowadays", "before", "trend", "grow", "switch", "비교", "변화", "요즘", "예전"]),
+    ("돌발·위기탈출", ["nothing really", "never really", "harder than", "not really into", "haven't really", "anyway", "long story short", "excuse", "돌발", "위기", "거절", "전환", "모르", "마감", "마무리"]),
+]
+
+
+def classify_expression_function(card: Dict[str, Any], topic: str = "") -> str:
+    blob = f"{card.get('good', '')} {card.get('bad', '')} {card.get('note', '')} {topic}".lower()
+    for func_name, kws in EXPRESSION_FUNCTIONS:
+        if any(k in blob for k in kws):
+            return func_name
+    return "주제 특화"
+
+
+def collect_overall_expressions(catalog: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """Aggregates & deduplicates all AL expression cards across every registered OPIc lesson."""
+    cat = catalog if catalog is not None else load_catalog()
+    seen = set()
+    items: List[Dict[str, Any]] = []
+    for lesson in cat.get("lessons", []):
+        folder = lesson.get("folder", "")
+        dp = LESSONS_ROOT / folder / "data.json"
+        if not dp.exists():
+            continue
+        data = json.loads(dp.read_text(encoding="utf-8"))
+        topic = data.get("topic", lesson.get("topic", ""))
+        title = data.get("title", lesson.get("title", ""))
+        for card in data.get("cards", []):
+            good = (card.get("good") or "").strip()
+            if not good:
+                continue
+            norm = re.sub(r"[^a-z0-9]+", " ", good.lower()).strip()
+            if not norm or norm in seen:
+                continue
+            seen.add(norm)
+            items.append({
+                "id": f"expr_{len(items)+1:03d}",
+                "good": good,
+                "bad": (card.get("bad") or "").strip(),
+                "note": (card.get("note") or "").strip(),
+                "func": classify_expression_function(card, topic),
+                "topic": topic,
+                "lesson_title": title,
+                "lesson_href": f"lessons/{folder}/index.html",
+            })
+    return items
+
+
+def rebuild_overall_expressions_page(catalog: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Generates study/opic/overall.json, overall_data.js, and overall.html (Overall Expression Bank + Hands-Free Trainer)."""
+    cat = catalog if catalog is not None else load_catalog()
+    items = collect_overall_expressions(cat)
+    payload = {
+        "updated": datetime.date.today().strftime("%Y-%m-%d"),
+        "lesson_count": len(cat.get("lessons", [])),
+        "total_expressions": len(items),
+        "expressions": items,
+    }
+    (OPIC_ROOT / "overall.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OPIC_ROOT / "overall_data.js").write_text(
+        "window.OPIC_OVERALL_DATA = " + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n",
+        encoding="utf-8",
+    )
+
+    overall_html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPIc Overall 표현 은행 &amp; 핸즈프리 연습실 — KIHOKIL Lab</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#2e5bff">
+<link rel="stylesheet" href="../../assets/pwa_shell.css">
+<style>
+  :root {{ --bg:#ffffff; --surface:#f7f6f6; --surface-2:#f4f6ff; --border:#e0e0df; --text:#201f20; --text-2:#494949; --muted:#606060; --accent:#2e5bff; --emerald:#047857; --amber:#b45309; --rose:#be123c; --font:'Pretendard','Segoe UI',system-ui,sans-serif; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; padding-bottom:84px; }}
+  a {{ color:var(--accent); text-decoration:none; }}
+  .wrap {{ max-width:1100px; margin:0 auto; padding:22px 18px 40px; }}
+  .nav {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:22px; font-size:13.5px; }}
+  .hero {{ background:var(--surface); border:1px solid var(--border); border-left:5px solid var(--accent); border-radius:12px; padding:22px; margin-bottom:20px; }}
+  .kicker {{ font-size:11.5px; font-weight:700; color:var(--accent); letter-spacing:0.06em; margin-bottom:6px; }}
+  h1 {{ margin:0 0 8px; font-size:clamp(22px,3.2vw,30px); }}
+  .lead {{ margin:0 0 14px; color:var(--text-2); font-size:14px; }}
+  .player-bar {{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:18px; }}
+  .btn {{ border:1px solid var(--border); background:#fff; color:var(--text); border-radius:9999px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }}
+  .btn:hover {{ border-color:var(--accent); color:var(--accent); }}
+  .btn.primary {{ background:var(--accent); color:#fff; border-color:var(--accent); }}
+  .btn.danger {{ background:#fee2e2; color:var(--rose); border-color:#fecaca; }}
+  .tabs {{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }}
+  .tab {{ border:1px solid var(--border); background:#fff; color:var(--muted); border-radius:9999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit; }}
+  .tab.active {{ background:var(--accent); color:#fff; border-color:var(--accent); }}
+  .toolbar {{ display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:16px; }}
+  .search {{ padding:9px 14px; border:1px solid var(--border); border-radius:9999px; font-size:13.5px; min-width:240px; flex:1; max-width:380px; font-family:inherit; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }}
+  .card {{ background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; transition:border-color 0.15s; }}
+  .card.playing {{ border:2px solid var(--accent); background:#f4f6ff; }}
+  .c-top {{ display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11.5px; }}
+  .pill {{ background:var(--surface-2); color:var(--accent); padding:2px 9px; border-radius:9999px; font-weight:700; }}
+  .good {{ font-size:16px; font-weight:700; color:#0f172a; line-height:1.4; }}
+  .bad {{ font-size:12.5px; color:var(--rose); text-decoration:line-through; opacity:0.85; }}
+  .note {{ font-size:13px; color:var(--text-2); }}
+  .c-foot {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-top:1px solid var(--border); padding-top:10px; }}
+  .m-btn {{ border:1px solid var(--border); background:#fff; border-radius:6px; padding:4px 8px; font-size:12px; cursor:pointer; font-family:inherit; }}
+  .m-btn.on-hard {{ background:#fee2e2; border-color:#fca5a5; font-weight:700; }}
+  .m-btn.on-mid {{ background:#fef3c7; border-color:#fcd34d; font-weight:700; }}
+  .m-btn.on-ok {{ background:#dcfce7; border-color:#86efac; font-weight:700; }}
+  #now-playing {{ font-size:13px; font-weight:700; color:#1e3a8a; margin-left:auto; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="index.html" style="font-weight:700;color:#0f172a;">← OPIc 강의 허브</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="../opic-my-story/index.html" style="font-weight:700;">📖 나의 OPIc 스토리북 →</a>
+      <a href="../../index.html">🏠 메인 허브</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="kicker">OVERALL AL EXPRESSION BANK · AUTO-AGGREGATED FROM {len(cat.get('lessons', []))} LECTURES</div>
+    <h1>📚 전 강의 통합 AL 표현 은행 &amp; Overall 연습실</h1>
+    <p class="lead">YouTube 강의가 추가될 때마다 모든 AL 표현이 자동 집계·중복 제거됩니다. <strong>6대 실전 기능별 필터</strong>와 <strong>🔴 모름/🟡 애매 취약 표현 집중 핸즈프리 에코 쉐도잉</strong>으로 비선택 주제 강의의 만능 표현까지 내 것으로 만드세요.</p>
+  </section>
+
+  <div class="player-bar">
+    <button class="btn primary" id="btn-play-all" onclick="togglePlaylist()">▶ 현재 필터 연속 에코 쉐도잉</button>
+    <button class="btn" onclick="toggleWeakOnly()" id="btn-weak">🔴 모름·🟡 애매만 보기</button>
+    <label style="font-size:12.5px;font-weight:600;">속도:
+      <select id="tts-rate" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+        <option value="0.85">0.85x</option><option value="0.95" selected>0.95x</option><option value="1.05">1.05x</option>
+      </select>
+    </label>
+    <span id="now-playing">총 {len(items)}개 표현 준비됨</span>
+  </div>
+
+  <div class="tabs" id="func-tabs"></div>
+
+  <div class="toolbar">
+    <input class="search" id="q-search" type="search" placeholder="표현, 뜻, 주제 검색 (예: ended up, 감정, 커피)..." oninput="renderCards()">
+    <span id="count-badge" style="font-size:13px;color:var(--muted);font-weight:600;"></span>
+  </div>
+
+  <div class="grid" id="expr-grid"></div>
+</div>
+
+<script src="overall_data.js"></script>
+<script src="../../assets/pwa_shell.js"></script>
+<script>
+(function(){{
+  var STORE_KEY = "opic_overall_mastery_v1";
+  var allItems = (window.OPIC_OVERALL_DATA && window.OPIC_OVERALL_DATA.expressions) || [];
+  var mastery = {{}};
+  try {{ mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{{}}"); }} catch(e) {{}}
+  var activeFunc = "전체";
+  var weakOnly = false;
+  var playing = false;
+  var playIdx = 0;
+  var playTimer = null;
+
+  var funcs = ["전체", "도입·필러", "감정·묘사", "과거·경험", "비교·변화", "돌발·위기탈출", "주제 특화"];
+  var tabsEl = document.getElementById("func-tabs");
+  funcs.forEach(function(fn){{
+    var b = document.createElement("button");
+    b.className = "tab" + (fn === "전체" ? " active" : "");
+    b.textContent = fn;
+    b.onclick = function(){{
+      activeFunc = fn;
+      document.querySelectorAll(".tab").forEach(function(t){{ t.classList.remove("active"); }});
+      b.classList.add("active");
+      renderCards();
+    }};
+    tabsEl.appendChild(b);
+  }});
+
+  function filtered(){{
+    var q = (document.getElementById("q-search").value || "").trim().toLowerCase();
+    return allItems.filter(function(it){{
+      if(activeFunc !== "전체" && it.func !== activeFunc) return false;
+      if(weakOnly && mastery[it.id] === "ok") return false;
+      if(q && !(it.good + " " + it.bad + " " + it.note + " " + it.topic).toLowerCase().includes(q)) return false;
+      return true;
+    }});
+  }}
+
+  window.setMastery = function(id, lv){{
+    mastery[id] = lv;
+    try {{ localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); }} catch(e) {{}}
+    renderCards();
+  }};
+
+  window.toggleWeakOnly = function(){{
+    weakOnly = !weakOnly;
+    var btn = document.getElementById("btn-weak");
+    btn.classList.toggle("danger", weakOnly);
+    btn.textContent = weakOnly ? "🔴 취약 표현 필터 ON" : "🔴 모름·🟡 애매만 보기";
+    renderCards();
+  }};
+
+  window.speakOne = function(text, onEnd){{
+    if(!window.speechSynthesis){{ if(onEnd) onEnd(); return; }}
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/\\([^)]*\\)/g, "").trim());
+    u.lang = "en-US";
+    u.rate = parseFloat(document.getElementById("tts-rate").value || "0.95");
+    if(onEnd) u.onend = onEnd;
+    window.speechSynthesis.speak(u);
+  }};
+
+  window.transplantToMyStory = function(exprText, noteText){{
+    if(window.openQuickCapture){{
+      window.openQuickCapture("mystory", "강의 표현 이식: \\"" + exprText + "\\" (" + noteText + ") -> 내 관련 스토리에 자연스럽게 녹여줘");
+    }} else {{
+      location.href = "../opic-my-story/index.html";
+    }}
+  }};
+
+  function stepPlay(){{
+    var list = filtered();
+    if(!playing || !list.length){{ stopPlaylist(); return; }}
+    if(playIdx >= list.length) playIdx = 0;
+    var item = list[playIdx];
+    document.querySelectorAll(".card").forEach(function(c){{ c.classList.remove("playing"); }});
+    var cardEl = document.getElementById("card-" + item.id);
+    if(cardEl){{ cardEl.classList.add("playing"); cardEl.scrollIntoView({{behavior:"smooth", block:"center"}}); }}
+    document.getElementById("now-playing").textContent = "🎧 [" + (playIdx+1) + "/" + list.length + "] " + item.good;
+    window.speakOne(item.good, function(){{
+      if(!playing) return;
+      document.getElementById("now-playing").textContent = "🗣️ 따라 말해보세요 (3초 에코 갭)...";
+      playTimer = setTimeout(function(){{
+        if(!playing) return;
+        playIdx++;
+        stepPlay();
+      }}, 3000);
+    }});
+  }}
+
+  function stopPlaylist(){{
+    playing = false;
+    clearTimeout(playTimer);
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    document.getElementById("btn-play-all").textContent = "▶ 현재 필터 연속 에코 쉐도잉";
+    document.getElementById("now-playing").textContent = "연속 재생 정지됨";
+    document.querySelectorAll(".card").forEach(function(c){{ c.classList.remove("playing"); }});
+  }}
+
+  window.togglePlaylist = function(){{
+    if(playing){{ stopPlaylist(); return; }}
+    playing = true;
+    playIdx = 0;
+    document.getElementById("btn-play-all").textContent = "⏹ 연속 쉐도잉 정지";
+    stepPlay();
+  }};
+
+  function esc(s){{ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }}
+
+  window.renderCards = function(){{
+    var list = filtered();
+    document.getElementById("count-badge").textContent = "표시 중: " + list.length + " / " + allItems.length + "개";
+    var grid = document.getElementById("expr-grid");
+    grid.innerHTML = list.map(function(it){{
+      var st = mastery[it.id] || "";
+      return '<article class="card" id="card-' + it.id + '">' +
+        '<div>' +
+          '<div class="c-top"><span class="pill">' + esc(it.func) + '</span><a href="' + esc(it.lesson_href) + '" style="color:var(--muted);">' + esc(it.topic) + ' ↗</a></div>' +
+          '<div class="good" style="margin-top:8px;">' + esc(it.good) + '</div>' +
+          (it.bad ? '<div class="bad">' + esc(it.bad) + '</div>' : '') +
+          '<div class="note" style="margin-top:6px;">' + esc(it.note) + '</div>' +
+        '</div>' +
+        '<div class="c-foot">' +
+          '<div style="display:flex;gap:4px;">' +
+            '<button class="m-btn" onclick="speakOne(' + JSON.stringify(it.good) + ')">🔊</button>' +
+            '<button class="m-btn ' + (st==="hard"?"on-hard":"") + '" onclick="setMastery(\\'' + it.id + '\\',\\'hard\\')">🔴</button>' +
+            '<button class="m-btn ' + (st==="mid"?"on-mid":"") + '" onclick="setMastery(\\'' + it.id + '\\',\\'mid\\')">🟡</button>' +
+            '<button class="m-btn ' + (st==="ok"?"on-ok":"") + '" onclick="setMastery(\\'' + it.id + '\\',\\'ok\\')">🟢</button>' +
+          '</div>' +
+          '<button class="m-btn" style="color:var(--accent);font-weight:700;" onclick="transplantToMyStory(' + JSON.stringify(it.good) + ',' + JSON.stringify(it.note) + ')">✨ 내 스토리에 이식</button>' +
+        '</div>' +
+      '</article>';
+    }}).join("");
+  }};
+
+  renderCards();
+}})();
+</script>
+</body>
+</html>
+"""
+    (OPIC_ROOT / "overall.html").write_text(overall_html, encoding="utf-8")
+    return payload
+
+
 def slugify_ascii(text: str, fallback: str = "opic-lesson") -> str:
     s = re.sub(r"[^a-zA-Z0-9\s-]", " ", text or "").strip().lower()
     s = re.sub(r"[\s_-]+", "-", s).strip("-")
@@ -500,6 +913,8 @@ def render_lesson_html(data: Dict[str, Any], folder_name: str) -> str:
 var LESSON_DATA = {data_json};
 OpicTrainer.init(LESSON_DATA, "{html.escape(folder_name)}");
 </script>
+<link rel="stylesheet" href="../../../assets/pwa_shell.css">
+<script src="../../../assets/pwa_shell.js"></script>
 </body>
 </html>
 """
@@ -589,7 +1004,10 @@ def render_opic_hub_html(catalog: Dict[str, Any]) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPIc Study Hub — KIHOKIL Report Hub</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#2e5bff">
+<link rel="stylesheet" href="../../assets/pwa_shell.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -600,7 +1018,7 @@ def render_opic_hub_html(catalog: Dict[str, Any]) -> str:
     --font:'Host Grotesk','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   }}
   * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }}
+  body {{ margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; padding-bottom:84px; }}
   a {{ color:var(--accent); text-decoration:none; }}
   .wrap {{ max-width:1120px; margin:0 auto; padding:24px 20px 72px; }}
   .nav {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:32px; font-size:13.5px; }}
@@ -657,8 +1075,9 @@ def render_opic_hub_html(catalog: Dict[str, Any]) -> str:
       <h1>OPIc 강의 &amp; 강화 쉐도잉 허브</h1>
       <p>유튜브 OPIc 강의를 모바일 GitHub Issue에 링크만 올려 자동 정리하고, <strong>원어민 TTS · 에코 반복 · 마이크 녹음 A/B 비교 · AI 실시간 발음 채점(STT) · Blur 암기 모드</strong>로 바로 쉐도잉할 수 있는 개인 학습실입니다.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn-pill primary" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 YouTube 강의 자동 생성 (IssueOps)</a>
-        <a class="btn-pill" href="../../index.html">📚 Report Hub 홈</a>
+        <a class="btn-pill primary" href="overall.html">📚 전체 강의 Overall 표현 연습실</a>
+        <a class="btn-pill" href="../opic-my-story/index.html" style="border-color:#2e5bff;color:#2e5bff;font-weight:700;">📖 나의 OPIc 스토리북 (IH➔AL)</a>
+        <a class="btn-pill" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 YouTube 강의 추가</a>
       </div>
     </div>
     <div class="stats">
@@ -697,6 +1116,7 @@ function filterLessons(q) {{
   }});
 }}
 </script>
+<script src="../../assets/pwa_shell.js"></script>
 </body>
 </html>
 """
@@ -820,6 +1240,7 @@ def register_and_render_lesson(data: Dict[str, Any], folder_name: Optional[str] 
     save_catalog(catalog)
 
     (OPIC_ROOT / "index.html").write_text(render_opic_hub_html(catalog), encoding="utf-8")
+    rebuild_overall_expressions_page(catalog)
     total_combos = sum(l.get("combo_count", 0) for l in lessons)
     sync_root_index_opic_count(len(lessons), total_combos)
 
@@ -845,6 +1266,8 @@ def rebuild_all_from_disk(mywiki_root: Optional[Path] = None):
         dp = LESSONS_ROOT / f / "data.json"
         if dp.exists():
             data = json.loads(dp.read_text(encoding="utf-8"))
+            data = run_grammar_qa_gate(data, use_gemini=False)
+            dp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             (LESSONS_ROOT / f / "index.html").write_text(render_lesson_html(data, f), encoding="utf-8")
             (LESSONS_ROOT / f / "notes.md").write_text(render_lesson_markdown(data), encoding="utf-8")
             item["combo_count"] = len(data.get("combos", []))
@@ -855,9 +1278,10 @@ def rebuild_all_from_disk(mywiki_root: Optional[Path] = None):
     catalog["lessons"] = updated_lessons
     save_catalog(catalog)
     (OPIC_ROOT / "index.html").write_text(render_opic_hub_html(catalog), encoding="utf-8")
+    overall = rebuild_overall_expressions_page(catalog)
     total_combos = sum(l.get("combo_count", 0) for l in updated_lessons)
     sync_root_index_opic_count(len(updated_lessons), total_combos)
-    print(f"[OK] Rebuilt {len(updated_lessons)} OPIc lessons and hub index.")
+    print(f"[OK] Rebuilt {len(updated_lessons)} OPIc lessons, hub index, and Overall Bank ({overall['total_expressions']} expressions).")
 
 
 def main():
@@ -867,6 +1291,7 @@ def main():
     parser.add_argument("--body", type=str, default="", help="GitHub Issue body")
     parser.add_argument("--actor", type=str, default="", help="GitHub event actor")
     parser.add_argument("--rebuild", action="store_true", help="Re-render all existing lessons from data.json")
+    parser.add_argument("--force", action="store_true", help="Force re-generation even if YouTube video_id already exists")
     parser.add_argument("--mywiki-root", type=str, default="", help="Optional path to MyWiki repo to mirror Obsidian markdown note")
     parser.add_argument("--sync-folder", type=str, default="", help="Export an existing lesson folder to --mywiki-root without calling Gemini")
     parser.add_argument("--output-json", type=str, default="", help="Optional path to write result JSON for Actions comment")
@@ -904,12 +1329,32 @@ def main():
     if not yt_id:
         raise ValueError("No valid YouTube URL found in issue body or --url argument.")
 
+    force_regen = args.force or bool(re.search(r"\[(강제재생성|force)\]", combined, flags=re.IGNORECASE))
+    dup = find_duplicate_video_id(yt_id)
+    if dup and not force_regen:
+        existing_url = f"https://kihokil.github.io/Report/study/opic/lessons/{dup['folder']}/"
+        dup_result = {
+            "duplicate": True,
+            "folder": dup["folder"],
+            "youtube_id": yt_id,
+            "title": dup.get("title", ""),
+            "pages_url": existing_url,
+            "hub_url": "https://kihokil.github.io/Report/study/opic/",
+            "mywiki_path": "",
+        }
+        print(f"[DUPLICATE] Video ID={yt_id} already exists: {dup.get('title')} -> {existing_url}", flush=True)
+        if args.output_json:
+            Path(args.output_json).write_text(json.dumps(dup_result, ensure_ascii=False, indent=2), encoding="utf-8")
+        return
+
     print(f"[OPIc Agent] Processing YouTube video ID={yt_id} ({yt_url})", flush=True)
     meta = fetch_youtube_metadata_and_transcript(yt_url, yt_id)
     user_note = re.sub(r"<!--.*?-->", "", args.body or "", flags=re.DOTALL).strip()
     data = synthesize_opic_lesson_data(meta, user_note=user_note)
+    data = run_grammar_qa_gate(data, use_gemini=True)
     result = register_and_render_lesson(data, mywiki_root=mywiki_p)
-    print(f"[OK] Generated OPIc Lesson: {result['title']} -> {result['pages_url']}", flush=True)
+    result["grammar_audit"] = data.get("grammar_audit", [])
+    print(f"[OK] Generated OPIc Lesson: {result['title']} -> {result['pages_url']} (Grammar fixes: {len(result['grammar_audit'])})", flush=True)
 
     if args.output_json:
         Path(args.output_json).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

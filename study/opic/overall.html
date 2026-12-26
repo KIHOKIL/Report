@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPIc Overall 표현 은행 &amp; 핸즈프리 연습실 — KIHOKIL Lab</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#2e5bff">
+<link rel="stylesheet" href="../../assets/pwa_shell.css">
+<style>
+  :root { --bg:#ffffff; --surface:#f7f6f6; --surface-2:#f4f6ff; --border:#e0e0df; --text:#201f20; --text-2:#494949; --muted:#606060; --accent:#2e5bff; --emerald:#047857; --amber:#b45309; --rose:#be123c; --font:'Pretendard','Segoe UI',system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; padding-bottom:84px; }
+  a { color:var(--accent); text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:22px 18px 40px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:22px; font-size:13.5px; }
+  .hero { background:var(--surface); border:1px solid var(--border); border-left:5px solid var(--accent); border-radius:12px; padding:22px; margin-bottom:20px; }
+  .kicker { font-size:11.5px; font-weight:700; color:var(--accent); letter-spacing:0.06em; margin-bottom:6px; }
+  h1 { margin:0 0 8px; font-size:clamp(22px,3.2vw,30px); }
+  .lead { margin:0 0 14px; color:var(--text-2); font-size:14px; }
+  .player-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:18px; }
+  .btn { border:1px solid var(--border); background:#fff; color:var(--text); border-radius:9999px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.danger { background:#fee2e2; color:var(--rose); border-color:#fecaca; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { border:1px solid var(--border); background:#fff; color:var(--muted); border-radius:9999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .search { padding:9px 14px; border:1px solid var(--border); border-radius:9999px; font-size:13.5px; min-width:240px; flex:1; max-width:380px; font-family:inherit; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; transition:border-color 0.15s; }
+  .card.playing { border:2px solid var(--accent); background:#f4f6ff; }
+  .c-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11.5px; }
+  .pill { background:var(--surface-2); color:var(--accent); padding:2px 9px; border-radius:9999px; font-weight:700; }
+  .good { font-size:16px; font-weight:700; color:#0f172a; line-height:1.4; }
+  .bad { font-size:12.5px; color:var(--rose); text-decoration:line-through; opacity:0.85; }
+  .note { font-size:13px; color:var(--text-2); }
+  .c-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-top:1px solid var(--border); padding-top:10px; }
+  .m-btn { border:1px solid var(--border); background:#fff; border-radius:6px; padding:4px 8px; font-size:12px; cursor:pointer; font-family:inherit; }
+  .m-btn.on-hard { background:#fee2e2; border-color:#fca5a5; font-weight:700; }
+  .m-btn.on-mid { background:#fef3c7; border-color:#fcd34d; font-weight:700; }
+  .m-btn.on-ok { background:#dcfce7; border-color:#86efac; font-weight:700; }
+  #now-playing { font-size:13px; font-weight:700; color:#1e3a8a; margin-left:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="index.html" style="font-weight:700;color:#0f172a;">← OPIc 강의 허브</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="../opic-my-story/index.html" style="font-weight:700;">📖 나의 OPIc 스토리북 →</a>
+      <a href="../../index.html">🏠 메인 허브</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="kicker">OVERALL AL EXPRESSION BANK · AUTO-AGGREGATED FROM 7 LECTURES</div>
+    <h1>📚 전 강의 통합 AL 표현 은행 &amp; Overall 연습실</h1>
+    <p class="lead">YouTube 강의가 추가될 때마다 모든 AL 표현이 자동 집계·중복 제거됩니다. <strong>6대 실전 기능별 필터</strong>와 <strong>🔴 모름/🟡 애매 취약 표현 집중 핸즈프리 에코 쉐도잉</strong>으로 비선택 주제 강의의 만능 표현까지 내 것으로 만드세요.</p>
+  </section>
+
+  <div class="player-bar">
+    <button class="btn primary" id="btn-play-all" onclick="togglePlaylist()">▶ 현재 필터 연속 에코 쉐도잉</button>
+    <button class="btn" onclick="toggleWeakOnly()" id="btn-weak">🔴 모름·🟡 애매만 보기</button>
+    <label style="font-size:12.5px;font-weight:600;">속도:
+      <select id="tts-rate" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+        <option value="0.85">0.85x</option><option value="0.95" selected>0.95x</option><option value="1.05">1.05x</option>
+      </select>
+    </label>
+    <span id="now-playing">총 80개 표현 준비됨</span>
+  </div>
+
+  <div class="tabs" id="func-tabs"></div>
+
+  <div class="toolbar">
+    <input class="search" id="q-search" type="search" placeholder="표현, 뜻, 주제 검색 (예: ended up, 감정, 커피)..." oninput="renderCards()">
+    <span id="count-badge" style="font-size:13px;color:var(--muted);font-weight:600;"></span>
+  </div>
+
+  <div class="grid" id="expr-grid"></div>
+</div>
+
+<script src="overall_data.js"></script>
+<script src="../../assets/pwa_shell.js"></script>
+<script>
+(function(){
+  var STORE_KEY = "opic_overall_mastery_v1";
+  var allItems = (window.OPIC_OVERALL_DATA && window.OPIC_OVERALL_DATA.expressions) || [];
+  var mastery = {};
+  try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) {}
+  var activeFunc = "전체";
+  var weakOnly = false;
+  var playing = false;
+  var playIdx = 0;
+  var playTimer = null;
+
+  var funcs = ["전체", "도입·필러", "감정·묘사", "과거·경험", "비교·변화", "돌발·위기탈출", "주제 특화"];
+  var tabsEl = document.getElementById("func-tabs");
+  funcs.forEach(function(fn){
+    var b = document.createElement("button");
+    b.className = "tab" + (fn === "전체" ? " active" : "");
+    b.textContent = fn;
+    b.onclick = function(){
+      activeFunc = fn;
+      document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+      b.classList.add("active");
+      renderCards();
+    };
+    tabsEl.appendChild(b);
+  });
+
+  function filtered(){
+    var q = (document.getElementById("q-search").value || "").trim().toLowerCase();
+    return allItems.filter(function(it){
+      if(activeFunc !== "전체" && it.func !== activeFunc) return false;
+      if(weakOnly && mastery[it.id] === "ok") return false;
+      if(q && !(it.good + " " + it.bad + " " + it.note + " " + it.topic).toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  window.setMastery = function(id, lv){
+    mastery[id] = lv;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch(e) {}
+    renderCards();
+  };
+
+  window.toggleWeakOnly = function(){
+    weakOnly = !weakOnly;
+    var btn = document.getElementById("btn-weak");
+    btn.classList.toggle("danger", weakOnly);
+    btn.textContent = weakOnly ? "🔴 취약 표현 필터 ON" : "🔴 모름·🟡 애매만 보기";
+    renderCards();
+  };
+
+  window.speakOne = function(text, onEnd){
+    if(!window.speechSynthesis){ if(onEnd) onEnd(); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/\([^)]*\)/g, "").trim());
+    u.lang = "en-US";
+    u.rate = parseFloat(document.getElementById("tts-rate").value || "0.95");
+    if(onEnd) u.onend = onEnd;
+    window.speechSynthesis.speak(u);
+  };
+
+  window.transplantToMyStory = function(exprText, noteText){
+    if(window.openQuickCapture){
+      window.openQuickCapture("mystory", "강의 표현 이식: \"" + exprText + "\" (" + noteText + ") -> 내 관련 스토리에 자연스럽게 녹여줘");
+    } else {
+      location.href = "../opic-my-story/index.html";
+    }
+  };
+
+  function stepPlay(){
+    var list = filtered();
+    if(!playing || !list.length){ stopPlaylist(); return; }
+    if(playIdx >= list.length) playIdx = 0;
+    var item = list[playIdx];
+    document.querySelectorAll(".card").forEach(function(c){ c.classList.remove("playing"); });
+    var cardEl = document.getElementById("card-" + item.id);
+    if(cardEl){ cardEl.classList.add("playing"); cardEl.scrollIntoView({behavior:"smooth", block:"center"}); }
+    document.getElementById("now-playing").textContent = "🎧 [" + (playIdx+1) + "/" + list.length + "] " + item.good;
+    window.speakOne(item.good, function(){
+      if(!playing) return;
+      document.getElementById("now-playing").textContent = "🗣️ 따라 말해보세요 (3초 에코 갭)...";
+      playTimer = setTimeout(function(){
+        if(!playing) return;
+        playIdx++;
+        stepPlay();
+      }, 3000);
+    });
+  }
+
+  function stopPlaylist(){
+    playing = false;
+    clearTimeout(playTimer);
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    document.getElementById("btn-play-all").textContent = "▶ 현재 필터 연속 에코 쉐도잉";
+    document.getElementById("now-playing").textContent = "연속 재생 정지됨";
+    document.querySelectorAll(".card").forEach(function(c){ c.classList.remove("playing"); });
+  }
+
+  window.togglePlaylist = function(){
+    if(playing){ stopPlaylist(); return; }
+    playing = true;
+    playIdx = 0;
+    document.getElementById("btn-play-all").textContent = "⏹ 연속 쉐도잉 정지";
+    stepPlay();
+  };
+
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  window.renderCards = function(){
+    var list = filtered();
+    document.getElementById("count-badge").textContent = "표시 중: " + list.length + " / " + allItems.length + "개";
+    var grid = document.getElementById("expr-grid");
+    grid.innerHTML = list.map(function(it){
+      var st = mastery[it.id] || "";
+      return '<article class="card" id="card-' + it.id + '">' +
+        '<div>' +
+          '<div class="c-top"><span class="pill">' + esc(it.func) + '</span><a href="' + esc(it.lesson_href) + '" style="color:var(--muted);">' + esc(it.topic) + ' ↗</a></div>' +
+          '<div class="good" style="margin-top:8px;">' + esc(it.good) + '</div>' +
+          (it.bad ? '<div class="bad">' + esc(it.bad) + '</div>' : '') +
+          '<div class="note" style="margin-top:6px;">' + esc(it.note) + '</div>' +
+        '</div>' +
+        '<div class="c-foot">' +
+          '<div style="display:flex;gap:4px;">' +
+            '<button class="m-btn" onclick="speakOne(' + JSON.stringify(it.good) + ')">🔊</button>' +
+            '<button class="m-btn ' + (st==="hard"?"on-hard":"") + '" onclick="setMastery(\'' + it.id + '\',\'hard\')">🔴</button>' +
+            '<button class="m-btn ' + (st==="mid"?"on-mid":"") + '" onclick="setMastery(\'' + it.id + '\',\'mid\')">🟡</button>' +
+            '<button class="m-btn ' + (st==="ok"?"on-ok":"") + '" onclick="setMastery(\'' + it.id + '\',\'ok\')">🟢</button>' +
+          '</div>' +
+          '<button class="m-btn" style="color:var(--accent);font-weight:700;" onclick="transplantToMyStory(' + JSON.stringify(it.good) + ',' + JSON.stringify(it.note) + ')">✨ 내 스토리에 이식</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  };
+
+  renderCards();
+})();
+</script>
+</body>
+</html>
