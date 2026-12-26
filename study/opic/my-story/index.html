@@ -353,7 +353,7 @@
     var qObj = currentQ();
     if(!qObj) return;
 
-    document.getElementById("st-ver").textContent = qObj.version + " · " + currentTheme.bucket_label;
+    document.getElementById("st-ver").textContent = (currentTheme.source_priority ? currentTheme.source_priority + " · " : "") + qObj.version + " · " + currentTheme.bucket_label;
     document.getElementById("st-title").textContent = currentTheme.topic;
     document.getElementById("st-outline").textContent = "💡 테마 뼈대: " + currentTheme.korean_outline;
 
