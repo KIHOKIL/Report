@@ -20,10 +20,29 @@
   else if (path.indexOf("/tech-research/") !== -1) base = "../";
   else base = "";
 
-  // Register Service Worker on HTTPS/localhost
+  // Register Service Worker on HTTPS/localhost (bypass SW script HTTP cache so updates apply immediately)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register(base + "sw.js").catch(function () {});
+    navigator.serviceWorker.register(base + "sw.js", { updateViaCache: "none" })
+      .then(function (reg) { try { reg.update(); } catch (e) {} })
+      .catch(function () {});
   }
+
+  window.forceRefreshApp = function () {
+    var tasks = [];
+    if ("caches" in window) {
+      tasks.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+    }
+    if ("serviceWorker" in navigator) {
+      tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.update(); }));
+      }));
+    }
+    Promise.all(tasks).finally(function () {
+      var u = new URL(window.location.href);
+      u.searchParams.set("v", String(Date.now()));
+      window.location.replace(u.toString());
+    });
+  };
 
   // Inject Bottom 5-Tab Navigation Bar
   var isHome = path.endsWith("/Report/") || path.endsWith("/Report/index.html") || path === "/" || path.endsWith("/index.html") && base === "";
@@ -47,7 +66,7 @@
   modal.id = "qc-modal";
   modal.innerHTML =
     '<div class="qc-sheet">' +
-      '<div class="qc-head"><h3>⚡ 1초 빠른 등록 (웹에서 바로 Issue 발행)</h3><button type="button" class="qc-close" onclick="closeQuickCapture()">✕</button></div>' +
+      '<div class="qc-head"><h3>⚡ 1초 빠른 등록 (웹에서 바로 Issue 발행)</h3><div style="display:flex;gap:6px;"><button type="button" class="qc-close" style="background:#eff6ff;color:#1d4ed8;" onclick="forceRefreshApp()">🔄 앱 최신화</button><button type="button" class="qc-close" onclick="closeQuickCapture()">✕</button></div></div>' +
       '<div class="qc-tabs">' +
         '<button type="button" class="qc-tab active" data-qtab="opic" onclick="switchQcTab(\'opic\')">🎙️ OPIc 강의</button>' +
         '<button type="button" class="qc-tab" data-qtab="mystory" onclick="switchQcTab(\'mystory\')">📖 내 스토리</button>' +

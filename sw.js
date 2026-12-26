@@ -1,43 +1,25 @@
-const CACHE_NAME = "kihokil-lab-v2";
-const CORE_ASSETS = [
-  "/Report/",
-  "/Report/index.html",
-  "/Report/manifest.json",
-  "/Report/assets/pwa_shell.css",
-  "/Report/assets/pwa_shell.js",
-  "/Report/study/opic/index.html",
-  "/Report/study/opic/overall.html",
-  "/Report/study/opic/my-story/index.html"
-];
+const CACHE_NAME = "kihokil-lab-v3";
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
-  );
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+      Promise.all(keys.map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Network-first so GitHub Pages updates always show immediately, with cache fallback offline
+// Always fetch fresh from network (bypassing 10-min GitHub Pages HTTP cache) for same-origin pages/scripts.
+// Never intercept cross-origin requests and never return undefined (prevents blank screen on mobile PWA).
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(event.request))
+    fetch(event.request, { cache: "no-store" }).catch(() => fetch(event.request))
   );
 });

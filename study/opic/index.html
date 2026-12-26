@@ -63,7 +63,8 @@
 <div class="wrap">
   <nav class="nav">
     <a class="brand" href="../../index.html"><span class="dot"></span> Report Hub / Study / OPIc</a>
-    <div style="display:flex;gap:14px;align-items:center;">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="btn-pill" style="padding:5px 12px;font-size:12.5px;cursor:pointer;" onclick="if(window.forceRefreshApp) forceRefreshApp(); else location.reload(true);">🔄 최신화</button>
       <a href="../../index.html">← 메인 허브</a>
       <a href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank" style="font-weight:600;">+ 모바일 YouTube 추가 ↗</a>
     </div>
@@ -284,6 +285,6 @@ function filterLessons(q) {
   });
 }
 </script>
-<script src="../../assets/pwa_shell.js"></script>
+<script src="../../assets/pwa_shell.js?v=20261227-108"></script>
 </body>
 </html>
