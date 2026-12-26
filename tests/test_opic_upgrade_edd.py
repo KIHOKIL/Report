@@ -128,10 +128,44 @@ def test_gate5_pwa_and_non_interference():
     print("✅ PASS | Gate 5: PWA Manifest/Icons/SW & Cross-Workflow Non-Interference")
 
 
+def test_gate6_al_variant_generation():
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        sj = tmp / "stories.json"
+        sjs = tmp / "stories_data.js"
+        shutil.copy(REPO_ROOT / "study" / "opic" / "my-story" / "stories.json", sj)
+        before = json.loads(sj.read_text(encoding="utf-8"))
+        movie_before = next(s for s in before["stories"] if s["id"] == "survey-movie")
+        orig_chunks_len = len(movie_before["al_chunks"])
+
+        res = ms.apply_mystory_update(
+            raw_title="[MyStory] [AL생성] 영화 트렌드 AL 답변",
+            body="mode: generate-al\n대상 스토리: survey-movie\n유형: Q14~15: 사회 트렌드·이슈 의견 AL\n개인 힌트: Kiho Kil과 Samsung 동료들이 a unbelievable OTT 트렌드 얘기",
+            actor="KIHOKIL",
+            api_key="",
+            stories_json=sj,
+            stories_js=sjs,
+            mywiki_root=tmp,
+        )
+        assert res["story_id"] == "survey-movie"
+        assert res["version"] == "v1.2 AL"
+        after = json.loads(sj.read_text(encoding="utf-8"))
+        movie_after = next(s for s in after["stories"] if s["id"] == "survey-movie")
+        assert len(movie_after["al_chunks"]) == orig_chunks_len, "Base al_chunks should not be overwritten!"
+        assert len(movie_after.get("al_variants", [])) == 1, "Expected 1 generated AL variant!"
+        var_json = json.dumps(movie_after["al_variants"][0], ensure_ascii=False)
+        assert "Kiho Kil" not in var_json and "Samsung" not in var_json, "PII leak in generated AL variant!"
+        assert "a unbelievable" not in var_json, "Grammar error leaked into generated AL variant!"
+        md_txt = (tmp / "_sources" / "Study" / "Opic" / "My-Story" / "00_My_OPIc_Story_Bank_Seed.md").read_text(encoding="utf-8")
+        assert "추가 AL 답변 #1" in md_txt
+    print("✅ PASS | Gate 6: Theme-Based LLM AL Variant Generator (Preserves Base · Grammar QA · 0% PII · MyWiki Export)")
+
+
 if __name__ == "__main__":
     test_gate1_duplicate_video_blocking()
     test_gate2_grammar_qa()
     test_gate3_overall_expression_bank()
     test_gate4_mystory_evolution_and_pii_guard()
     test_gate5_pwa_and_non_interference()
-    print("\n🎉 ALL 5 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")
+    test_gate6_al_variant_generation()
+    print("\n🎉 ALL 6 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")

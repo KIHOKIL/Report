@@ -135,6 +135,80 @@ def synthesize_story_upgrade(story: Dict[str, Any], user_idea: str, api_key: str
     }
 
 
+def is_generate_al_mode(raw_title: str, body: str) -> bool:
+    blob = f"{raw_title}\n{body}".lower()
+    return any(k in blob for k in ["[al생성]", "mode: generate-al", "al 답변 추가", "al 변형", "generate-al"])
+
+
+def parse_al_angle(body: str) -> str:
+    m = re.search(r"(?:유형|angle)\s*:\s*(.+)", body or "", flags=re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    return "AL 심화 답변 (자연스러운 확장)"
+
+
+def synthesize_al_variant(story: Dict[str, Any], angle: str, user_hint: str, api_key: str = "") -> Dict[str, Any]:
+    """Generates an additional AL-level answer variant for the given theme & OPIc question angle."""
+    if api_key:
+        prompt = (
+            "You are a top OPIc AL Native American English speaking coach.\n"
+            "Using the user's existing personal story backbone (persona: Kai, Survey context) as inspiration, "
+            "generate ONE NEW, distinct AL-level speaking answer for the requested OPIc question angle.\n"
+            "Requirements:\n"
+            "- Sound genuinely spontaneous and natural (native fillers, discourse markers, smooth tense transitions, vivid emotions).\n"
+            "- 100% grammatically flawless American English (no Konglish, no article/preposition errors).\n"
+            "- Use [bracket] highlights for key AL expressions and / for natural speaking chunks (3~4 chunks, ~60-90 sec speaking length).\n"
+            "Return ONLY valid JSON: {\n"
+            '  "angle": "short Korean label of the OPIc angle",\n'
+            '  "question": "Realistic OPIc English question prompt for this angle",\n'
+            '  "chunks": [{"label": "단계명", "en": "English chunk with [AL phrase] /", "ko": "자연스러운 한국어 뜻"}],\n'
+            '  "key_expressions": ["phrase 1", "phrase 2", "phrase 3"]\n'
+            "}\n\n"
+            f"Existing Story Theme: {story.get('topic')}\n"
+            f"Existing Backbone: {story.get('korean_outline')} | {story.get('ih_script')}\n"
+            f"Requested Angle: {angle}\n"
+            f"User Personal Hint: {user_hint}\n"
+        )
+        for model in GEMINI_MODELS:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                resp = requests.post(
+                    url,
+                    json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.45, "responseMimeType": "application/json"}},
+                    timeout=40,
+                )
+                if resp.status_code == 200:
+                    raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    return json.loads(raw)
+            except Exception:
+                continue
+
+    # Deterministic offline fallback (for EDD tests or when GEMINI_API_KEY is absent)
+    hint_clean = re.sub(r"\s+", " ", (user_hint or "").strip())[:100]
+    return {
+        "angle": angle,
+        "question": f"Tell me more about {story.get('topic', 'this topic')} from a different perspective ({angle}).",
+        "chunks": [
+            {
+                "label": "AL 도입 · 자연스러운 리액션",
+                "en": "Oh, [that's actually a really interesting angle]! / Come to think of it, / I've noticed [quite a big shift] in how I experience this lately.",
+                "ko": "아, 그건 정말 흥미로운 관점이네요! 생각해 보니 최근에 제가 이걸 경험하는 방식에 꽤 큰 변화가 생겼더라고요.",
+            },
+            {
+                "label": "AL 전개 · 개인 디테일 확장",
+                "en": f"For instance, / [what really stands out to me] is {hint_clean or 'how much more relaxed I feel now'}. / Looking back, it used to be totally different, / so [the contrast is pretty striking].",
+                "ko": f"예를 들어 가장 눈에 띄는 건 '{hint_clean or '지금 훨씬 더 여유로워졌다는 점'}'이에요. 돌이켜보면 예전엔 완전히 달랐어서 대비가 꽤 뚜렷하죠.",
+            },
+            {
+                "label": "AL 마무리 · 감정 정리",
+                "en": "All in all, / I'd say it's [definitely a change for the better], / and I'm really glad I [kept up with it].",
+                "ko": "전반적으로 분명히 더 좋은 방향의 변화라고 생각하고, 계속 이어온 게 정말 다행이에요.",
+            },
+        ],
+        "key_expressions": ["that's actually a really interesting angle", "the contrast is pretty striking", "a change for the better"],
+    }
+
+
 def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
     dest_dir = mywiki_root / "_sources" / "Study" / "Opic" / "My-Story"
     dest_dir.mkdir(parents=True, exist_ok=True)
@@ -177,6 +251,14 @@ def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
         for idx, ch in enumerate(st.get("al_chunks", []), 1):
             lines.append(f"{idx}. **[{ch['label']}]** {ch['en']}  ")
             lines.append(f"   - *{ch['ko']}*")
+        for v_idx, var in enumerate(st.get("al_variants") or [], 1):
+            lines.append("")
+            lines.append(f"### ✨ 추가 AL 답변 #{v_idx}: {var.get('angle', 'AL 심화')} (`{var.get('created', today)}`)")
+            if var.get("question"):
+                lines.append(f"> **Q:** {var['question']}")
+            for idx, ch in enumerate(var.get("chunks", []), 1):
+                lines.append(f"{idx}. **[{ch['label']}]** {ch['en']}  ")
+                lines.append(f"   - *{ch['ko']}*")
         lines.append("")
     dest_file.write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
     return dest_file.relative_to(mywiki_root).as_posix()
@@ -198,34 +280,65 @@ def apply_mystory_update(
     stories = payload.get("stories", [])
     combined = f"{raw_title}\n{body}".strip()
     target = match_target_story(stories, combined)
-
-    upgraded = synthesize_story_upgrade(target, body or raw_title, api_key=api_key)
-
-    # Grammar QA + Public Sanitization Gate
-    grammar_notes: List[str] = []
-    cleaned_chunks = []
-    for ch in upgraded.get("al_chunks", []):
-        en_clean = sanitize_public_text(ch.get("en", ""))
-        en_fixed, g_notes = yt_agent.sanitize_english_grammar(en_clean)
-        grammar_notes.extend(g_notes)
-        cleaned_chunks.append({
-            "label": ch.get("label", "확장"),
-            "en": en_fixed,
-            "ko": yt_agent.sanitize_english_grammar(sanitize_public_text(ch.get("ko", "")))[0],
-        })
-
     today = datetime.date.today().strftime("%Y-%m-%d")
     new_ver = bump_version(target.get("version", "v1.0 IH"))
-    target["version"] = new_ver
-    target["korean_outline"] = yt_agent.sanitize_english_grammar(sanitize_public_text(upgraded.get("korean_outline") or target["korean_outline"]))[0]
-    target["al_chunks"] = cleaned_chunks
-    target["key_expressions"] = [sanitize_public_text(x) for x in (upgraded.get("key_expressions") or target.get("key_expressions", []))]
-    target["grammar_audit"] = grammar_notes
-    target.setdefault("evolution_log", []).append({
-        "date": today,
-        "version": new_ver,
-        "note": yt_agent.sanitize_english_grammar(sanitize_public_text(upgraded.get("change_summary") or "단편 생각/표현 반영"))[0],
-    })
+    grammar_notes: List[str] = []
+
+    if is_generate_al_mode(raw_title, body):
+        angle = parse_al_angle(body)
+        gen = synthesize_al_variant(target, angle=angle, user_hint=body or raw_title, api_key=api_key)
+        cleaned_chunks = []
+        for ch in gen.get("chunks", []):
+            en_clean = sanitize_public_text(ch.get("en", ""))
+            en_fixed, g_notes = yt_agent.sanitize_english_grammar(en_clean)
+            grammar_notes.extend(g_notes)
+            cleaned_chunks.append({
+                "label": ch.get("label", "AL 단계"),
+                "en": en_fixed,
+                "ko": yt_agent.sanitize_english_grammar(sanitize_public_text(ch.get("ko", "")))[0],
+            })
+        variants = target.setdefault("al_variants", [])
+        var_id = f"var_{today.replace('-', '')}_{len(variants)+1}"
+        new_var = {
+            "id": var_id,
+            "angle": sanitize_public_text(gen.get("angle") or angle),
+            "created": today,
+            "question": yt_agent.sanitize_english_grammar(sanitize_public_text(gen.get("question", "")))[0],
+            "chunks": cleaned_chunks,
+            "key_expressions": [sanitize_public_text(x) for x in (gen.get("key_expressions") or [])],
+        }
+        variants.append(new_var)
+        target["version"] = new_ver
+        target.setdefault("evolution_log", []).append({
+            "date": today,
+            "version": new_ver,
+            "note": f"✨ AI AL 답변 추가 생성 ({new_var['angle']})",
+        })
+        change_summary = f"✨ AI AL 답변 추가 생성: {new_var['angle']}"
+    else:
+        upgraded = synthesize_story_upgrade(target, body or raw_title, api_key=api_key)
+        cleaned_chunks = []
+        for ch in upgraded.get("al_chunks", []):
+            en_clean = sanitize_public_text(ch.get("en", ""))
+            en_fixed, g_notes = yt_agent.sanitize_english_grammar(en_clean)
+            grammar_notes.extend(g_notes)
+            cleaned_chunks.append({
+                "label": ch.get("label", "확장"),
+                "en": en_fixed,
+                "ko": yt_agent.sanitize_english_grammar(sanitize_public_text(ch.get("ko", "")))[0],
+            })
+
+        target["version"] = new_ver
+        target["korean_outline"] = yt_agent.sanitize_english_grammar(sanitize_public_text(upgraded.get("korean_outline") or target["korean_outline"]))[0]
+        target["al_chunks"] = cleaned_chunks
+        target["key_expressions"] = [sanitize_public_text(x) for x in (upgraded.get("key_expressions") or target.get("key_expressions", []))]
+        target["grammar_audit"] = grammar_notes
+        change_summary = yt_agent.sanitize_english_grammar(sanitize_public_text(upgraded.get("change_summary") or "단편 생각/표현 반영"))[0]
+        target.setdefault("evolution_log", []).append({
+            "date": today,
+            "version": new_ver,
+            "note": change_summary,
+        })
 
     payload["updated"] = today
     stories_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -239,7 +352,7 @@ def apply_mystory_update(
         "story_id": target["id"],
         "topic": target["topic"],
         "version": new_ver,
-        "change_summary": target["evolution_log"][-1]["note"],
+        "change_summary": change_summary,
         "grammar_fixes": len(grammar_notes),
         "pages_url": "https://kihokil.github.io/Report/study/opic/my-story/",
         "mywiki_path": mywiki_rel,
