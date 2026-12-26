@@ -909,9 +909,454 @@
               "note": "오픽노잼 S024 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
             }
           ]
+        },
+        {
+          "qid": "survey-music-custom-4",
+          "qtype": "여러 유형 포함",
+          "question": "여러 질문 포함",
+          "ih_draft": "(외부 LLM / 직접 입력 Q&A)",
+          "slide_ref": "ChatGPT",
+          "yt_expressions_used": [
+            "ChatGPT"
+          ],
+          "version": "v1.0 Custom",
+          "al_chunks": [
+            {
+              "label": "Part 1",
+              "en": "35s 동안 처리함",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 2",
+              "en": "좋아. 이번에는 네가 공유했던 「오픽노잼.pptx」의 음악 관련 원본 내용을 중심으로 AL 수준으로 다시 구성할게.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 3",
+              "en": "단순히 클래식 음악을 좋아한다는 설명에 그치지 않고, 네 실제 경험이 답변 속에서 자연스럽게 드러나도록 만들자.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 4",
+              "en": "네 음악 스토리에서 특히 좋은 소재는 네 가지야.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 5",
+              "en": "* 친한 선배에게 받은 베토벤 피아노 소나타 CD를 계기로 클래식에 빠진 이야기",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 6",
+              "en": "* 베토벤을 가장 좋아하는 작곡가로 꼽는 이유",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 7",
+              "en": "* 사내 콘서트에서 바이올리니스트 아우구스틴 하델리히(Augustin Hadelich)의 연주를 본 경험",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 8",
+              "en": "* 거실 소파에서 위스키를 마시며 음악을 듣다가 아내가 시끄럽다고 하면 헤드폰으로 바꾸는 일상적인 에피소드",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 9",
+              "en": "이 네 가지를 중심으로 여러 질문에 재활용할 수 있는 답변을 만들겠어. 원본 PPT의 경험과 표현을 바탕으로 하고, AL 수준의 자연스러운 영어로 확장할게.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 10",
+              "en": "### 1\\. 음악 취향과 감상 습관",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 11",
+              "en": "Q1. What kind of music do you usually listen to, and why do you like it?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 12",
+              "en": "AL Model Answer",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 13",
+              "en": "### Q1. What kind of music do you usually listen to, and why do you like it?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 14",
+              "en": "Well, these days, I'm really into classical music. I enjoy it because it gives me a sense of peace and inspiration, especially after a long and stressful day at work.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 15",
+              "en": "You know, my job can be pretty demanding, so listening to classical music is one of my favorite ways to unwind. The melodies are beautiful, and depending on the piece, they can make me feel calm, emotional, or even energized.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 16",
+              "en": "I usually listen to classical music for an hour or two after work. On weekends, I sometimes leave it playing in the background for hours.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 17",
+              "en": "For me, classical music is more than just something to listen to. It's a great way to recharge and enjoy some quality time with myself.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 18",
+              "en": "### Q2. How did you become interested in classical music?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 19",
+              "en": "Actually, my interest in classical music started with a small but memorable experience.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 20",
+              "en": "A long time ago, I visited a senior colleague's house, and he gave me a CD as a gift. It was a Beethoven piano sonata. To be honest, I wasn't really into classical music at that time.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 21",
+              "en": "But when I played the CD, I was blown away by the sound of the piano. It was so clear, beautiful, and emotional that I couldn't stop listening to it.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 22",
+              "en": "That experience really opened my eyes to the world of classical music. Since then, I've gradually become more interested in different composers and performances.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 23",
+              "en": "Looking back, it's amazing how one simple gift completely changed my taste in music.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 24",
+              "en": "### Q3. Who is your favorite composer, and what do you like about his music?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 25",
+              "en": "My favorite composer is definitely Beethoven. I think his music is incredibly powerful and emotional.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 26",
+              "en": "What I like most about his music is that it can express so many different feelings. Some parts are gentle and peaceful, while others are dramatic and full of energy.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 27",
+              "en": "I especially enjoy his piano concertos and symphonies. And sometimes, I listen to different recordings of the same piece to compare how each pianist or orchestra interprets it.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 28",
+              "en": "I find that really fascinating because the same piece of music can sound completely different depending on the performer.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 29",
+              "en": "I also enjoy collecting classical music albums, so discovering a great new recording is always exciting for me.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 30",
+              "en": "### Q4. How often and where do you usually listen to music?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 31",
+              "en": "I listen to music pretty much every day, mostly at home in my living room.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 32",
+              "en": "On weekdays, I usually put on some classical music after work, especially when I've finished a big project or had a particularly stressful day. I just sit back on my sofa and let the music play.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 33",
+              "en": "Sometimes, I pour myself a glass of my favorite whiskey and enjoy a symphony. It's one of my favorite ways to relax.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 34",
+              "en": "There's just one little problem, though. My wife sometimes complains that I play the music too loudly, especially when I'm listening to a powerful orchestra. So, when that happens, I simply switch to my headphones.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 35",
+              "en": "On weekends, I have more free time, so I can enjoy music for much longer. It's become a special part of my daily routine.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 36",
+              "en": "### Q5. Tell me about the last concert or live performance you attended. What was it like?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 37",
+              "en": "One of the most memorable concerts I've attended was a special performance at my company's concert hall this spring.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 38",
+              "en": "We had the opportunity to see Augustin Hadelich, a world-renowned violinist. I was really excited because I don't get many chances to see such an outstanding musician perform live.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 39",
+              "en": "The performance was absolutely amazing. But something unexpected happened in the middle of the concert. One of the strings on his bow broke.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 40",
+              "en": "I thought he might have to stop, but he stayed completely calm and managed to continue the performance beautifully. I was really impressed by his professionalism and passion.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 41",
+              "en": "When the concert ended, the audience gave him a huge round of applause. You could really feel the excitement and energy in the room.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 42",
+              "en": "I even had a chance to take a picture with him afterward. It's still one of my favorite memories, and whenever I see that photo, I remember how incredible the performance was.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 43",
+              "en": "### Q6. Do you prefer listening to recorded music or going to live concerts?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 44",
+              "en": "Personally, I enjoy both, but if I had to choose, I'd say I prefer live concerts.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 45",
+              "en": "Of course, listening to recorded music at home is much more convenient. I can play my favorite pieces whenever I want, sit comfortably on my sofa, and enjoy the music at my own pace.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 46",
+              "en": "But live performances offer something that recordings simply can't capture. There's a special kind of energy in the concert hall. You can feel the atmosphere, watch the musicians perform right in front of you, and share that emotional experience with the audience.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 47",
+              "en": "I still remember the concert by Augustin Hadelich. The audience's applause and the energy in the room made the whole experience unforgettable.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 48",
+              "en": "So, although I listen to recorded music much more often, I think live concerts are something truly special.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 49",
+              "en": "### 2\\. 과거와 현재의 음악 감상 방식 비교",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 50",
+              "en": "Q7. How has the way people listen to music changed over the years?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 51",
+              "en": "Well, I think the biggest change is how easily we can access music these days.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 52",
+              "en": "In the past, people used to listen to music through cassette tapes, CDs, or MP3 players. If you wanted to listen to a particular album, you usually had to buy it first. So, it took more time and effort to build your own music collection.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 53",
+              "en": "But these days, things are completely different. Thanks to music streaming services, we can listen to almost any song we want with just a few taps on our smartphones.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 54",
+              "en": "Another interesting change is that streaming platforms recommend music based on our listening habits and preferences. Sometimes, I discover really good pieces that I wouldn't have found on my own.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 55",
+              "en": "Personally, I still enjoy collecting classical music albums because I like owning physical copies. But I also use digital services because they're so convenient.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 56",
+              "en": "Overall, technology has made listening to music much easier and more personalized.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 57",
+              "en": "### 3\\. 가정형·의견형 질문",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 58",
+              "en": "Q8. What do you think are the benefits of listening to music?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 59",
+              "en": "I think music has several benefits, both mentally and emotionally.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 60",
+              "en": "First of all, it helps people reduce stress and relax. For example, after a long day at work, I usually listen to classical music to clear my mind and forget about work for a while.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 61",
+              "en": "Another benefit is that music can inspire us and bring out different emotions. Sometimes, a beautiful piece of music can move me deeply, even without a single word.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 62",
+              "en": "I also think music can bring people together. When people attend a concert, they share the same experience and emotions, even if they don't know each other.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 63",
+              "en": "So, to me, music isn't just entertainment. It's something that makes our everyday lives richer and more meaningful.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 64",
+              "en": "Q9. If you could play a musical instrument, what would you choose and why?",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 65",
+              "en": "If I could learn to play an instrument, I'd definitely choose the piano.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 66",
+              "en": "The main reason is that I'm a big fan of Beethoven and his piano sonatas and concertos. Whenever I listen to a beautiful piano performance, I find myself wondering what it would feel like to play those pieces myself.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 67",
+              "en": "I know learning the piano takes a lot of time and practice, especially if you want to play classical music well. But I think it would be a very rewarding hobby.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 68",
+              "en": "I'd love to be able to sit down at a piano after work and play a piece of music to relax.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 69",
+              "en": "Who knows? Maybe I'll finally take piano lessons someday!",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 70",
+              "en": "### 4\\. AL을 위한 핵심 표현 10개",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 71",
+              "en": "이 표현들은 음악 외에도 여행, 운동, 영화, 일상생활 주제에 재활용할 수 있어.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 72",
+              "en": "| 표현 | 의미 | | ------------------------------------ | ---------------- | | I'm really into classical music. | 클래식 음악에 푹 빠져 있어. | | It gives me a sense of peace. | 마음에 평온함을 줘. | | I was blown away by the performance. | 그 연주에 완전히 감동했어. | | It opened my eyes to ~ | ~에 눈을 뜨게 해줬어. | | I couldn't stop listening to it. | 계속 듣지 않을 수 없었어. | | let the music play | 음악을 계속 틀어놓다 | | sit back and relax | 편하게 앉아 쉬다 | | stay completely calm | 침착함을 유지하다 | | a huge round of applause | 우레와 같은 박수 | | something truly special | 정말 특별한 것 |",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 73",
+              "en": "### 5\\. AL 답변을 만들 때 기억할 점",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 74",
+              "en": "네 음악 답변은 다음과 같은 하나의 스토리 구조로 연결하면 좋아.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 75",
+              "en": "* Background",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 76",
+              "en": "클래식 음악을 좋아하게 된 계기: 선배가 선물한 베토벤 CD",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 77",
+              "en": "* Personal Preference",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 78",
+              "en": "베토벤을 좋아하는 이유와 평소 음악 감상 습관",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 79",
+              "en": "* Personal Experience",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 80",
+              "en": "아우구스틴 하델리히의 사내 콘서트와 예상치 못한 상황",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 81",
+              "en": "* Emotion and Reflection",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 82",
+              "en": "음악이 주는 평온함, 감동, 영감",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 83",
+              "en": "내가 특히 추천하는 전략은 Q2와 Q5를 완벽하게 연습하는 거야. 두 답변에는 개인적인 경험과 구체적인 사건, 감정이 들어 있어서 여러 돌발 질문에도 응용하기 좋거든.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 84",
+              "en": "한 가지 더. AL은 답변을 길게 외운다고 받을 수 있는 등급이 아니야. 질문에 맞게 이야기를 선택하고, 자연스럽게 확장하며, 예상하지 못한 질문에도 대응하는 능력이 중요해.",
+              "ko": "(직접 입력 영어 답변)"
+            },
+            {
+              "label": "Part 85",
+              "en": "다음에는 이 음악 주제로 실제 OPIc처럼 질문을 하나씩 던지고, 네 답변을 AL 기준으로 교정하는 방식으로 연습하자.",
+              "ko": "(직접 입력 영어 답변)"
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-26",
+              "version": "v1.0 Custom",
+              "note": "직접 입력 Q&A 등록 (ChatGPT)"
+            }
+          ]
         }
       ],
-      "version": "v1.0 AL",
+      "version": "v1.1 AL",
       "ih_script": "I usually listen to classical music at home after work, which helps me relax. I like soothing piano pieces with calm melodies.",
       "al_chunks": [
         {
@@ -934,6 +1379,11 @@
           "date": "2026-12-26",
           "version": "v1.0 AL",
           "note": "오픽노잼 S005·S020·S022 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+        },
+        {
+          "date": "2026-12-26",
+          "version": "v1.1 AL",
+          "note": "💬 직접 입력 Q&A 추가: 여러 유형 포함 (ChatGPT)"
         }
       ]
     },
