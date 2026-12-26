@@ -68,7 +68,26 @@
   .chunk-label { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:5px; display:flex; justify-content:space-between; }
   .en-line { font-size:15.8px; color:#0f172a; line-height:1.65; margin-bottom:5px; }
   .ko-line { font-size:13.3px; color:var(--text-2); margin-bottom:9px; }
-  mark.al-mark { background:#dbeafe; color:#1e40af; padding:1px 5px; border-radius:4px; font-weight:700; }
+  mark.al-mark { background:#dbeafe; color:#1e40af; padding:1px 5px; border-radius:4px; font-weight:700; cursor:pointer; border-bottom:1px dashed #3b82f6; }
+  mark.al-mark:hover { background:#bfdbfe; }
+  .yt-chip { cursor:pointer; }
+  .yt-chip:hover { filter:brightness(0.95); }
+  #dict-modal { display:none; position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.58); backdrop-filter:blur(3px); align-items:flex-end; justify-content:center; padding:12px; }
+  @media (min-width:640px){ #dict-modal { align-items:center; } }
+  #dict-modal.open { display:flex; }
+  .dict-sheet { width:100%; max-width:560px; background:#fff; border-radius:16px; padding:18px 20px; box-shadow:0 20px 50px rgba(15,23,42,0.28); max-height:86vh; display:flex; flex-direction:column; gap:10px; }
+  .dict-head { display:flex; justify-content:space-between; align-items:center; }
+  .dict-search-row { display:flex; gap:7px; }
+  .dict-search-row input { flex:1; border:1px solid #cbd5e1; border-radius:9px; padding:9px 12px; font-family:inherit; font-size:14px; }
+  .dict-results { overflow-y:auto; max-height:52vh; display:flex; flex-direction:column; gap:8px; }
+  .dict-item { border:1px solid #e2e8f0; border-radius:10px; padding:11px 13px; background:#f8fafc; }
+  .dict-item-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
+  .dict-en { font-size:15px; font-weight:700; color:#1e3a8a; }
+  .dict-topic { font-size:11px; font-weight:700; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 7px; border-radius:999px; }
+  .dict-ko { font-size:13.5px; color:#0f172a; margin-bottom:3px; }
+  .dict-ex { font-size:12.3px; color:#475569; font-style:italic; }
+  .dict-ext { display:flex; gap:6px; flex-wrap:wrap; padding-top:8px; border-top:1px dashed #cbd5e1; font-size:12px; align-items:center; }
+  .dict-ext a { padding:4px 9px; border-radius:7px; background:#eef2ff; color:#1d4ed8; font-weight:700; }
   .blur-word { background:#e2e8f0; color:transparent; border-radius:4px; padding:0 4px; cursor:pointer; user-select:none; }
   .blur-word.revealed { background:#fef3c7; color:#0f172a; }
   .chunk-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
@@ -88,8 +107,9 @@
 <div class="wrap">
   <nav class="nav">
     <a href="../index.html" style="font-weight:700;color:#0f172a;">← OPIc 통합 허브</a>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../overall.html" style="font-weight:700;">📚 Overall 표현 (80+)</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" style="padding:5px 11px;font-size:12.5px;border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;font-weight:700;" onclick="openDictionary('')">📖 표현 사전 (170+)</button>
+      <a href="../overall.html" style="font-weight:700;">📚 Overall 표현 (90+)</a>
       <a href="../../../index.html">🏠 메인 허브</a>
     </div>
   </nav>
@@ -97,14 +117,14 @@
   <section class="hero">
     <div class="kicker" id="hero-kicker">MY OPIC STORY BANK · 11 THEMES · 36 EXPECTED QUESTIONS (IH ➔ 1차 AL BASELINE)</div>
     <h1>📖 나의 OPIc 스토리북 (질문별 1차 AL 답변 &amp; 지속 진화)</h1>
-    <p class="lead"><strong>① 오픽노잼 (1).pptx(134슬라이드) 내 IH 원본 초안</strong> + <strong>② 최근 OPIc 출제 경향 예상 질문</strong> + <strong>③ YouTube 7강 AL 표현(80개)</strong>을 결합해 만든 1차 AL Baseline입니다. 새 강의나 내 단편 생각을 추가하면 해당 질문의 1차 AL 답변이 직접 업데이트됩니다.</p>
+    <p class="lead"><strong>🥇 1순위: ChatGPT 개인화 AL 스크립트 + YouTube 90개 추천 표현</strong> · <strong>🥈 2순위: 오픽노잼 PPT(134슬라이드) Baseline</strong>으로 통합된 나만의 OPIc AL 스토리북입니다. 파란 하이라이트 표현이나 칩을 누르면 바로 <strong>📖 표현 사전</strong>이 열립니다.</p>
     <div class="survey-chips" id="survey-chips"></div>
   </section>
 
   <div class="mode-switch">
     <button class="mode-btn active" id="btn-mode-focus" onclick="switchMode('focus')">
       <strong>🎯 모드 1: 테마 · 질문별 집중 연습</strong>
-      <span>36개 예상 질문별 1차 AL 답변 · IH 원본 비교 · 6대 쉐도잉 · 업데이트</span>
+      <span id="mode1-sub">예상 질문별 AL 답변 · 전체 듣기/에코 · 6대 쉐도잉 · 표현 사전</span>
     </button>
     <button class="mode-btn" id="btn-mode-playlist" onclick="switchMode('playlist')">
       <strong>🎧 모드 2: 전체 연속 연습 (출퇴근용)</strong>
@@ -190,6 +210,7 @@
         <button class="btn primary" onclick="playCurrentQuestionContinuous()" id="btn-story-cont">▶ 전체 쭉 듣기</button>
         <button class="btn" style="border-color:#2563eb;color:#1d4ed8;" onclick="playCurrentQuestionEcho()" id="btn-story-echo">🔁 끊어 따라하기 (에코)</button>
         <button class="btn" onclick="cycleBlurMode()" id="btn-blur">👁️ 암기: 전체</button>
+        <button class="btn" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openDictionary('')">📖 사전</button>
         <label style="font-size:12.5px;font-weight:600;">속도:
           <select id="focus-rate" style="padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;">
             <option value="0.75">0.75x</option>
@@ -237,7 +258,24 @@
   </div>
 </div>
 
+<div id="dict-modal" onclick="if(event.target===this) closeDictionary()">
+  <div class="dict-sheet">
+    <div class="dict-head">
+      <strong style="font-size:16px;color:#0f172a;">📖 OPIc 영어 표현 · 단어 사전</strong>
+      <button type="button" class="btn" style="padding:4px 10px;" onclick="closeDictionary()">✕ 닫기</button>
+    </div>
+    <div class="dict-search-row">
+      <input type="search" id="dict-input" placeholder="영어 표현·단어 또는 한글 뜻 검색 (예: unwind, burnout, 긴장)..." oninput="renderDictionary(this.value)">
+      <button type="button" class="btn primary" onclick="lookupExternalApi()">🔍 영영조회</button>
+    </div>
+    <div id="dict-live-box" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:13px;"></div>
+    <div class="dict-results" id="dict-results"></div>
+    <div class="dict-ext" id="dict-ext-links"></div>
+  </div>
+</div>
+
 <script src="stories_data.js"></script>
+<script src="dictionary_data.js"></script>
 <script src="../../../assets/pwa_shell.js"></script>
 <script>
 (function(){
@@ -314,7 +352,10 @@
         return '<span class="blur-word" onclick="this.classList.toggle(\'revealed\')">' + esc(w) + '</span>';
       }).join(" ");
     }
-    return esc(raw).replace(/\[([^\]]+)\]/g, '<mark class="al-mark">$1</mark>');
+    return esc(raw).replace(/\[([^\]]+)\]/g, function(_, p){
+      var safe = p.replace(/'/g, "\\'");
+      return '<mark class="al-mark" title="클릭해서 뜻 찾기" onclick="openDictionary(\'' + safe + '\')">' + p + '</mark>';
+    });
   }
 
   function speak(text, rate, onEnd){
@@ -370,7 +411,8 @@
 
     var yc = document.getElementById("yt-chips");
     yc.innerHTML = (qObj.yt_expressions_used || []).map(function(expr){
-      return '<span class="yt-chip">✨ ' + esc(expr) + '</span>';
+      var cleanQ = expr.replace(/\s*\(YT\)\s*/ig, "").replace(/'/g, "\\'");
+      return '<span class="yt-chip" title="클릭해서 뜻 찾기" onclick="openDictionary(\'' + cleanQ + '\')">✨ ' + esc(expr) + '</span>';
     }).join("");
 
 
@@ -664,6 +706,84 @@
     document.getElementById("view-playlist").style.display = mode==="playlist"?"block":"none";
     document.getElementById("btn-mode-focus").classList.toggle("active", mode==="focus");
     document.getElementById("btn-mode-playlist").classList.toggle("active", mode==="playlist");
+  };
+
+  window.speakDictWord = function(txt){ speak(txt, 0.92); };
+
+  window.openDictionary = function(query){
+    var modal = document.getElementById("dict-modal");
+    var inp = document.getElementById("dict-input");
+    modal.classList.add("open");
+    inp.value = (query || "").trim();
+    document.getElementById("dict-live-box").style.display = "none";
+    renderDictionary(inp.value);
+    if(inp.value && inp.value.split(/\s+/).length === 1) lookupExternalApi();
+    setTimeout(function(){ inp.focus(); }, 60);
+  };
+
+  window.closeDictionary = function(){
+    document.getElementById("dict-modal").classList.remove("open");
+  };
+
+  window.renderDictionary = function(q){
+    var kw = (q || "").trim().toLowerCase();
+    var items = window.OPIC_DICTIONARY || [];
+    var filtered = !kw ? items.slice(0, 30) : items.filter(function(it){
+      return (it.en || "").toLowerCase().indexOf(kw) !== -1 ||
+             (it.ko || "").toLowerCase().indexOf(kw) !== -1 ||
+             (it.topic || "").toLowerCase().indexOf(kw) !== -1;
+    }).slice(0, 30);
+
+    var box = document.getElementById("dict-results");
+    if(!filtered.length){
+      box.innerHTML = '<div style="padding:14px;text-align:center;color:#64748b;font-size:13.5px;">내장 OPIc 사전(170개)에 일치하는 표현이 없습니다.<br>위 <strong>[🔍 영영조회]</strong> 버튼이나 아래 <strong>네이버/캠브리지 사전</strong>으로 바로 찾아보세요!</div>';
+    } else {
+      box.innerHTML = filtered.map(function(it){
+        var safeSpeak = (it.en || "").replace(/~/g, "").replace(/'/g, "\\'");
+        return '<div class="dict-item">' +
+          '<div class="dict-item-top"><span class="dict-en">' + esc(it.en) + '</span>' +
+          '<div style="display:flex;gap:5px;align-items:center;"><span class="dict-topic">' + esc(it.topic || "AL") + '</span>' +
+          '<button type="button" class="btn" style="padding:2px 7px;font-size:11.5px;" onclick="speakDictWord(\'' + safeSpeak + '\')">🔊</button></div></div>' +
+          '<div class="dict-ko"><strong>뜻:</strong> ' + esc(it.ko) + '</div>' +
+          (it.ex ? '<div class="dict-ex">' + esc(it.ex) + '</div>' : '') +
+        '</div>';
+      }).join("");
+    }
+
+    var ext = document.getElementById("dict-ext-links");
+    var enc = encodeURIComponent((q || "").trim() || "unwind");
+    ext.innerHTML = '<span style="color:#64748b;font-weight:700;">외부 사전 바로찾기:</span>' +
+      '<a href="https://en.dict.naver.com/#/search?query=' + enc + '" target="_blank">네이버 영어사전 ↗</a>' +
+      '<a href="https://dic.daum.net/search.do?q=' + enc + '" target="_blank">다음 사전 ↗</a>' +
+      '<a href="https://dictionary.cambridge.org/dictionary/english-korean/' + enc + '" target="_blank">Cambridge ↗</a>';
+  };
+
+  window.lookupExternalApi = function(){
+    var q = (document.getElementById("dict-input").value || "").trim();
+    var live = document.getElementById("dict-live-box");
+    if(!q){ live.style.display = "none"; return; }
+    var word = q.replace(/[^a-zA-Z\- ]/g, "").trim().split(/\s+/)[0];
+    if(!word){ live.style.display = "none"; return; }
+    live.style.display = "block";
+    live.innerHTML = "⏳ <strong>" + esc(word) + "</strong> 발음기호 · 영영 뜻 조회 중...";
+    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word))
+      .then(function(r){ if(!r.ok) throw new Error("not found"); return r.json(); })
+      .then(function(arr){
+        var e = arr[0] || {};
+        var ipa = e.phonetic || ((e.phonetics || []).find(function(p){ return p.text; }) || {}).text || "";
+        var defs = [];
+        (e.meanings || []).slice(0, 2).forEach(function(m){
+          var d = (m.definitions || [])[0];
+          if(d) defs.push("<em>(" + esc(m.partOfSpeech) + ")</em> " + esc(d.definition));
+        });
+        var safeW = word.replace(/'/g, "\\'");
+        live.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong>🌐 영영사전: ' + esc(e.word || word) + ' <span style="color:#2563eb;font-weight:500;">' + esc(ipa) + '</span></strong>' +
+          '<button type="button" class="btn" style="padding:2px 8px;font-size:11.5px;" onclick="speakDictWord(\'' + safeW + '\')">🔊 발음</button></div>' +
+          '<div>' + (defs.join("<br>") || "정의 없음") + '</div>';
+      })
+      .catch(function(){
+        live.innerHTML = "💡 <strong>" + esc(q) + "</strong>은(는) 숙어/구문입니다. 아래 <strong>네이버 영어사전 ↗</strong>에서 숙어 뜻을 바로 확인하세요!";
+      });
   };
 
   renderPicker();

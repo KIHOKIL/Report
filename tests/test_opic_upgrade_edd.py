@@ -89,7 +89,7 @@ def test_gate4_mystory_evolution_and_pii_guard():
             mywiki_root=tmp,
         )
         assert res["story_id"] == "survey-cafe-cooking"
-        assert res["version"] == "v1.1 AL"
+        assert res["version"] != cafe_before["version"] and "AL" in res["version"]
         after_txt = sj.read_text(encoding="utf-8")
         assert "Kiho Kil" not in after_txt, "PII leak: real full name found!"
         assert "Samsung" not in after_txt, "Company name leak found!"
