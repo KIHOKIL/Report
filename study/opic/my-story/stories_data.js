@@ -1,5 +1,5 @@
 window.OPIC_MY_STORIES = {
-  "updated": "2026-12-27",
+  "updated": "2026-12-26",
   "schema_version": "2.0-theme-questions",
   "total_themes": 11,
   "total_questions": 111,
@@ -3983,7 +3983,7 @@ window.OPIC_MY_STORIES = {
       "bucket": "survey",
       "bucket_label": "🎯 Survey 핵심",
       "topic": "해외·국내여행 (Overseas & Domestic Travel — 6대 AL 질문)",
-      "korean_outline": "최근 일본 가족여행(USJ 슈퍼닌텐도월드 · 시계처럼 정확한 교통) · 최애 베트남 비치 리조트(느긋한 휴양·야시장·마사지) · 휴양+관광 균형 철학 · 베트남 택시 언어장벽 번역앱 해결 · 국내(제주/강원) vs 해외 비교 · 첫 해외여행 일본 추천.",
+      "korean_outline": "첫 해외여행지 일본 추천 시, 대중교통의 편리함과 USJ 등의 다양한 매력뿐만 아니라 택시 이용 중 과다 청구(overcharged)를 겪었으나 우버 앱을 통해 보상을 신청해 해결했던 에피소드를 더해 현실적인 팁까지 전달함.",
       "questions": [
         {
           "qid": "travel-q1",
@@ -4216,27 +4216,32 @@ window.OPIC_MY_STORIES = {
             "great starting point",
             "easy to navigate"
           ],
-          "version": "v2.0 ChatGPT+YT AL",
+          "version": "v2.1 AL",
           "al_chunks": [
             {
-              "label": "도입 · 여행지/상황",
-              "en": "If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. The biggest reason is that it's very close to Korea, so the flight is relatively short and you don't have to spend too much time getting there.",
+              "label": "도입 · 여행지 추천",
+              "en": "If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. / The biggest reason is that it's very close to Korea, / so the flight is relatively short and you don't have to spend too much time getting there.",
               "ko": "첫 해외여행지로는 비행시간이 짧고 가까운 일본을 강력 추천해요."
             },
             {
-              "label": "구체적 활동 · 전개",
-              "en": "Another great thing about Japan is its transportation system. Even if you're not familiar with the country, it's pretty easy to [get around] by train or subway. The signs are well organized, and public transportation is generally reliable.",
-              "ko": "표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기(get around) 아주 편합니다."
+              "label": "구체적 활동 · 교통/이동",
+              "en": "Another great thing about Japan is its transportation system. / Even if you're not familiar with the country, / it's pretty easy to [get around] by train or subway. / The signs are well organized, and public transportation is generally reliable.",
+              "ko": "표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기 아주 편합니다."
             },
             {
-              "label": "인상적 포인트 · 감정",
-              "en": "I would also recommend Japan because it offers such a [wide variety of experiences]. You can explore modern cities like Tokyo or Osaka, visit traditional temples, and enjoy delicious local food. If my friend were traveling with their family, I'd even suggest visiting Universal Studios Japan. It's a fantastic place for both adults and children.",
-              "ko": "도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식, 가족이라면 USJ까지 경험의 폭(wide variety of experiences)이 넓어요."
+              "label": "새로운 에피소드 추가 · 주의점",
+              "en": "Of course, no trip is completely free of minor issues. / Once, I took a taxi and realized I had been [overcharged], / which honestly left a bad taste in my mouth. / But fortunately, I was able to request a refund through the app, / and everything got sorted out.",
+              "ko": "물론 여행하다 보면 소소한 문제가 생기기도 해요. 택시를 탔다가 과다 청구를 당해서(overcharged) 기분이 상하기도 했지만, 다행히 앱을 통해 보상을 신청해 해결할 수 있었죠."
+            },
+            {
+              "label": "인상적 포인트 · 다양한 경험",
+              "en": "Aside from that, Japan offers such a [wide variety of experiences]. / You can explore modern cities like Tokyo or Osaka, / visit traditional temples, / and enjoy delicious local food. / If my friend were traveling with their family, / I'd even suggest visiting Universal Studios Japan.",
+              "ko": "그런 소소한 일화를 빼면 도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식 등 경험의 폭이 넓어요."
             },
             {
               "label": "AL 마무리 · 정리",
-              "en": "Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. It's convenient, relatively [easy to navigate], and offers plenty of things to see and do. I'm pretty sure they'd come back with some wonderful memories and a desire to travel abroad again.",
-              "ko": "해외여행 입문자에게 가장 훌륭한 출발점(great starting point)이라 멋진 추억을 안고 돌아올 거라 확신합니다."
+              "en": "Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. / It's convenient, relatively [easy to navigate], / and offers plenty of things to see and do. / I'm pretty sure they'd come back with some wonderful memories.",
+              "ko": "해외여행 입문자에게 가장 훌륭한 출발점이라 멋진 추억을 안고 돌아올 거라 확신합니다."
             }
           ],
           "evolution_log": [
@@ -4244,45 +4249,51 @@ window.OPIC_MY_STORIES = {
               "date": "2026-12-27",
               "version": "v2.0 ChatGPT+YT AL",
               "note": "1순위 Merge 규칙 적용 · 핵심 전략: 국가 추천(일본) ➔ 접근성 ➔ 교통/안내 ➔ 다양한 경험(USJ) ➔ 첫 해외여행 출발점 결론"
+            },
+            {
+              "date": "2026-12-26",
+              "version": "v2.1 AL",
+              "note": "일본 여행 중 택시 과다 청구(overcharged) 경험과 우버 앱을 통한 환급 신청 에피소드를 Q6 답변에 자연스럽게 녹여내어 생생한 현지 팁을 보완함."
             }
           ]
         }
       ],
-      "version": "v2.0 ChatGPT+YT AL",
+      "version": "v2.1 AL",
       "ih_script": "Korea is surrounded by sea on three sides, and Jeju Island is my favorite. It's a 1-hour flight, rental cars are super convenient, and it's easy to find ocean-view rooms.",
       "al_chunks": [
         {
-          "label": "도입 · 여행지/상황",
-          "en": "Well, the last time I traveled abroad was to Japan with my family. You know, Japan is one of the most popular destinations for Korean travelers because it's so close to Korea, and getting there is pretty convenient.",
-          "ko": "가장 최근 해외여행은 가족과 함께한 일본 여행이었어요. 가깝고 이동이 편해서 한국 여행객에게 가장 인기 있는 곳이죠."
+          "label": "도입 · 여행지 추천",
+          "en": "If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. / The biggest reason is that it's very close to Korea, / so the flight is relatively short and you don't have to spend too much time getting there.",
+          "ko": "첫 해외여행지로는 비행시간이 짧고 가까운 일본을 강력 추천해요."
         },
         {
-          "label": "구체적 활동 · 전개",
-          "en": "What I really liked about the trip was how well organized everything was. The streets were clean, public transportation was incredibly efficient, and everything seemed to [run like clockwork].",
-          "ko": "거리가 깨끗하고 대중교통이 매우 효율적이어서 모든 게 시계처럼 정확히 돌아가는(run like clockwork) 점이 인상적이었어요."
+          "label": "구체적 활동 · 교통/이동",
+          "en": "Another great thing about Japan is its transportation system. / Even if you're not familiar with the country, / it's pretty easy to [get around] by train or subway. / The signs are well organized, and public transportation is generally reliable.",
+          "ko": "표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기 아주 편합니다."
         },
         {
-          "label": "인상적 포인트 · 감정",
-          "en": "[One of the highlights] was visiting Universal Studios Japan. My kids were especially excited about Super Nintendo World. It was almost like [stepping into a video game]! We had so much fun exploring the area and enjoying the attractions.",
-          "ko": "하이라이트는 유니버설 스튜디오 재팬(USJ)이었는데, 아이들이 슈퍼 닌텐도 월드에서 마치 비디오 게임 속으로 들어간 듯(stepping into a video game) 정말 신나했습니다."
+          "label": "새로운 에피소드 추가 · 주의점",
+          "en": "Of course, no trip is completely free of minor issues. / Once, I took a taxi and realized I had been [overcharged], / which honestly left a bad taste in my mouth. / But fortunately, I was able to request a refund through the app, / and everything got sorted out.",
+          "ko": "물론 여행하다 보면 소소한 문제가 생기기도 해요. 택시를 탔다가 과다 청구를 당해서(overcharged) 기분이 상하기도 했지만, 다행히 앱을 통해 보상을 신청해 해결할 수 있었죠."
+        },
+        {
+          "label": "인상적 포인트 · 다양한 경험",
+          "en": "Aside from that, Japan offers such a [wide variety of experiences]. / You can explore modern cities like Tokyo or Osaka, / visit traditional temples, / and enjoy delicious local food. / If my friend were traveling with their family, / I'd even suggest visiting Universal Studios Japan.",
+          "ko": "그런 소소한 일화를 빼면 도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식 등 경험의 폭이 넓어요."
         },
         {
           "label": "AL 마무리 · 정리",
-          "en": "Another thing I really enjoyed was the food. We tried different local dishes, and honestly, everything tasted amazing. All in all, it was a wonderful family trip. [What made it special wasn't just] the destination itself, but the [quality time] I got to spend with my family.",
-          "ko": "현지 음식도 훌륭했고, 그 여행을 특별하게 만든 건(What made it special wasn't just A, but B) 여행지 자체보다 가족과 보낸 소중한 시간이었어요."
+          "en": "Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. / It's convenient, relatively [easy to navigate], / and offers plenty of things to see and do. / I'm pretty sure they'd come back with some wonderful memories.",
+          "ko": "해외여행 입문자에게 가장 훌륭한 출발점이라 멋진 추억을 안고 돌아올 거라 확신합니다."
         }
       ],
       "key_expressions": [
-        "run like clockwork",
-        "laid-back atmosphere",
-        "rush around",
-        "squeeze everything into a short trip",
-        "stick to a tight schedule",
-        "get our message across",
-        "language barrier",
-        "break away from my routine",
-        "easy to navigate",
-        "I didn't see that coming"
+        "overcharged",
+        "request a refund",
+        "get around",
+        "wide variety of experiences",
+        "great starting point",
+        "easy to navigate"
       ],
       "evolution_log": [
         {
@@ -4294,6 +4305,11 @@ window.OPIC_MY_STORIES = {
           "date": "2026-12-27",
           "version": "v2.0 ChatGPT+YT AL",
           "note": "1순위 Merge 규칙 적용: ChatGPT 해외·국내여행 6대 AL 질문(일본 USJ · 베트남 리조트/택시 · 국내 vs 해외 비교 + 전략 치트시트) 결합 완료"
+        },
+        {
+          "date": "2026-12-26",
+          "version": "v2.1 AL",
+          "note": "일본 여행 중 택시 과다 청구(overcharged) 경험과 우버 앱을 통한 환급 신청 에피소드를 Q6 답변에 자연스럽게 녹여내어 생생한 현지 팁을 보완함."
         }
       ],
       "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
@@ -4369,7 +4385,8 @@ window.OPIC_MY_STORIES = {
           "만능 3대 공식 암기: ① 과거 vs 현재 ('I used to..., but these days...'), ② 즉흥 반응 ('To be honest, I didn't expect that...'), ③ 개인 철학 ('What I enjoy most about traveling is...').",
           "목표: 6개 답변을 통째로 외우지 말고 4대 핵심 스토리를 자유롭게 조합해 어떤 질문에도 1분 내외로 자연스럽게 말하기."
         ]
-      }
+      },
+      "grammar_audit": []
     },
     {
       "id": "survey-cafe-cooking",
