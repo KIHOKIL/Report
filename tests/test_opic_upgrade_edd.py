@@ -162,6 +162,51 @@ def test_gate6_al_variant_generation():
     print("✅ PASS | Gate 6: Theme-Based LLM AL Variant Generator (Preserves Base · Grammar QA · 0% PII · MyWiki Export)")
 
 
+def test_gate7_custom_qa_import():
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        sj = tmp / "stories.json"
+        sjs = tmp / "stories_data.js"
+        shutil.copy(REPO_ROOT / "study" / "opic" / "my-story" / "stories.json", sj)
+        before = json.loads(sj.read_text(encoding="utf-8"))
+        park_before = next(s for s in before["stories"] if s["id"] == "survey-park")
+        orig_q_cnt = len(park_before["questions"])
+
+        body = (
+            "[직접추가] mode: add-custom-qa\n"
+            "대상: survey-park\n"
+            "라벨: 💬 ChatGPT · 공원 피크닉\n"
+            "출처: ChatGPT\n"
+            "질문: Tell me about a fun picnic you had at a park.\n"
+            "영어 답변:\n"
+            "Last spring, I went on a unbelievable picnic with my family. "
+            "We brought homemade kimbap and played catch on the grass. "
+            "Kiho Kil and Samsung friends loved the breeze during walking around the lake.\n"
+            "한글 해석:\n"
+            "지난봄 가족들과 공원 피크닉을 갔어요."
+        )
+        res = ms.apply_mystory_update(
+            raw_title="[MyStory] [직접추가] 공원 피크닉 ChatGPT Q&A",
+            body=body,
+            actor="KIHOKIL",
+            api_key="",
+            stories_json=sj,
+            stories_js=sjs,
+            mywiki_root=tmp,
+        )
+        assert res["story_id"] == "survey-park"
+        after = json.loads(sj.read_text(encoding="utf-8"))
+        park_after = next(s for s in after["stories"] if s["id"] == "survey-park")
+        assert len(park_after["questions"]) == orig_q_cnt + 1, "Custom Q&A not appended!"
+        added = park_after["questions"][-1]
+        added_json = json.dumps(added, ensure_ascii=False)
+        assert len(added["al_chunks"]) >= 2, "Expected auto-chunking into >=2 shadowing chunks!"
+        assert "an unbelievable" in added_json and "while walking" in added_json, f"Grammar QA missed error: {added_json}"
+        assert "Kiho Kil" not in added_json and "Samsung" not in added_json, "PII leak in custom Q&A!"
+        assert "homemade kimbap" in added_json, "User pasted wording was lost!"
+    print("✅ PASS | Gate 7: ChatGPT/Custom Q&A Import (Auto-Chunking · Preserves Wording · Grammar QA · 0% PII)")
+
+
 if __name__ == "__main__":
     test_gate1_duplicate_video_blocking()
     test_gate2_grammar_qa()
@@ -169,4 +214,5 @@ if __name__ == "__main__":
     test_gate4_mystory_evolution_and_pii_guard()
     test_gate5_pwa_and_non_interference()
     test_gate6_al_variant_generation()
-    print("\n🎉 ALL 6 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")
+    test_gate7_custom_qa_import()
+    print("\n🎉 ALL 7 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")

@@ -61,6 +61,9 @@
   .ai-gen-box { display:none; background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid var(--purple); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
   .ai-gen-box.open { display:block; }
   .ai-gen-box select, .ai-gen-box input { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.5px; background:#fff; margin-bottom:9px; }
+  .custom-qa-box { display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-left:4px solid var(--emerald); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .custom-qa-box.open { display:block; }
+  .custom-qa-box input, .custom-qa-box textarea, .custom-qa-box select { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.5px; background:#fff; margin-bottom:8px; }
   .chunk-card { border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:11px; background:#fff; }
   .chunk-card.active-chunk { border:2px solid var(--accent); background:#f4f6ff; }
   .chunk-label { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:5px; display:flex; justify-content:space-between; }
@@ -123,9 +126,34 @@
           <p id="st-outline" style="margin:0;font-size:13.2px;color:var(--text-2);"></p>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn emerald" style="font-weight:700;" onclick="toggleCustomQaBox()">📝 ChatGPT/외부 Q&amp;A 붙여넣기</button>
           <button class="btn primary" onclick="openQuestionUpdate()">✏️ 이 질문 1차 AL 업데이트</button>
-          <button class="btn purple" onclick="toggleAiGenBox()">✨ 새 질문 각도 추가</button>
+          <button class="btn purple" onclick="toggleAiGenBox()">✨ AI 새 각도 생성</button>
         </div>
+      </div>
+
+      <div class="custom-qa-box" id="custom-qa-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;color:#065f46;">📝 ChatGPT · Claude 등 외부 LLM 질문/답변 추가 ➔ 바로 쉐도잉</strong>
+          <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleCustomQaBox()">닫기</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="cqa-label" placeholder="질문 유형 라벨 (예: 💬 ChatGPT · Q4 영화 추천)">
+          <select id="cqa-source">
+            <option value="ChatGPT">출처: ChatGPT</option>
+            <option value="Claude">출처: Claude</option>
+            <option value="Gemini">출처: Gemini</option>
+            <option value="직접 작성 / 기타">출처: 직접 작성 / 기타</option>
+          </select>
+        </div>
+        <input type="text" id="cqa-question" placeholder="예상 질문 (English Question — 예: Tell me about a movie you would recommend to a friend.)">
+        <textarea id="cqa-en" rows="4" placeholder="영어 답변 전문을 그대로 붙여넣으세요! (문단 또는 2문장 단위로 자동 분할되어 6대 쉐도잉이 즉시 활성화됩니다)"></textarea>
+        <textarea id="cqa-ko" rows="2" placeholder="한글 해석 (선택 — 비워두셔도 영어 쉐도잉 가능)"></textarea>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn primary" style="background:#047857;border-color:#047857;" onclick="addCustomQaInstant()">⚡ 0초 즉시 추가 &amp; 바로 쉐도잉</button>
+          <button type="button" class="btn" style="border-color:#047857;color:#047857;" onclick="saveCustomQaCloud()">💾 GitHub &amp; MyWiki 영구 저장 ([MyStory])</button>
+        </div>
+        <div id="cqa-status" style="margin-top:7px;font-size:12.5px;color:#065f46;"></div>
       </div>
 
       <div class="ai-gen-box" id="ai-gen-box">
@@ -215,10 +243,12 @@
   var themes = DATA.stories || [];
   var REP_KEY = "opic_mystory_reps_v2";
   var LOCAL_VAR_KEY = "opic_mystory_local_variants_v2";
+  var CUSTOM_QA_KEY = "opic_mystory_custom_qa_v1";
   var GEMINI_KEY_STORE = "opic_mystory_gemini_key_v1";
-  var reps = {}, localVars = {};
+  var reps = {}, localVars = {}, customQas = {};
   try { reps = JSON.parse(localStorage.getItem(REP_KEY) || "{}"); } catch(e) {}
   try { localVars = JSON.parse(localStorage.getItem(LOCAL_VAR_KEY) || "{}"); } catch(e) {}
+  try { customQas = JSON.parse(localStorage.getItem(CUSTOM_QA_KEY) || "{}"); } catch(e) {}
 
   var activeBucket = "all";
   var currentTheme = themes[0] || null;
@@ -262,7 +292,10 @@
     var loc = (localVars[th.id] || []).map(function(v, i){
       return { qid: "loc_" + i, qtype: "⚡즉석 " + (v.angle || "AL"), question: v.question || "", ih_draft: th.ih_script || "", slide_ref: "브라우저 즉석 생성", yt_expressions_used: v.key_expressions || [], version: "즉석 AL", al_chunks: v.chunks || [], evolution_log: [{date:v.created||"", version:"즉석", note:v.angle||""}], _ai:true };
     });
-    return base.concat(extra, loc);
+    var cust = (customQas[th.id] || []).map(function(c, i){
+      return { qid: c.qid || ("cqa_" + i), qtype: c.qtype || "💬 외부 Q&A", question: c.question || "", ih_draft: "(외부 LLM / 직접 붙여넣은 Q&A)", slide_ref: c.source || "ChatGPT", yt_expressions_used: [c.source || "ChatGPT"], version: "로컬 Q&A", al_chunks: c.al_chunks || [], evolution_log: [{date:c.created||"", version:"직접입력", note:"외부 LLM Q&A 붙여넣기 (" + (c.source||"ChatGPT") + ")"}], _custom:true, _cIdx:i };
+    });
+    return base.concat(extra, loc, cust);
   }
 
   function currentQ(){
@@ -329,7 +362,8 @@
       return '<button type="button" class="q-tab ' + (item._ai ? 'ai-var ' : '') + (i===activeQIdx ? 'active' : '') + '" onclick="selectQ(' + i + ')">' + esc(item.qtype) + '</button>';
     }).join("");
 
-    document.getElementById("q-meta").textContent = "🗣️ " + qObj.qtype + " · 출처: 오픽노잼 " + (qObj.slide_ref || "");
+    document.getElementById("q-meta").innerHTML = "🗣️ " + esc(qObj.qtype) + " · 출처: " + esc(qObj.slide_ref || "") +
+      (qObj._custom ? ' <button type="button" class="btn danger" style="padding:2px 8px;font-size:11px;margin-left:6px;" onclick="deleteLocalCustomQa(' + qObj._cIdx + ')">🗑️ 로컬 삭제</button>' : '');
     document.getElementById("q-text").textContent = qObj.question;
 
     var yc = document.getElementById("yt-chips");
@@ -379,6 +413,73 @@
     renderView();
   };
   window.toggleAiGenBox = function(){ document.getElementById("ai-gen-box").classList.toggle("open"); };
+  window.toggleCustomQaBox = function(){ document.getElementById("custom-qa-box").classList.toggle("open"); };
+
+  function splitPastedEnglish(enText, koText){
+    var paras = (enText || "").trim().split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var koParas = (koText || "").trim().split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if(paras.length >= 2){
+      return paras.map(function(p, i){ return { label:"Part " + (i+1), en:p.replace(/\s+/g," "), ko:koParas[i] || "" }; });
+    }
+    var sents = (enText || "").trim().split(/(?<=[.!?])\s+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!sents.length) return [{ label:"Part 1", en:(enText||"").trim(), ko:(koText||"").trim() }];
+    var step = sents.length >= 3 ? 2 : 1;
+    var out = [];
+    for(var i=0; i<sents.length; i+=step){
+      var pn = Math.floor(i/step) + 1;
+      out.push({ label:"Part " + pn, en:sents.slice(i, i+step).join(" "), ko:koParas[pn-1] || (pn===1 ? (koText||"").trim() : "") });
+    }
+    return out;
+  }
+
+  window.addCustomQaInstant = function(){
+    if(!currentTheme) return;
+    var enVal = (document.getElementById("cqa-en").value || "").trim();
+    var stEl = document.getElementById("cqa-status");
+    if(!enVal){ stEl.textContent = "⚠️ 영어 답변을 붙여넣어 주세요."; return; }
+    var lbl = (document.getElementById("cqa-label").value || "").trim() || ("💬 " + document.getElementById("cqa-source").value + " Q&A");
+    var src = document.getElementById("cqa-source").value;
+    var qVal = (document.getElementById("cqa-question").value || "").trim() || ("Custom AL Question (" + currentTheme.topic.split("(")[0].trim() + ")");
+    var koVal = (document.getElementById("cqa-ko").value || "").trim();
+    var entry = {
+      qid: "cqa_" + Date.now(),
+      qtype: lbl,
+      source: src,
+      question: qVal,
+      al_chunks: splitPastedEnglish(enVal, koVal),
+      created: new Date().toISOString().slice(0,10)
+    };
+    customQas[currentTheme.id] = (customQas[currentTheme.id] || []).concat([entry]);
+    try { localStorage.setItem(CUSTOM_QA_KEY, JSON.stringify(customQas)); } catch(e) {}
+    activeQIdx = getThemeQuestions(currentTheme).length - 1;
+    stEl.innerHTML = "✅ <strong>즉시 추가 완료!</strong> 아래 탭에서 바로 6대 쉐도잉 &amp; 전체 연속 연습이 가능합니다.";
+    document.getElementById("cqa-label").value = "";
+    document.getElementById("cqa-question").value = "";
+    document.getElementById("cqa-en").value = "";
+    document.getElementById("cqa-ko").value = "";
+    renderPicker();
+  };
+
+  window.deleteLocalCustomQa = function(idx){
+    if(!currentTheme || !customQas[currentTheme.id]) return;
+    customQas[currentTheme.id].splice(idx, 1);
+    try { localStorage.setItem(CUSTOM_QA_KEY, JSON.stringify(customQas)); } catch(e) {}
+    activeQIdx = 0;
+    renderPicker();
+  };
+
+  window.saveCustomQaCloud = function(){
+    if(!currentTheme) return;
+    var enVal = (document.getElementById("cqa-en").value || "").trim();
+    var stEl = document.getElementById("cqa-status");
+    if(!enVal){ stEl.textContent = "⚠️ 영구 저장할 영어 답변을 먼저 붙여넣어 주세요."; return; }
+    var lbl = (document.getElementById("cqa-label").value || "").trim() || ("💬 " + document.getElementById("cqa-source").value + " Q&A");
+    var src = document.getElementById("cqa-source").value;
+    var qVal = (document.getElementById("cqa-question").value || "").trim();
+    var koVal = (document.getElementById("cqa-ko").value || "").trim();
+    var body = "[직접추가] mode: add-custom-qa\n대상: " + currentTheme.id + "\n라벨: " + lbl + "\n출처: " + src + "\n질문: " + qVal + "\n영어 답변:\n" + enVal + (koVal ? "\n한글 해석:\n" + koVal : "");
+    if(window.openQuickCapture) window.openQuickCapture("mystory", body);
+  };
 
   window.openQuestionUpdate = function(){
     var qObj = currentQ();

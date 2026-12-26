@@ -135,6 +135,57 @@ def synthesize_story_upgrade(story: Dict[str, Any], user_idea: str, api_key: str
     }
 
 
+def is_custom_qa_mode(raw_title: str, body: str) -> bool:
+    blob = f"{raw_title}\n{body}".lower()
+    return any(k in blob for k in ["[직접추가]", "mode: add-custom-qa", "add-custom-qa", "[custom-qa]"])
+
+
+def split_english_into_chunks(answer_en: str, answer_ko: str = "") -> List[Dict[str, str]]:
+    """Splits a pasted plain English answer (e.g. from ChatGPT/Claude) into natural 2-sentence shadowing chunks."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n+", (answer_en or "").strip()) if p.strip()]
+    ko_paras = [p.strip() for p in re.split(r"\n\s*\n+", (answer_ko or "").strip()) if p.strip()]
+    chunks: List[Dict[str, str]] = []
+    if len(paras) >= 2:
+        for i, p in enumerate(paras):
+            chunks.append({
+                "label": f"Part {i+1}",
+                "en": re.sub(r"\s+", " ", p),
+                "ko": re.sub(r"\s+", " ", ko_paras[i]) if i < len(ko_paras) else "(직접 입력 영어 답변)",
+            })
+        return chunks
+    # Single block -> split into ~2-sentence chunks
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", (answer_en or "").strip()) if s.strip()]
+    if not sents:
+        return [{"label": "Part 1", "en": (answer_en or "").strip(), "ko": (answer_ko or "").strip()}]
+    step = 2 if len(sents) >= 3 else 1
+    for idx in range(0, len(sents), step):
+        grp = " ".join(sents[idx:idx+step])
+        part_num = (idx // step) + 1
+        ko_val = ko_paras[part_num - 1] if (part_num - 1) < len(ko_paras) else (answer_ko.strip() if part_num == 1 and answer_ko.strip() else "")
+        chunks.append({"label": f"Part {part_num}", "en": grp, "ko": ko_val})
+    return chunks
+
+
+def parse_custom_qa_fields(body: str) -> Dict[str, str]:
+    txt = body or ""
+    def grab(pattern: str, default: str = "") -> str:
+        m = re.search(pattern, txt, flags=re.IGNORECASE | re.MULTILINE)
+        return m.group(1).strip() if m else default
+    qtype = grab(r"^(?:라벨|유형|label)\s*:\s*(.+)$", "💬 외부 LLM AL")
+    source_tag = grab(r"^(?:출처|source)\s*:\s*(.+)$", "ChatGPT / 외부 LLM")
+    question = grab(r"^(?:질문|question|q)\s*:\s*(.+)$", "")
+    # Multiline answer extraction
+    m_en = re.search(r"(?:영어\s*답변|answer\s*en|en)\s*:\s*(.*?)(?=\n(?:한글\s*해석|answer\s*ko|ko)\s*:|\Z)", txt, flags=re.IGNORECASE | re.DOTALL)
+    m_ko = re.search(r"(?:한글\s*해석|answer\s*ko|ko)\s*:\s*(.*)\Z", txt, flags=re.IGNORECASE | re.DOTALL)
+    ans_en = m_en.group(1).strip() if m_en else ""
+    ans_ko = m_ko.group(1).strip() if m_ko else ""
+    if not ans_en:
+        # Fallback: take non-header lines as English answer
+        body_lines = [l for l in txt.splitlines() if not re.match(r"^(mode|대상|라벨|유형|label|출처|source|질문|question|q|\[직접추가\])", l.strip(), flags=re.IGNORECASE)]
+        ans_en = "\n".join(body_lines).strip()
+    return {"qtype": qtype, "source": source_tag, "question": question, "answer_en": ans_en, "answer_ko": ans_ko}
+
+
 def is_generate_al_mode(raw_title: str, body: str) -> bool:
     blob = f"{raw_title}\n{body}".lower()
     return any(k in blob for k in ["[al생성]", "mode: generate-al", "al 답변 추가", "al 변형", "generate-al"])
@@ -294,7 +345,38 @@ def apply_mystory_update(
     new_ver = bump_version(target.get("version", "v1.0 IH"))
     grammar_notes: List[str] = []
 
-    if is_generate_al_mode(raw_title, body):
+    if is_custom_qa_mode(raw_title, body):
+        fields = parse_custom_qa_fields(body)
+        raw_chunks = split_english_into_chunks(fields["answer_en"], fields["answer_ko"])
+        cleaned_chunks = []
+        for ch in raw_chunks:
+            en_clean = sanitize_public_text(ch.get("en", ""))
+            en_fixed, g_notes = yt_agent.sanitize_english_grammar(en_clean)
+            grammar_notes.extend(g_notes)
+            cleaned_chunks.append({
+                "label": ch.get("label", "Part"),
+                "en": en_fixed,
+                "ko": yt_agent.sanitize_english_grammar(sanitize_public_text(ch.get("ko", "")))[0],
+            })
+        q_list = target.setdefault("questions", [])
+        qid = f"{target['id']}-custom-{len(q_list)+1}"
+        q_clean = yt_agent.sanitize_english_grammar(sanitize_public_text(fields["question"] or f"Custom Q&A for {target['topic']}"))[0]
+        new_q = {
+            "qid": qid,
+            "qtype": sanitize_public_text(fields["qtype"]),
+            "question": q_clean,
+            "ih_draft": "(외부 LLM / 직접 입력 Q&A)",
+            "slide_ref": sanitize_public_text(fields["source"]),
+            "yt_expressions_used": [sanitize_public_text(fields["source"])],
+            "version": "v1.0 Custom",
+            "al_chunks": cleaned_chunks,
+            "evolution_log": [{"date": today, "version": "v1.0 Custom", "note": f"직접 입력 Q&A 등록 ({sanitize_public_text(fields['source'])})"}],
+        }
+        q_list.append(new_q)
+        target["version"] = new_ver
+        change_summary = f"💬 직접 입력 Q&A 추가: {new_q['qtype']} ({new_q['slide_ref']})"
+        target.setdefault("evolution_log", []).append({"date": today, "version": new_ver, "note": change_summary})
+    elif is_generate_al_mode(raw_title, body):
         angle = parse_al_angle(body)
         gen = synthesize_al_variant(target, angle=angle, user_hint=body or raw_title, api_key=api_key)
         cleaned_chunks = []
