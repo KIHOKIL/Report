@@ -2,7 +2,7 @@ window.OPIC_MY_STORIES = {
   "updated": "2026-12-26",
   "schema_version": "2.0-theme-questions",
   "total_themes": 11,
-  "total_questions": 36,
+  "total_questions": 37,
   "survey_profile": {
     "persona_name": "Kai",
     "background": [
@@ -65,6 +65,51 @@ window.OPIC_MY_STORIES = {
               "date": "2026-12-26",
               "version": "v1.0 AL",
               "note": "오픽노잼 S005·S011 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+            }
+          ]
+        },
+        {
+          "qid": "intro-q2-chatgpt-al",
+          "qtype": "💬 ChatGPT · AL 자기소개",
+          "question": "Hi, how are you? Can you tell me a little bit about yourself?",
+          "ih_draft": "(ChatGPT AL 생성본 — 직장인·가족·클래식·사이클링 버전, 기존 Q1 보존 후 2번째 탭으로 추가)",
+          "slide_ref": "ChatGPT AL",
+          "yt_expressions_used": [
+            "I'm really into ~",
+            "talented people from different backgrounds",
+            "family-oriented",
+            "unwind (태엽을 풀다)",
+            "clear my mind",
+            "take a break from ~"
+          ],
+          "version": "v1.0 ChatGPT AL",
+          "al_chunks": [
+            {
+              "label": "오프닝 · 직업 & 팀 리딩",
+              "en": "Hi, nice to meet you! / Well, my name is [Kai], / and I'm a software engineer working for a [global IT company]. / I currently lead a team that develops mobile communication software. / It's a pretty challenging job, / but I enjoy solving problems and working with [talented people from different backgrounds].",
+              "ko": "안녕하세요, 만나서 반갑습니다! 제 이름은 Kai이고, 글로벌 IT 기업에서 일하는 소프트웨어 엔지니어입니다. 현재 모바일 통신 소프트웨어를 개발하는 팀을 이끌고 있어요. 꽤 도전적인 일이지만, 문제를 해결하고 다양한 배경을 가진 유능한 사람들과 함께 일하는 걸 즐깁니다."
+            },
+            {
+              "label": "가족 중심적인 일상",
+              "en": "Outside of work, / I'm a [family-oriented] person. / I live with my wife and two sons, / and we enjoy spending time together, especially on weekends.",
+              "ko": "일 밖에서는 가족 중심적인 사람이에요. 아내와 두 아들과 함께 살고 있고, 특히 주말에 다 같이 시간을 보내는 걸 좋아합니다."
+            },
+            {
+              "label": "취미 · 클래식 음악 & 사이클링",
+              "en": "As for my hobbies, / [I'm really into] classical music. / I usually listen to it at home after work / because it helps me [unwind] and [clear my mind]. / I'm also a big fan of cycling. / I love riding my bike outdoors, / especially when I need to [take a break from] my busy work schedule.",
+              "ko": "취미로는 클래식 음악에 푹 빠져 있어요. 퇴근 후 집에서 자주 듣는데, 긴장을 풀고(태엽을 풀고) 머리를 식히는 데 정말 도움이 되거든요. 사이클링도 아주 좋아해서 바쁜 업무 일정에서 잠시 벗어나고 싶을 때 야외에서 자전거 타는 걸 즐깁니다."
+            },
+            {
+              "label": "세련된 마무리",
+              "en": "So, that's a little bit about me. / I guess I'm someone who enjoys both / a [challenging career] and a [relaxing personal life]!",
+              "ko": "여기까지가 제 소개입니다. 저는 도전적인 커리어와 여유로운 개인 생활을 모두 즐기는 사람인 것 같아요!"
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-26",
+              "version": "v1.0 ChatGPT AL",
+              "note": "ChatGPT AL 자기소개(Kai 통일 · 직장/가족/클래식/사이클링 + AL 핵심 표현 6종: unwind 등) 2번째 탭으로 영구 추가"
             }
           ]
         }
