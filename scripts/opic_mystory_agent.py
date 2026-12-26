@@ -31,7 +31,7 @@ MYSTORY_ROOT = REPO_ROOT / "study" / "opic" / "my-story"
 STORIES_JSON = MYSTORY_ROOT / "stories.json"
 STORIES_JS = MYSTORY_ROOT / "stories_data.js"
 
-GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash"]
 
 PII_REDACTION_PATTERNS: List[Tuple[str, str]] = [
     (r"(?<![A-Za-z])Kiho\s+Kil(?![A-Za-z])", "Kai"),

@@ -31,9 +31,9 @@ LESSONS_ROOT = OPIC_ROOT / "lessons"
 CATALOG_PATH = OPIC_ROOT / "catalog.json"
 
 GEMINI_MODEL_CANDIDATES = [
-    "gemini-3.5-flash",
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
 ]
 
 

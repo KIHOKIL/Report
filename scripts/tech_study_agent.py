@@ -38,9 +38,9 @@ GLOSSARY_JSON = TECH_ROOT / "assets" / "glossary.json"
 GLOSSARY_JS = TECH_ROOT / "assets" / "glossary_data.js"
 
 GEMINI_MODEL_CANDIDATES = [
-    "gemini-3.5-flash",
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
 ]
 
 CATEGORY_MAP: Dict[str, Dict[str, str]] = {

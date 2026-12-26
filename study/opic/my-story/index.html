@@ -188,12 +188,17 @@
       </div>
 
       <div class="controls">
-        <button class="btn primary" onclick="playCurrentQuestionEcho()" id="btn-story-echo">🔁 이 답변 연속 에코</button>
+        <button class="btn primary" onclick="playCurrentQuestionContinuous()" id="btn-story-cont">▶ 전체 쭉 듣기</button>
+        <button class="btn" style="border-color:#2563eb;color:#1d4ed8;" onclick="playCurrentQuestionEcho()" id="btn-story-echo">🔁 끊어 따라하기 (에코)</button>
         <button class="btn" onclick="toggleIhBox()">📜 원본 IH 초안 비교</button>
         <button class="btn" onclick="cycleBlurMode()" id="btn-blur">👁️ 암기: 전체</button>
         <label style="font-size:12.5px;font-weight:600;">속도:
           <select id="focus-rate" style="padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;">
-            <option value="0.85">0.85x</option><option value="0.95" selected>0.95x</option><option value="1.05">1.05x</option>
+            <option value="0.75">0.75x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1.0" selected>1.0x (표준)</option>
+            <option value="1.1">1.1x</option>
+            <option value="1.25">1.25x</option>
           </select>
         </label>
         <span id="rep-total" style="margin-left:auto;font-size:12.5px;font-weight:700;color:var(--emerald);">🔥 누적 0회</span>
@@ -512,23 +517,29 @@
     var btn = document.getElementById("btn-instant-ai");
     btn.disabled = true; btn.textContent = "⏳ 생성 중...";
     var promptText = "You are an OPIc AL Native American English coach. Generate ONE NEW AL answer for persona Kai based on their theme.\nReturn ONLY JSON: {\"angle\":\"" + angle + "\",\"question\":\"...\",\"chunks\":[{\"label\":\"...\",\"en\":\"...\",\"ko\":\"...\"}],\"key_expressions\":[\"...\"]}\nTheme: " + currentTheme.topic + "\nOutline: " + currentTheme.korean_outline + "\nAngle: " + angle + "\nHint: " + hint;
-    fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({contents:[{parts:[{text:promptText}]}], generationConfig:{temperature:0.45, responseMimeType:"application/json"}})
-    }).then(function(r){ return r.json(); }).then(function(d){
-      btn.disabled = false; btn.textContent = "⚡ 5초 즉석 생성 (브라우저 Gemini)";
-      var raw = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts[0].text;
-      if(!raw) throw new Error((d && d.error && d.error.message) || "응답 실패");
-      var parsed = JSON.parse(raw); parsed.created = new Date().toISOString().slice(0,10);
-      localVars[currentTheme.id] = (localVars[currentTheme.id] || []).concat([parsed]);
-      try { localStorage.setItem(LOCAL_VAR_KEY, JSON.stringify(localVars)); } catch(e) {}
-      activeQIdx = getThemeQuestions(currentTheme).length - 1;
-      stEl.innerHTML = "✅ 생성 완료! 바로 쉐도잉하세요.";
-      renderPicker();
-    }).catch(function(err){
-      btn.disabled = false; btn.textContent = "⚡ 5초 즉석 생성 (브라우저 Gemini)";
-      stEl.textContent = "❌ 실패: " + err.message;
-    });
+    var models = ["gemini-3.5-flash-lite", "gemini-flash-latest"];
+    function tryModel(mIdx){
+      if(mIdx >= models.length){
+        btn.disabled = false; btn.textContent = "⚡ 5초 즉석 생성 (브라우저 Gemini)";
+        stEl.textContent = "❌ 실패: 모든 모델 응답 실패 (API 키 권한 또는 일시적 트래픽 과부하)";
+        return;
+      }
+      fetch("https://generativelanguage.googleapis.com/v1beta/models/" + models[mIdx] + ":generateContent?key=" + encodeURIComponent(apiKey), {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({contents:[{parts:[{text:promptText}]}], generationConfig:{temperature:0.45, responseMimeType:"application/json"}})
+      }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, data:d}; }); }).then(function(res){
+        var raw = res.ok && res.data && res.data.candidates && res.data.candidates[0] && res.data.candidates[0].content && res.data.candidates[0].content.parts[0].text;
+        if(!raw){ tryModel(mIdx + 1); return; }
+        btn.disabled = false; btn.textContent = "⚡ 5초 즉석 생성 (브라우저 Gemini)";
+        var parsed = JSON.parse(raw); parsed.created = new Date().toISOString().slice(0,10);
+        localVars[currentTheme.id] = (localVars[currentTheme.id] || []).concat([parsed]);
+        try { localStorage.setItem(LOCAL_VAR_KEY, JSON.stringify(localVars)); } catch(e) {}
+        activeQIdx = getThemeQuestions(currentTheme).length - 1;
+        stEl.innerHTML = "✅ 생성 완료 (" + models[mIdx] + ")! 바로 쉐도잉하세요.";
+        renderPicker();
+      }).catch(function(){ tryModel(mIdx + 1); });
+    }
+    tryModel(0);
   };
 
   window.toggleRecord = function(idx){
@@ -572,26 +583,37 @@
   function stopAllAudio(){
     storyEchoOn = false; fullPlOn = false; clearTimeout(echoTimer);
     if(window.speechSynthesis) window.speechSynthesis.cancel();
-    document.getElementById("btn-story-echo").textContent = "🔁 이 답변 연속 에코";
+    var cBtn = document.getElementById("btn-story-cont");
+    if(cBtn) cBtn.textContent = "▶ 전체 쭉 듣기";
+    document.getElementById("btn-story-echo").textContent = "🔁 끊어 따라하기 (에코)";
     document.getElementById("btn-pl-toggle").textContent = "▶ 전체 연속 쉐도잉 시작";
     document.querySelectorAll(".chunk-card").forEach(function(c){ c.classList.remove("active-chunk"); });
   }
 
-  window.playCurrentQuestionEcho = function(){
+  function playCurrentQuestionSequence(gapMs, activeBtnId, stopLabel){
     if(storyEchoOn){ stopAllAudio(); return; }
     stopAllAudio(); storyEchoOn = true;
-    document.getElementById("btn-story-echo").textContent = "⏹ 에코 정지";
+    var activeBtn = document.getElementById(activeBtnId);
+    if(activeBtn) activeBtn.textContent = stopLabel;
     var qObj = currentQ(); var chunks = qObj ? qObj.al_chunks : []; var idx = 0;
     function next(){
       if(!storyEchoOn || idx >= chunks.length){ stopAllAudio(); return; }
       document.querySelectorAll(".chunk-card").forEach(function(c){ c.classList.remove("active-chunk"); });
       var el = document.getElementById("ch-" + idx);
       if(el){ el.classList.add("active-chunk"); el.scrollIntoView({behavior:"smooth", block:"center"}); }
-      var rate = parseFloat(document.getElementById("focus-rate").value || "0.95");
+      var rate = parseFloat(document.getElementById("focus-rate").value || "1.0");
       incRep(qObj.qid + "_" + idx);
-      speak(chunks[idx].en, rate, function(){ if(storyEchoOn) echoTimer = setTimeout(function(){ idx++; next(); }, 3000); });
+      speak(chunks[idx].en, rate, function(){ if(storyEchoOn) echoTimer = setTimeout(function(){ idx++; next(); }, gapMs); });
     }
     next();
+  }
+
+  window.playCurrentQuestionContinuous = function(){
+    playCurrentQuestionSequence(250, "btn-story-cont", "⏹ 재생 정지");
+  };
+
+  window.playCurrentQuestionEcho = function(){
+    playCurrentQuestionSequence(3000, "btn-story-echo", "⏹ 에코 정지");
   };
 
   // Mode 2: Full Playlist across all selected themes & questions
