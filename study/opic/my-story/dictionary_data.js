@@ -1018,5 +1018,89 @@ window.OPIC_DICTIONARY = [
     "ko": "건강 유지 마무리 치트키",
     "topic": "YouTube 강의 · 돌발·위기탈출",
     "ex": "Bad: keep healthy"
+  },
+  {
+    "en": "homebody",
+    "ko": "집에 있는 걸 좋아하는 사람 (집돌이/집순이)",
+    "topic": "집·휴가",
+    "ex": "I guess I've become more of a homebody as I've gotten older."
+  },
+  {
+    "en": "get rid of ~",
+    "ko": "~을 없애다 · 처분하다",
+    "topic": "집·휴가",
+    "ex": "I got rid of our TV a while ago."
+  },
+  {
+    "en": "Don't get me wrong",
+    "ko": "오해하지 마 (균형 잡힌 의견 전환)",
+    "topic": "집·휴가",
+    "ex": "Don't get me wrong. I enjoy traveling, but I prefer staying home."
+  },
+  {
+    "en": "follow a tight schedule",
+    "ko": "빡빡한 일정을 따르다",
+    "topic": "집·휴가",
+    "ex": "Following a tight schedule during vacation can be exhausting."
+  },
+  {
+    "en": "peace of mind",
+    "ko": "마음의 평온 · 안심",
+    "topic": "집·휴가",
+    "ex": "These days, I value peace of mind more than going somewhere fancy."
+  },
+  {
+    "en": "sleep in",
+    "ko": "늦잠을 자다 (휴식용 늦잠)",
+    "topic": "집·휴가 (YT)",
+    "ex": "I love sleeping in and taking my time in the morning."
+  },
+  {
+    "en": "kick back and relax",
+    "ko": "편하게 기대어 쉬다",
+    "topic": "집·휴가 (YT)",
+    "ex": "I listen to music or just kick back on the sofa."
+  },
+  {
+    "en": "take it easy",
+    "ko": "여유롭게 지내다 · 무리하지 않다",
+    "topic": "집·휴가",
+    "ex": "After a busy week, I just want to take it easy."
+  },
+  {
+    "en": "stay connected as a family",
+    "ko": "가족으로서 유대감을 유지하다",
+    "topic": "집·휴가",
+    "ex": "These little everyday moments help us stay connected as a family."
+  },
+  {
+    "en": "the fire alarm went off",
+    "ko": "화재 경보가 울렸다",
+    "topic": "집·휴가",
+    "ex": "Suddenly, the fire alarm went off in the middle of the night."
+  },
+  {
+    "en": "evacuate the building",
+    "ko": "건물에서 대피하다",
+    "topic": "집·휴가",
+    "ex": "We heard an announcement telling everyone to evacuate the building."
+  },
+  {
+    "en": "be pretty startled",
+    "ko": "상당히 깜짝 놀라다",
+    "topic": "집·휴가",
+    "ex": "To be honest, I was pretty startled because it was unexpected."
+  },
+  {
+    "en": "a false alarm",
+    "ko": "오경보 · 헛소동",
+    "topic": "집·휴가",
+    "ex": "Fortunately, it turned out to be a false alarm."
+  },
+  {
+    "en": "malfunction",
+    "ko": "오작동하다 · 고장 나다",
+    "topic": "집·휴가",
+    "ex": "The building's fire alarm system had malfunctioned."
   }
 ];

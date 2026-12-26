@@ -2,7 +2,7 @@ window.OPIC_MY_STORIES = {
   "updated": "2026-12-27",
   "schema_version": "2.0-theme-questions",
   "total_themes": 11,
-  "total_questions": 100,
+  "total_questions": 108,
   "survey_profile": {
     "persona_name": "Kai",
     "background": [
@@ -22,7 +22,7 @@ window.OPIC_MY_STORIES = {
       "집에서 보내는 휴가 (Staycation/House)",
       "해외여행 (Overseas Travel)"
     ],
-    "source_seed": "1순위: ChatGPT 개인화 AL 스크립트 (자기소개·음악20·영화15·공원15·해변15·카페12) + YouTube 90개 AL 표현 결합 | 2순위: 오픽노잼 (1).pptx (134 slides) + YouTube AL 표현 Baseline",
+    "source_seed": "1순위: ChatGPT 개인화 AL 스크립트 (자기소개·음악20·영화15·공원15·해변15·카페12·집/휴가12) + YouTube 90개 AL 표현 결합 | 2순위: 오픽노잼 (1).pptx (134 slides) + YouTube AL 표현 Baseline",
     "merge_policy": {
       "priority_1": "ChatGPT 개인화 AL 스크립트 + YouTube 추천 AL 표현 (Overall Expression Bank)",
       "priority_2": "1순위 입력이 없는 테마는 오픽노잼 PPT(134 slides) + YouTube AL 표현 Baseline 자동 유지"
@@ -2315,187 +2315,655 @@ window.OPIC_MY_STORIES = {
       "id": "survey-house-staycation",
       "bucket": "survey",
       "bucket_label": "🎯 Survey 핵심",
-      "topic": "집 & 집에서 보내는 휴가 (House & Staycation — 4대 예상 질문)",
-      "korean_outline": "3-bedroom 아파트(헬스장·도서관·편의점·학원) · 집돌이(homebody) 휴가 · 과거 vs 현재 아파트 편리성 · Q15 한국 주택시장/집값 이슈.",
+      "topic": "집 & 집에서 보내는 휴가 (Vacation at Home — 12대 AL 질문 · 4 Combos)",
+      "korean_outline": "방 3개 아파트 & TV 없는 클래식 거실(우리만의 안식처) · 도보 5분 편의시설 · 무계획 집콕 휴가(늦잠/음악/홈바디) · 주말 로드 사이클링 & 가족 일상 · 19층 한밤중 화재 오경보 계단 대피 사건★★ · 가치관 변화.",
       "questions": [
         {
           "qid": "house-q1",
-          "qtype": "Q1 집 묘사",
-          "question": "Can you describe your home? What do you like most about where you live?",
-          "ih_draft": "I live with my family in a 3-bedroom apartment. Today's apartments have a gym, small library, convenience store, and academies right inside, and there is a department store and movie theater nearby.",
-          "slide_ref": "S065·S066·S134",
+          "qtype": "C1·Q1 집 묘사★",
+          "question": "Please describe your home.",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
           "yt_expressions_used": [
-            "What I also love is that",
-            "super convenient"
+            "three-bedroom apartment",
+            "got rid of",
+            "spend quality time (YT)",
+            "our little sanctuary"
           ],
-          "version": "v1.0 AL",
+          "version": "v2.0 ChatGPT+YT AL",
           "al_chunks": [
             {
-              "label": "집 구조 · 안식처",
-              "en": "I live with my family in a [cozy 3-bedroom apartment], / and honestly, it's [my true safe haven].",
-              "ko": "가족들과 아늑한 방 3개짜리 아파트에 살고 있는데, 솔직히 저에게는 진정한 안전한 안식처예요."
+              "label": "도입 · 핵심 답변",
+              "en": "Well, I live in a [three-bedroom apartment] in a modern tech city near Seoul with my wife and our two sons.",
+              "ko": "아내와 두 아들과 함께 수도권 IT 신도시의 방 3개짜리 아파트에 살고 있어요."
             },
             {
-              "label": "단지·주변 편의시설",
-              "en": "[What I also love is that] everything is [right at my doorstep] / — there's a gym, a small library, and a convenience store inside the complex, / plus a department store and theater nearby.",
-              "ko": "또 좋은 점은 필요한 게 바로 문 앞에 다 있다는 거예요. 단지 안에 헬스장, 작은 도서관, 편의점이 있고 근처에 백화점과 영화관도 있거든요."
+              "label": "상황 전개 · 디테일",
+              "en": "One thing I really like about our apartment is that it feels [spacious and comfortable]. We have a cozy living room, which is probably my favorite part of the house. It has a big sofa, a bookshelf, and a nice audio system.",
+              "ko": "넓고 편안한 거실에 큰 소파, 책장, 좋은 오디오 시스템이 있는 점이 가장 마음에 들어요."
             },
             {
-              "label": "마무리",
-              "en": "It's [super convenient] for raising a family, / so I can't imagine moving anywhere else.",
-              "ko": "가족이 살기에 너무 편리해서 다른 곳으로 이사 가는 건 상상도 안 돼요."
+              "label": "감정 · 차별화 포인트",
+              "en": "Actually, I [got rid of] our TV a while ago because I wanted to [spend more quality time] with my family instead of just watching television. Now, we have more room for books and music.",
+              "ko": "TV만 보는 대신 가족과 의미 있는 시간(spend quality time)을 보내려고 얼마 전 TV를 없애고 책과 음악 공간을 넓혔습니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "Overall, our apartment is not just a place to sleep. It's [our little sanctuary] where we can relax, enjoy music, and spend time together as a family.",
+              "ko": "우리 집은 단순한 잠자리가 아니라 쉬고 음악을 즐기며 가족이 함께하는 작은 안식처(little sanctuary)예요."
             }
           ],
           "evolution_log": [
             {
-              "date": "2026-12-26",
-              "version": "v1.0 AL",
-              "note": "오픽노잼 S065·S066·S134 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 마지막 'our little sanctuary'로 단순 구조 묘사를 넘어 집의 개인적 의미를 표현!"
             }
           ]
         },
         {
           "qid": "house-q2",
-          "qtype": "Q2 집에서 보내는 휴가",
-          "question": "How do you usually spend your vacation at home? Why do you enjoy staycations?",
-          "ih_draft": "I'm such a homebody, so during my vacation I love lying around at home, resting, and spending time with my family without the stress of traveling.",
-          "slide_ref": "S059·S073",
+          "qtype": "C1·Q2 최애 공간(거실)★",
+          "question": "What is your favorite room in your home? Why do you like it?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
           "yt_expressions_used": [
-            "I slept in",
-            "Took a long nap / Rested up",
-            "comfort food"
+            "I'm really into",
+            "relaxing atmosphere",
+            "encourage my family to talk",
+            "unwind after a long day"
           ],
-          "version": "v1.0 AL",
+          "version": "v2.0 ChatGPT+YT AL",
           "al_chunks": [
             {
-              "label": "집돌이 선언",
-              "en": "Honestly, I'm [such a homebody]! / Traveling is fun, / but sometimes a [stress-free staycation] is exactly what I need.",
-              "ko": "솔직히 제가 완전 집돌이거든요! 여행도 재밌지만 가끔은 스트레스 없는 홈캉스가 딱 필요할 때가 있어요."
+              "label": "도입 · 핵심 답변",
+              "en": "My favorite room is definitely the living room. It's where I spend most of my free time.",
+              "ko": "가장 좋아하는 공간은 여가 시간을 대부분 보내는 거실이에요. 오디오 시스템과 클래식 음반 컬렉션이 있어 특별합니다."
             },
             {
-              "label": "휴가 루틴 묘사",
-              "en": "During my last break, [I slept in] until late morning, / [took a long nap] in the afternoon, / and enjoyed some [home-cooked comfort food] with my family.",
-              "ko": "지난 휴가 때는 늦은 아침까지 푹 자고, 오후엔 길게 낮잠도 자면서 가족들과 맛있는 집밥을 즐겼어요."
+              "label": "상황 전개 · 디테일",
+              "en": "What makes it special is our audio system and my collection of classical music albums. [I'm really into] classical music, so I love sitting on the sofa, putting on a good recording, and just enjoying the music.",
+              "ko": "예전엔 TV가 있었지만 편안한 분위기를 만들고 가족 간 대화를 늘리려고 과감히 없앴어요."
             },
             {
-              "label": "재충전 마무리",
-              "en": "I really [rested up and recharged my batteries] / without dealing with any traffic or crowds.",
-              "ko": "교통 체증이나 인파에 시달리지 않고 정말 푹 쉬면서 에너지를 재충전했죠."
+              "label": "감정 · 차별화 포인트",
+              "en": "Actually, we used to have a TV in the living room, but I decided to remove it. I wanted to create a more [relaxing atmosphere] and [encourage my family to talk] to each other more.",
+              "ko": "책장과 오디오 덕분에 훨씬 평화롭고 개인적인 공간이 되어 긴 하루 후 긴장을 푸는(unwind) 최고의 장소입니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "So, instead of a TV, we have a bookshelf and an audio system. I think it was a great decision because our living room has become a much more personal and peaceful space. It's definitely my favorite place to [unwind after a long day].",
+              "ko": ""
             }
           ],
           "evolution_log": [
             {
-              "date": "2026-12-26",
-              "version": "v1.0 AL",
-              "note": "오픽노잼 S059·S073 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: TV를 없앤 이유 ➔ 그 결과 바뀐 가족 분위기를 연결하는 차별화 스토리!"
             }
           ]
         },
         {
           "qid": "house-q3",
-          "qtype": "Q3 과거 vs 현재 주거 비교",
-          "question": "Compare the homes people live in today with the homes people lived in the past in your country.",
-          "ih_draft": "These days, most people, including myself, prefer to live in apartments because everything is right there inside the complex, unlike older standalone houses in the past.",
-          "slide_ref": "S074",
+          "qtype": "C1·Q3 동네 장점",
+          "question": "What do you like most about the neighborhood where you live?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
           "yt_expressions_used": [
-            "back in the day",
-            "has become much more common",
-            "thanks to advances in technology"
+            "well known for",
+            "get some fresh air",
+            "Another great thing is",
+            "get almost everything I need"
           ],
-          "version": "v1.0 AL",
+          "version": "v2.0 ChatGPT+YT AL",
           "al_chunks": [
             {
-              "label": "과거 주택 회상",
-              "en": "[Back in the day], a lot of Korean families lived in [standalone houses] / with small yards, and you had to walk far just to buy groceries.",
-              "ko": "예전에는 많은 한국 가족들이 작은 마당이 있는 단독주택에 살았고, 장을 보려면 꽤 멀리 걸어가야 했어요."
+              "label": "도입 · 핵심 답변",
+              "en": "I would say the best thing about my neighborhood is its convenience.",
+              "ko": "우리 동네의 최고 장점은 편리함이에요. IT 기업과 스타트업이 모여 활기차면서도 쉴 공간이 충분한 동네입니다."
             },
             {
-              "label": "현재 스마트 아파트",
-              "en": "Nowadays, high-rise apartments [have become much more common]. / [Thanks to advances in technology], / smart-home systems and all-in-one amenities make daily life [effortless].",
-              "ko": "요즘에는 고층 아파트가 훨씬 더 흔해졌죠. 기술 발전 덕분에 스마트홈 시스템과 올인원 편의시설이 일상을 너무 편하게 해줘요."
+              "label": "상황 전개 · 디테일",
+              "en": "I live in a modern tech city near Seoul, which is [well known for] its IT companies and startups. It's a pretty lively area, but at the same time, it has plenty of places where I can relax.",
+              "ko": "근처에 백화점·대형마트·영화관·맛집·카페와 산책할 공원이 모두 있어요."
             },
             {
-              "label": "마무리",
-              "en": "That's why most people, [including myself], / strongly prefer apartment living today.",
-              "ko": "그래서 저를 포함한 대부분의 사람들이 오늘날 아파트 생활을 훨씬 선호하는 것 같아요."
+              "label": "감정 · 차별화 포인트",
+              "en": "For example, there's a department store, a large supermarket, a movie theater, and lots of restaurants and cafés nearby. There's also a park where I can take a walk or [get some fresh air].",
+              "ko": "게다가 지하철역과 통근 셔틀 정류장이 도보 5분 거리라 멀리 나가지 않고도 필요한 거의 모든 것을 해결할 수 있습니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "[Another great thing is] transportation. The subway station and my company shuttle bus stop are only about a five-minute walk from my apartment. So, I don't have to travel far to [get almost everything I need]. That's probably why I enjoy living here so much.",
+              "ko": ""
             }
           ],
           "evolution_log": [
             {
-              "date": "2026-12-26",
-              "version": "v1.0 AL",
-              "note": "오픽노잼 S074 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 동네 특징 ➔ 생활 편의시설 ➔ 'Another great thing is...'로 교통 장점 자연스럽게 확장!"
             }
           ]
         },
         {
           "qid": "house-q4",
-          "qtype": "Q4 주택시장 이슈 (Q15)",
-          "question": "What are some housing-related issues in your country today? What do you think about them?",
-          "ih_draft": "Ah, yeah, this is a hot topic in Korea. Apartments in Seoul are incredibly expensive, so young people struggle to buy their own homes.",
-          "slide_ref": "S010·S072",
+          "qtype": "C2·Q4 집콕 휴가 활동★",
+          "question": "What do you usually do when you spend your vacation at home?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
           "yt_expressions_used": [
-            "I'd have to say",
-            "incredibly expensive"
+            "fixed schedule",
+            "sleep in (YT)",
+            "kick back (YT)",
+            "recharging my batteries"
           ],
-          "version": "v1.0 AL",
+          "version": "v2.0 ChatGPT+YT AL",
           "al_chunks": [
             {
-              "label": "이슈 도입",
-              "en": "Ah, yeah, [I'd have to say] that's easily [one of the hottest topics] in Korea right now.",
-              "ko": "아, 네, 그건 지금 한국에서 단연 가장 뜨거운 이슈 중 하나라고 말씀드릴 수 있어요."
+              "label": "도입 · 핵심 답변",
+              "en": "Honestly, I don't have a very [fixed schedule] when I spend my vacation at home. That's actually the best part of it.",
+              "ko": "집에서 보내는 휴가의 최고 장점은 정해진 일정이 없다는 거예요(don't have a fixed schedule)."
             },
             {
-              "label": "핵심 문제 (서울 집값)",
-              "en": "Simply put, apartments in and around Seoul have become [incredibly expensive]. / Because of that, a lot of young couples [really struggle to afford] a place of their own.",
-              "ko": "간단히 말해 서울과 수도권 아파트가 믿을 수 없을 정도로 비싸졌거든요. 그래서 많은 젊은 부부들이 내 집 마련에 정말 큰 어려움을 겪고 있어요."
+              "label": "상황 전개 · 디테일",
+              "en": "First of all, I love [sleeping in] and [taking my time] in the morning. I don't have to rush anywhere or worry about work.",
+              "ko": "아침에 늦잠을 자고(sleeping in) 서두르지 않으며, 낮에는 클래식 음악·독서·소파에서 편히 쉬기(kick back)나 가족과 동네 산책·카페를 즐깁니다."
             },
             {
-              "label": "의견 마무리",
-              "en": "I really hope housing policies become [more balanced] / so that young families don't feel [so overwhelmed].",
-              "ko": "젊은 가정들이 너무 부담을 느끼지 않도록 주택 정책이 좀 더 균형 있게 자리 잡았으면 좋겠어요."
+              "label": "감정 · 차별화 포인트",
+              "en": "During the day, I usually listen to classical music, read books, or just [kick back] on the sofa. Sometimes, I spend time with my wife and kids, and we might go for a walk or visit a nearby café.",
+              "ko": "특별한 이벤트가 아니라 속도를 늦추고 소박한 일상 속에서 에너지를 재충전(recharging my batteries)하는 시간이에요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "I also enjoy having some time to myself because my everyday life is pretty busy. For me, a vacation at home isn't about doing something special. It's about slowing down, enjoying simple things, and [recharging my batteries].",
+              "ko": ""
             }
           ],
           "evolution_log": [
             {
-              "date": "2026-12-26",
-              "version": "v1.0 AL",
-              "note": "오픽노잼 S010·S072 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 첫 문장(무계획) + 마지막 문장(recharging my batteries)으로 집콕 휴가의 본질 전달!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q5",
+          "qtype": "C2·Q5 집콕 선호 이유★",
+          "question": "Why do you prefer staying at home rather than traveling during your vacation?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "Don't get me wrong",
+            "follow a tight schedule",
+            "more of a homebody",
+            "peace of mind",
+            "sleep in (YT)"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "Well, I think it's mainly because both my wife and I have pretty busy work schedules. During the week, we have so many things to take care of, both at work and at home. So, when vacation comes around, the last thing I want is another busy schedule.",
+              "ko": "부부 모두 평일 업무와 집안일이 너무 바빠서, 휴가 때만큼은 또 다른 빡빡한 일정을 피하고 싶어요."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "[Don't get me wrong]. I enjoy traveling, but sometimes planning a trip, packing, driving, and following a tight schedule can be exhausting.",
+              "ko": "오해하지 마세요(Don't get me wrong), 여행도 좋아하지만 계획·짐 싸기·운전·빡빡한 일정이 때론 지치거든요."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "On the other hand, when I stay home, I can [sleep in], listen to my favorite music, and [spend quality time] with my family without any pressure.",
+              "ko": "반면 집에 있으면 아무 부담 없이 늦잠·음악·가족 시간을 즐길 수 있어, 나이가 들며 홈바디(homebody)가 되어 화려한 곳보다 마음의 평온(peace of mind)을 더 중시하게 됐습니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "I guess I've become [more of a homebody] as I've gotten older. These days, I value [peace of mind] and genuine relaxation more than going somewhere fancy.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 'Don't get me wrong. I enjoy traveling, but...'으로 균형 잡힌 AL 논리 전개!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q6",
+          "qtype": "C2·Q6 이상적인 집콕 휴가",
+          "question": "Describe your ideal vacation at home.",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "without an alarm clock",
+            "space to myself",
+            "find a good balance",
+            "incredibly relaxing (YT)"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "My ideal vacation at home would be one with absolutely no pressure and no strict schedule.",
+              "ko": "전혀 부담이나 빡빡한 일정 없이 알람 없이 자연스럽게 깨어나 커피 한 잔과 클래식 음악으로 시작하는 휴가가 이상적이에요."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "I'd love to wake up naturally [without an alarm clock], have a nice cup of coffee, and enjoy some classical music in the living room.",
+              "ko": "독서와 휴식, 가족과 공원 산책·맛있는 식사를 즐기면서도 나만의 시간과 공간(space to myself)도 꼭 챙기고 싶습니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "I would spend part of the day reading a book or simply relaxing on the sofa. I also want to have enough time to do things with my family, like going for a walk in the park or having a nice meal together.",
+              "ko": "결국 완벽한 집콕 휴가는 가족 시간과 개인 시간의 좋은 균형을 찾는 거예요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "But I think having some personal time is just as important. Even though I love spending time with my family, I sometimes need a little [space to myself]. At the end of the day, my perfect vacation is all about finding a [good balance] between family time and personal time.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 'Even though I love spending time with my family...'로 가족 시간과 개인 시간의 균형 강조!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q7",
+          "qtype": "C3·Q7 주말 보내는 법",
+          "question": "How do you usually spend your weekends at home?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "a mix of A and B",
+            "road cycling",
+            "clear my head",
+            "take it easy"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "My weekends are usually a mix of relaxing at home and doing some activities outside.",
+              "ko": "주말엔 집에서 쉬는 것과 야외 활동을 섞어 보내요. 토요일 아침엔 아이들과 단지 헬스장에서 운동하거나 공원을 걷고, 친구들과 로드 사이클링으로 머리를 식힙니다(clear my head)."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "On Saturday mornings, I sometimes work out at the gym in my apartment complex with my kids. If the weather is nice, we also enjoy taking a walk in a nearby park. I also enjoy cycling with my friends. I'm quite into [road cycling], so it's a great way to stay active and [clear my head].",
+              "ko": "일요일엔 좀 더 느긋하게 도서관에 가거나 가족 식사·음악 감상을 해요."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "On Sundays, I usually prefer a slower pace. I might visit a library with my family, have a nice meal together, or just spend time at home listening to music.",
+              "ko": "바쁜 한 주를 보낸 뒤엔 너무 많은 계획 없이 여유롭게(take it easy) 쉬는 게 좋습니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "I don't really like having too many plans on weekends. After a busy week, I just want to [take it easy] and enjoy my free time.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 실제 취미(로드 사이클링) + clear my head로 신체 활동과 정신 재충전을 연결!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q8",
+          "qtype": "C3·Q8 가족과 집에서 하는 일",
+          "question": "What do you usually do with your family at home?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "quite a bit of patience",
+            "be distracted by",
+            "stay connected as a family",
+            "spend quality time (YT)"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "Well, our family has a pretty simple but enjoyable routine at home.",
+              "ko": "우리 가족은 소박하지만 즐거운 집 루틴이 있어요. 가끔 인내심이 필요하지만(takes quite a bit of patience) 아이들 수학 공부를 도와주는 시간을 즐깁니다."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "One thing I often do is help my kids with their math studies. Sometimes it takes [quite a bit of patience], but I actually enjoy spending that time with them.",
+              "ko": "거실에 TV가 없어 휴대폰이나 TV에 방해받지 않고 서로의 일상을 나누기 쉬워요."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "We also try to spend time together without being [distracted by] our phones or television. As I mentioned, we don't have a TV in our living room anymore, so it's easier for us to talk and share what's going on in our lives. On weekends, we sometimes work out together or visit a nearby library.",
+              "ko": "특별해 보이지 않을지 몰라도 이런 소소한 순간들이 가족의 유대감을 지켜준다고 생각합니다(stay connected)."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "I think these little everyday moments are really important. They may not seem like anything special, but they help us [stay connected as a family].",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 'They may not seem like anything special, but...'로 평범한 일상에 AL급 의미 부여!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q9",
+          "qtype": "C3·Q9 집에서 스트레스 해소",
+          "question": "What do you do to relax and relieve stress at home?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "relieve stress",
+            "particularly fond of",
+            "more than just a hobby",
+            "clear my mind"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "For me, listening to classical music is probably the best way to [relieve stress].",
+              "ko": "저에게 최고의 스트레스 해소법은 퇴근 후 소파에 앉아 오디오로 클래식 음악을 듣는 거예요."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "After a long day at work, I usually sit on my sofa, turn on my audio system, and listen to a piece of music that I really enjoy.",
+              "ko": "잠시 속도를 늦추고 일을 잊게 해주고, 여유가 있을 땐 독서나 영어 공부도 즐깁니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "I'm [particularly fond of] classical music because it helps me slow down and forget about work for a while. Sometimes, I listen to a whole album without doing anything else. I just focus on the music and enjoy the moment. I also like reading books or studying English when I have some extra time.",
+              "ko": "음악은 단순한 취미 그 이상(more than just a hobby)으로 머리를 비우고 에너지를 되찾는 최고의 방법이에요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "I guess everyone has their own way of dealing with stress, but for me, music is [more than just a hobby]. It's a great way to [clear my mind] and get my energy back.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 음악 취미와 감정을 연결하고 'more than just a hobby'로 힘 있게 마무리!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q10",
+          "qtype": "C4·Q10 기억 경험(19층 화재경보)★★",
+          "question": "Tell me about a memorable experience you had at home.",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "fire alarm went off",
+            "evacuate the building",
+            "pretty startled",
+            "it turned out that (YT)",
+            "false alarm"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "One experience I will never forget happened in the middle of the night when my family and I were living in an apartment on the 19th floor.",
+              "ko": "19층 아파트에 살던 시절 한밤중에 갑자기 화재 경보가 울려(fire alarm went off) 건물 대피 방송이 나왔던 기억을 절대 잊을 수 없어요."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "Suddenly, the [fire alarm went off], and we heard an announcement telling everyone to [evacuate the building].",
+              "ko": "너무 놀랐지만(pretty startled) 서둘러 가족을 챙겨 엘리베이터 대신 계단으로 내려갔습니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "To be honest, I was [pretty startled] because it was completely unexpected. I quickly got my family together, and we went down the stairs instead of taking the elevator.",
+              "ko": "알고 보니(It turned out that) 건물 시스템 오작동으로 인한 오경보(false alarm)였지만, 비상구 확인과 위기 시 침착함의 중요성을 배운 값진 경험이었어요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "It [turned out that] the alarm had been triggered by a malfunction in the building's system. So, fortunately, there was no actual fire. Even though it was a [false alarm], the experience was quite stressful. But it taught us an important lesson about emergency exits and how to stay calm in an unexpected situation.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 상황(19층) ➔ 사건(화재경보) ➔ 행동(계단 대피) ➔ 결과·교훈(오경보·침착함) 4단 공식!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q11",
+          "qtype": "C4·Q11 집 돌발 문제 해결★",
+          "question": "Have you ever experienced an unexpected problem at home? What happened?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "all of a sudden",
+            "follow the instructions",
+            "malfunction",
+            "safety procedures",
+            "be prepared"
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "Yes, I have. Actually, I remember one incident that happened late at night in our apartment building.",
+              "ko": "늦은 밤 갑자기(All of a sudden) 아파트 화재 경보가 울려 즉시 대피하라는 방송이 나온 돌발 상황이 있었어요."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "[All of a sudden], the fire alarm started ringing, and an announcement told residents to leave the building immediately. My family was obviously worried, but we tried to stay calm and [follow the instructions]. We left our apartment and used the stairs to get outside safely.",
+              "ko": "가족 모두 걱정했지만 침착하게 안내에 따라 계단으로 안전하게 대피했고, 나중에 시스템 오작동(malfunctioned)으로 밝혀졌습니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "Later, we found out that it wasn't a real emergency. The building's fire alarm system had malfunctioned. It was definitely an unexpected and stressful experience, especially because it happened in the middle of the night.",
+              "ko": "그 일 이후 비상구와 안전 절차(safety procedures)에 더 신경 쓰게 되었고, 당황하기보다 미리 대비하는 게 훨씬 낫다고 느꼈어요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "Since then, I've paid more attention to emergency exits and [safety procedures]. I think it's always better to [be prepared] than to panic when something unexpected happens.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: Q10과 같은 사건이지만 '돌발 문제에 침착하게 대응한 과정'에 초점을 맞춘 변형 전략!"
+            }
+          ]
+        },
+        {
+          "qid": "house-q12",
+          "qtype": "C4·Q12 주거 라이프스타일 변화★",
+          "question": "How has your lifestyle at home changed over the years?",
+          "ih_draft": "(1순위 ChatGPT AL + 유튜브 추천 AL 표현 결합 스크립트)",
+          "slide_ref": "ChatGPT AL + YT",
+          "yt_expressions_used": [
+            "getting rid of the TV",
+            "priorities have changed",
+            "personal growth",
+            "I used to..., but now..."
+          ],
+          "version": "v2.0 ChatGPT+YT AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "My lifestyle at home has changed quite a bit over the years, especially after I got married and had kids.",
+              "ko": "결혼하고 아이를 낳은 뒤 집에서의 생활 방식이 많이 바뀌었어요. 어릴 땐 그저 TV를 보며 쉬기만 했습니다."
+            },
+            {
+              "label": "상황 전개 · 디테일",
+              "en": "When I was younger, I didn't really think much about how I used my free time at home. I just wanted to relax and watch TV.",
+              "ko": "하지만 지금은 거실 TV를 없애고 책장과 오디오를 두어 클래식·독서·가족 대화에 더 많은 시간을 써요."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "But these days, I try to spend more meaningful time with my family. One interesting change we made was [getting rid of the TV] in our living room. Instead, we put in a bookshelf and an audio system. Now, I spend more time listening to classical music, reading, and talking with my family.",
+              "ko": "나이가 들면서 우선순위가 바뀌어(priorities have changed) 단순 오락보다 가족 시간·개인 성장·평화로운 가정을 훨씬 더 소중히 여기게 됐습니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "I think my [priorities have changed] as I've gotten older. I used to focus more on entertainment, but now I value family time, [personal growth], and a peaceful home environment much more.",
+              "ko": ""
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-27",
+              "version": "v2.0 ChatGPT+YT AL",
+              "note": "1순위 Merge 규칙 적용 · Speaking Point: 단순 집 구조 변화가 아닌 삶의 가치관 변화('I used to..., but now...')로 AL 격상!"
             }
           ]
         }
       ],
-      "version": "v1.0 AL",
+      "version": "v2.0 ChatGPT+YT AL",
       "ih_script": "I live with my family in a 3-bedroom apartment. Today's apartments have a gym, small library, convenience store, and academies right inside, and there is a department store and movie theater nearby.",
       "al_chunks": [
         {
-          "label": "집 구조 · 안식처",
-          "en": "I live with my family in a [cozy 3-bedroom apartment], / and honestly, it's [my true safe haven].",
-          "ko": "가족들과 아늑한 방 3개짜리 아파트에 살고 있는데, 솔직히 저에게는 진정한 안전한 안식처예요."
+          "label": "도입 · 핵심 답변",
+          "en": "Well, I live in a [three-bedroom apartment] in a modern tech city near Seoul with my wife and our two sons.",
+          "ko": "아내와 두 아들과 함께 수도권 IT 신도시의 방 3개짜리 아파트에 살고 있어요."
         },
         {
-          "label": "단지·주변 편의시설",
-          "en": "[What I also love is that] everything is [right at my doorstep] / — there's a gym, a small library, and a convenience store inside the complex, / plus a department store and theater nearby.",
-          "ko": "또 좋은 점은 필요한 게 바로 문 앞에 다 있다는 거예요. 단지 안에 헬스장, 작은 도서관, 편의점이 있고 근처에 백화점과 영화관도 있거든요."
+          "label": "상황 전개 · 디테일",
+          "en": "One thing I really like about our apartment is that it feels [spacious and comfortable]. We have a cozy living room, which is probably my favorite part of the house. It has a big sofa, a bookshelf, and a nice audio system.",
+          "ko": "넓고 편안한 거실에 큰 소파, 책장, 좋은 오디오 시스템이 있는 점이 가장 마음에 들어요."
         },
         {
-          "label": "마무리",
-          "en": "It's [super convenient] for raising a family, / so I can't imagine moving anywhere else.",
-          "ko": "가족이 살기에 너무 편리해서 다른 곳으로 이사 가는 건 상상도 안 돼요."
+          "label": "감정 · 차별화 포인트",
+          "en": "Actually, I [got rid of] our TV a while ago because I wanted to [spend more quality time] with my family instead of just watching television. Now, we have more room for books and music.",
+          "ko": "TV만 보는 대신 가족과 의미 있는 시간(spend quality time)을 보내려고 얼마 전 TV를 없애고 책과 음악 공간을 넓혔습니다."
+        },
+        {
+          "label": "AL 마무리 · 정리",
+          "en": "Overall, our apartment is not just a place to sleep. It's [our little sanctuary] where we can relax, enjoy music, and spend time together as a family.",
+          "ko": "우리 집은 단순한 잠자리가 아니라 쉬고 음악을 즐기며 가족이 함께하는 작은 안식처(little sanctuary)예요."
         }
       ],
       "key_expressions": [
-        "What I also love is that",
-        "super convenient"
+        "our little sanctuary",
+        "get rid of the TV",
+        "homebody",
+        "Don't get me wrong",
+        "sleep in (YT)",
+        "kick back (YT)",
+        "peace of mind",
+        "fire alarm went off",
+        "false alarm",
+        "it turned out that (YT)",
+        "priorities have changed"
       ],
       "evolution_log": [
         {
           "date": "2026-12-26",
           "version": "v1.0 AL",
           "note": "오픽노잼 S065·S066·S134 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
+        },
+        {
+          "date": "2026-12-27",
+          "version": "v2.0 ChatGPT+YT AL",
+          "note": "1순위 Merge 규칙 적용: ChatGPT 집에서 보내는 휴가 12대 AL 질문(4 Combos + 19층 화재 오경보★★ + 전략 치트시트) 결합 완료"
         }
       ],
-      "source_priority": "🥈 Priority 2 · 오픽노잼 PPT + YT AL"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "Combo 1. TV 없는 거실 & 우리만의 안식처",
+            "summary": "방 3개 아파트 · 거실 TV 제거 ➔ 책장+오디오+클래식 음반 배치 · 도보 5분 교통/편의시설",
+            "apply_to": "Q1, Q2, Q3, Q12"
+          },
+          {
+            "title": "Combo 2. 무계획 집콕 휴가 & 홈바디",
+            "summary": "맞벌이 바쁜 평일 ➔ 휴가엔 알람 없이 늦잠·클래식·독서·가족 산책 · 가족 시간 vs 개인 시간 균형",
+            "apply_to": "Q4, Q5, Q6"
+          },
+          {
+            "title": "Combo 3. 가족 일상 & 로드 사이클링",
+            "summary": "토요일 단지 헬스장·로드 사이클링 · 아이들 수학 공부 지도 · TV 없이 대화하는 소소한 일상",
+            "apply_to": "Q7, Q8, Q9"
+          },
+          {
+            "title": "Combo 4. 19층 한밤중 화재 오경보 대피★★",
+            "summary": "19층 한밤중 화재 경보 ➔ 계단 대피 ➔ 시스템 오작동 오경보 판명 ➔ 비상구·침착함 교훈",
+            "apply_to": "Q10, Q11"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "I'm such a homebody.",
+            "ko": "나는 집에 있는 걸 정말 좋아해. (Q4, Q5)"
+          },
+          {
+            "en": "I don't have a fixed schedule.",
+            "ko": "정해진 일정이 없다. (Q4, Q6)"
+          },
+          {
+            "en": "Don't get me wrong. I enjoy traveling, but following a tight schedule can be exhausting.",
+            "ko": "오해하지 마, 여행도 좋아하지만 빡빡한 일정은 지칠 수 있어. (Q5)"
+          },
+          {
+            "en": "I love sleeping in, kicking back on the sofa, and recharging my batteries.",
+            "ko": "늦잠 자고 소파에 편히 쉬며 에너지를 재충전하는 걸 좋아해. (Q4, Q6)"
+          },
+          {
+            "en": "It's our little sanctuary where we can unwind after a long day.",
+            "ko": "긴 하루 후 긴장을 풀 수 있는 우리만의 작은 안식처야. (Q1, Q2)"
+          },
+          {
+            "en": "They may not seem like anything special, but they help us stay connected as a family.",
+            "ko": "특별해 보이지 않지만 가족의 유대감을 유지해 주는 소중한 순간들이야. (Q8)"
+          },
+          {
+            "en": "Suddenly, the fire alarm went off, and we had to evacuate the building.",
+            "ko": "갑자기 화재 경보가 울려 건물에서 대피해야 했어. (Q10, Q11)"
+          },
+          {
+            "en": "It turned out that it was a false alarm, but it taught us how to stay calm.",
+            "ko": "알고 보니 오경보였지만 침착함을 유지하는 교훈을 얻었어. (Q10, Q11)"
+          },
+          {
+            "en": "As I've gotten older, I value peace of mind more than going somewhere fancy.",
+            "ko": "나이가 들면서 화려한 곳에 가는 것보다 마음의 평온을 더 중시하게 됐어. (Q5, Q12)"
+          },
+          {
+            "en": "I used to focus on entertainment, but now I value family time and personal growth.",
+            "ko": "예전엔 오락에 집중했지만 지금은 가족 시간과 개인 성장을 더 소중히 여겨. (Q12)"
+          }
+        ],
+        "applied_questions": [
+          {
+            "q": "주거 환경 변화 / 가족과 보내는 시간 / 집안 돌발 사고",
+            "angle": "Q12(TV 제거·가치관 변화) · Q8(가족 대화·수학 지도) · Q10~11(19층 화재 오경보) 재활용!"
+          }
+        ],
+        "study_strategy": [
+          "4단계 연습 전략: ① 12개 스토리 이해 ➔ ② 핵심 단어 4~5개만 보고 말하기(키워드/Blind 모드) ➔ ③ 질문 변형 응용 ➔ ④ 돌발 질문은 [상황 ➔ 행동 ➔ 결과 ➔ 느낌] 4단 공식 적용.",
+          "핵심 최우선 암기(★): Q1(우리만의 안식처), Q2(TV 제거 거실), Q4~5(무계획 홈바디 + Don't get me wrong), Q10~11(19층 화재 오경보 4단 공식), Q12(I used to..., but now...)."
+        ]
+      }
     },
     {
       "id": "survey-music",
