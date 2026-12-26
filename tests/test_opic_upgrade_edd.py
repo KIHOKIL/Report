@@ -208,6 +208,46 @@ def test_gate7_custom_qa_import():
     print("✅ PASS | Gate 7: ChatGPT/Custom Q&A Import (Auto-Chunking · Preserves Wording · Grammar QA · 0% PII)")
 
 
+def test_gate8_approved_as_is_to_be_apply():
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        sj = tmp / "stories.json"
+        sjs = tmp / "stories_data.js"
+        shutil.copy(REPO_ROOT / "study" / "opic" / "my-story" / "stories.json", sj)
+        approved_chunks = [
+            {"label": "도입", "en": "I had a unbelievable espresso with Kiho Kil from Samsung, and it really [suited my mood].", "ko": "기분에 딱 맞는 에스프레소를 마셨어요."},
+            {"label": "마무리", "en": "Looking back, it helped me [unwind] and recharge.", "ko": "돌이켜보면 긴장을 풀고 재충전할 수 있었어요."},
+        ]
+        body = (
+            "[승인반영] mode: apply-approved\n"
+            "대상 테마: survey-cafe-cooking\n"
+            "대상 질문: cafe-q1\n"
+            "사유: YouTube 표현(suit my mood) 1회성 이식 승인\n"
+            "추가 표현: suit my mood (YT), looking back (YT)\n"
+            "승인 JSON:\n"
+            + json.dumps(approved_chunks, ensure_ascii=False)
+        )
+        res = ms.apply_mystory_update(
+            raw_title="[MyStory] [승인반영] 카페 Q1 YouTube 표현 이식",
+            body=body,
+            actor="KIHOKIL",
+            api_key="",
+            stories_json=sj,
+            stories_js=sjs,
+            mywiki_root=tmp,
+        )
+        assert res["story_id"] == "survey-cafe-cooking"
+        after = json.loads(sj.read_text(encoding="utf-8"))
+        cafe = next(s for s in after["stories"] if s["id"] == "survey-cafe-cooking")
+        q1 = next(q for q in cafe["questions"] if q["qid"] == "cafe-q1")
+        q1_txt = json.dumps(q1, ensure_ascii=False)
+        assert "an unbelievable espresso" in q1_txt, f"Grammar QA missed error: {q1_txt}"
+        assert "Kiho Kil" not in q1_txt and "Samsung" not in q1_txt, "PII leaked in approved apply!"
+        assert "suited my mood" in q1_txt, "Approved wording not preserved!"
+        assert "suit my mood (YT)" in q1["yt_expressions_used"]
+    print("✅ PASS | Gate 8: Human-in-the-Loop Approved As-Is/To-Be Apply (Preserves Approved Wording · Grammar QA · 0% PII)")
+
+
 if __name__ == "__main__":
     test_gate1_duplicate_video_blocking()
     test_gate2_grammar_qa()
@@ -216,4 +256,5 @@ if __name__ == "__main__":
     test_gate5_pwa_and_non_interference()
     test_gate6_al_variant_generation()
     test_gate7_custom_qa_import()
-    print("\n🎉 ALL 7 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")
+    test_gate8_approved_as_is_to_be_apply()
+    print("\n🎉 ALL 8 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")

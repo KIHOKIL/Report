@@ -345,6 +345,36 @@ def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
     return dest_file.relative_to(mywiki_root).as_posix()
 
 
+def is_apply_approved_mode(raw_title: str, body: str) -> bool:
+    comb = f"{raw_title}\n{body}".lower()
+    return "[승인반영]" in comb or "mode: apply-approved" in comb
+
+
+def parse_approved_fields(body: str) -> Dict[str, Any]:
+    qid = ""
+    reason = "사용자 승인 To-Be 반영"
+    added_exprs: List[str] = []
+    chunks: List[Dict[str, str]] = []
+    m_q = re.search(r"대상\s*질문\s*:\s*([^\n]+)", body)
+    if m_q:
+        qid = m_q.group(1).strip()
+    m_r = re.search(r"사유\s*:\s*([^\n]+)", body)
+    if m_r:
+        reason = m_r.group(1).strip()
+    m_e = re.search(r"추가\s*표현\s*:\s*([^\n]+)", body)
+    if m_e:
+        added_exprs = [x.strip() for x in m_e.group(1).split(",") if x.strip()]
+    m_j = re.search(r"승인\s*JSON\s*:\s*(\[[\s\S]*\])", body)
+    if m_j:
+        try:
+            parsed = json.loads(m_j.group(1).strip())
+            if isinstance(parsed, list):
+                chunks = [c for c in parsed if isinstance(c, dict) and c.get("en")]
+        except Exception:
+            chunks = []
+    return {"qid": qid, "reason": reason, "added_exprs": added_exprs, "chunks": chunks}
+
+
 def apply_mystory_update(
     raw_title: str,
     body: str,
@@ -365,7 +395,47 @@ def apply_mystory_update(
     new_ver = bump_version(target.get("version", "v1.0 IH"))
     grammar_notes: List[str] = []
 
-    if is_custom_qa_mode(raw_title, body):
+
+    if is_apply_approved_mode(raw_title, body):
+        ap = parse_approved_fields(body)
+        if not ap["chunks"]:
+            raise ValueError("승인 JSON 청크가 비어 있습니다.")
+        cleaned_chunks = []
+        for ch in ap["chunks"]:
+            en_clean = sanitize_public_text(ch.get("en", ""))
+            en_fixed, g_notes = yt_agent.sanitize_english_grammar(en_clean)
+            grammar_notes.extend(g_notes)
+            cleaned_chunks.append({
+                "label": sanitize_public_text(ch.get("label", "Part")),
+                "en": en_fixed,
+                "ko": yt_agent.sanitize_english_grammar(sanitize_public_text(ch.get("ko", "")))[0],
+            })
+        q_list = target.get("questions", [])
+        q_match = next((qi for qi in q_list if qi.get("qid", "").lower() == ap["qid"].lower()), None)
+        if q_match is None and q_list:
+            q_match = next((qi for qi in q_list if qi.get("qid", "").lower() in combined.lower()), q_list[0])
+        if q_match is not None:
+            q_match["version"] = bump_version(q_match.get("version", "v2.0 AL"))
+            q_match["al_chunks"] = cleaned_chunks
+            if ap["added_exprs"]:
+                existing = q_match.setdefault("yt_expressions_used", [])
+                for ex in ap["added_exprs"]:
+                    ex_c = sanitize_public_text(ex)
+                    if ex_c and ex_c not in existing:
+                        existing.append(ex_c)
+            q_match.setdefault("evolution_log", []).append({
+                "date": today,
+                "version": q_match["version"],
+                "note": f"✅ 승인 반영: {sanitize_public_text(ap['reason'])}",
+            })
+            if q_list and q_match is q_list[0]:
+                target["al_chunks"] = cleaned_chunks
+        else:
+            target["al_chunks"] = cleaned_chunks
+        target["version"] = new_ver
+        change_summary = f"✅ 승인 반영 ({q_match['qid'] if q_match else target['id']}): {sanitize_public_text(ap['reason'])}"
+        target.setdefault("evolution_log", []).append({"date": today, "version": new_ver, "note": change_summary})
+    elif is_custom_qa_mode(raw_title, body):
         fields = parse_custom_qa_fields(body)
         raw_chunks = split_english_into_chunks(fields["answer_en"], fields["answer_ko"])
         cleaned_chunks = []

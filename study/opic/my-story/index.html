@@ -57,9 +57,19 @@
   .btn.purple { background:var(--purple); color:#fff; border-color:var(--purple); }
   .btn.emerald { background:#ecfdf5; color:var(--emerald); border-color:#a7f3d0; }
   .btn.danger { background:#fee2e2; color:var(--rose); border-color:#fecaca; }
-  .ai-gen-box { display:none; background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid var(--purple); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
-  .ai-gen-box.open { display:block; }
-  .ai-gen-box select, .ai-gen-box input { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.5px; background:#fff; margin-bottom:9px; }
+  .hitl-box { display:none; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid var(--accent); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .hitl-box.open { display:block; }
+  .hitl-box.yt-theme { background:#f5f3ff; border-color:#ddd6fe; border-left-color:var(--purple); }
+  .hitl-box select, .hitl-box input, .hitl-box textarea { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.3px; background:#fff; margin-bottom:8px; }
+  .diff-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+  @media (max-width:720px){ .diff-grid { grid-template-columns:1fr; } }
+  .diff-col { border-radius:10px; padding:11px 13px; font-size:13px; line-height:1.6; }
+  .diff-col.asis { background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d; }
+  .diff-col.tobe { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+  .diff-col h5 { margin:0 0 6px; font-size:12px; font-weight:700; text-transform:uppercase; }
+  .yt-pick-list { max-height:150px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#fff; border:1px solid #ddd6fe; border-radius:8px; margin-bottom:8px; }
+  .yt-pick-item { display:inline-flex; align-items:center; gap:5px; font-size:12px; padding:4px 9px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer; }
+  .yt-pick-item input { width:auto; margin:0; }
   .custom-qa-box { display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-left:4px solid var(--emerald); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
   .custom-qa-box.open { display:block; }
   .custom-qa-box input, .custom-qa-box textarea, .custom-qa-box select { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.5px; background:#fff; margin-bottom:8px; }
@@ -159,17 +169,63 @@
           <p id="st-outline" style="margin:0;font-size:13.2px;color:var(--text-2);"></p>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button class="btn emerald" style="font-weight:700;" onclick="toggleCustomQaBox()">📝 ChatGPT/외부 Q&amp;A 붙여넣기</button>
-          <button class="btn primary" onclick="openQuestionUpdate()">✏️ 이 질문 1차 AL 업데이트</button>
-          <button class="btn purple" onclick="toggleAiGenBox()">✨ AI 새 각도 생성</button>
+          <button class="btn purple" style="font-weight:700;" onclick="toggleYtTransplantBox()">🧬 YouTube 표현 이식</button>
+          <button class="btn primary" style="font-weight:700;" onclick="toggleEditDiffBox()">✏️ 답변 수정 / 보완</button>
+          <button class="btn emerald" style="font-weight:700;" onclick="toggleCustomQaBox()">📝 ChatGPT/외부 Q&amp;A 추가</button>
         </div>
       </div>
 
+      <!-- PANEL 1: 1회성 YouTube 표현 이식 (리포트 승인 후 반영) -->
+      <div class="hitl-box yt-theme" id="yt-transplant-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;color:#4c1d95;">🧬 YouTube 강의 표현 1회성 이식 (변경 리포트 확인 ➔ 승인 후 반영)</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn" style="padding:3px 8px;font-size:11.5px;" onclick="configureGeminiKey()">🔑 Gemini 키</button>
+            <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleYtTransplantBox()">닫기</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <select id="yt-theme-sel" onchange="populateQuestionSelect('yt-theme-sel','yt-q-sel')"></select>
+          <select id="yt-q-sel"></select>
+        </div>
+        <input type="search" id="yt-expr-search" placeholder="이식할 YouTube 표현 검색 (예: unwind, looking back, mood, hectic)..." oninput="renderYtPickList(this.value)">
+        <div class="yt-pick-list" id="yt-pick-list"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn purple" id="btn-yt-preview" onclick="runHitlPreview('yt')">🔍 변경 리포트 (As-Is vs To-Be) 생성</button>
+        </div>
+        <div id="yt-diff-area" style="display:none;margin-top:10px;"></div>
+        <div id="yt-status" style="margin-top:7px;font-size:12.5px;color:#4c1d95;"></div>
+      </div>
+
+      <!-- PANEL 2: 답변 수정 / 보완 (테마/질문 선택 + As-Is / To-Be 비교 승인) -->
+      <div class="hitl-box" id="edit-diff-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;color:#1e3a8a;">✏️ 답변 수정 / 보완 (As-Is vs To-Be 비교 ➔ 승인 후 반영)</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn" style="padding:3px 8px;font-size:11.5px;" onclick="configureGeminiKey()">🔑 Gemini 키</button>
+            <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleEditDiffBox()">닫기</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <select id="ed-theme-sel" onchange="populateQuestionSelect('ed-theme-sel','ed-q-sel')"></select>
+          <select id="ed-q-sel"></select>
+        </div>
+        <textarea id="ed-note" rows="2" placeholder="어떻게 수정/보완할지 입력하세요 (예: 어제 친구와 카페에서 대화한 에피소드를 자연스럽게 추가해줘)"></textarea>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn primary" id="btn-ed-preview" onclick="runHitlPreview('edit')">🔍 AI As-Is / To-Be 비교 생성</button>
+          <button type="button" class="btn" onclick="openManualToBeEditor()">✍️ To-Be 직접 손수정 (키 불필요)</button>
+        </div>
+        <div id="ed-diff-area" style="display:none;margin-top:10px;"></div>
+        <div id="ed-status" style="margin-top:7px;font-size:12.5px;color:#1e3a8a;"></div>
+      </div>
+
+      <!-- PANEL 3: ChatGPT 등 외부 Q&A 추가 (테마 선택) -->
       <div class="custom-qa-box" id="custom-qa-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:14px;color:#065f46;">📝 ChatGPT · Claude 등 외부 LLM 질문/답변 추가 ➔ 바로 쉐도잉</strong>
+          <strong style="font-size:14px;color:#065f46;">📝 ChatGPT · Claude 등 외부 Q&amp;A 추가 ➔ 바로 쉐도잉</strong>
           <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleCustomQaBox()">닫기</button>
         </div>
+        <select id="cqa-theme-sel"></select>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input type="text" id="cqa-label" placeholder="질문 유형 라벨 (예: 💬 ChatGPT · Q4 영화 추천)">
           <select id="cqa-source">
@@ -187,26 +243,6 @@
           <button type="button" class="btn" style="border-color:#047857;color:#047857;" onclick="saveCustomQaCloud()">💾 GitHub &amp; MyWiki 영구 저장 ([MyStory])</button>
         </div>
         <div id="cqa-status" style="margin-top:7px;font-size:12.5px;color:#065f46;"></div>
-      </div>
-
-      <div class="ai-gen-box" id="ai-gen-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:14px;color:#4c1d95;">✨ 이 테마에 새로운 AL 예상 질문 &amp; 답변 추가 생성</strong>
-          <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleAiGenBox()">닫기</button>
-        </div>
-        <select id="ai-angle">
-          <option value="콤보 1: 묘사·습관 AL 심화">🎯 콤보 1 — 묘사·습관 AL 심화</option>
-          <option value="콤보 2: 과거 vs 현재 비교·변화 AL">⏳ 콤보 2 — 과거 vs 현재 비교·변화 AL</option>
-          <option value="콤보 3: 돌발·문제해결 에피소드 AL">💥 콤보 3 — 돌발·문제해결 에피소드 AL</option>
-          <option value="Q14~15: 사회 트렌드·이슈 의견 AL">🗣️ Q14~15 — 사회 트렌드·이슈 의견 AL</option>
-        </select>
-        <input type="text" id="ai-hint" placeholder="넣고 싶은 개인 힌트 1줄 (선택)">
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="btn purple" onclick="generateAlCloud()">🚀 클라우드 AI 생성 &amp; 영구 저장 ([MyStory])</button>
-          <button type="button" class="btn" style="border-color:#6d28d9;color:#6d28d9;" id="btn-instant-ai" onclick="generateAlInstant()">⚡ 5초 즉석 생성 (브라우저 Gemini)</button>
-          <button type="button" class="btn" style="font-size:11.5px;" onclick="configureGeminiKey()">🔑 Gemini 키 설정</button>
-        </div>
-        <div id="ai-gen-status" style="margin-top:8px;font-size:12.5px;color:#4c1d95;"></div>
       </div>
 
       <details class="strategy-box" id="strategy-box" style="display:none;">
@@ -293,9 +329,10 @@
   </div>
 </div>
 
-<script src="stories_data.js?v=20261227-111"></script>
-<script src="dictionary_data.js?v=20261227-111"></script>
-<script src="../../../assets/pwa_shell.js?v=20261227-111"></script>
+<script src="stories_data.js?v=20261227-hitl"></script>
+<script src="dictionary_data.js?v=20261227-hitl"></script>
+<script src="../overall_data.js?v=20261227-hitl"></script>
+<script src="../../../assets/pwa_shell.js?v=20261227-hitl"></script>
 <script>
 (function(){
   var DATA = window.OPIC_MY_STORIES || { survey_profile:{selected_topics:[]}, stories:[] };
@@ -303,11 +340,13 @@
   var REP_KEY = "opic_mystory_reps_v2";
   var LOCAL_VAR_KEY = "opic_mystory_local_variants_v2";
   var CUSTOM_QA_KEY = "opic_mystory_custom_qa_v1";
+  var APPROVED_KEY = "opic_mystory_approved_edits_v1";
   var GEMINI_KEY_STORE = "opic_mystory_gemini_key_v1";
-  var reps = {}, localVars = {}, customQas = {};
+  var reps = {}, localVars = {}, customQas = {}, approvedEdits = {};
   try { reps = JSON.parse(localStorage.getItem(REP_KEY) || "{}"); } catch(e) {}
   try { localVars = JSON.parse(localStorage.getItem(LOCAL_VAR_KEY) || "{}"); } catch(e) {}
   try { customQas = JSON.parse(localStorage.getItem(CUSTOM_QA_KEY) || "{}"); } catch(e) {}
+  try { approvedEdits = JSON.parse(localStorage.getItem(APPROVED_KEY) || "{}"); } catch(e) {}
 
   var activeBucket = "all";
   var currentTheme = themes[0] || null;
@@ -344,7 +383,16 @@
 
   function getThemeQuestions(th){
     if(!th) return [];
-    var base = th.questions || [];
+    var base = (th.questions || []).map(function(q){
+      var ov = approvedEdits[th.id + "::" + q.qid];
+      if(!ov) return q;
+      return Object.assign({}, q, {
+        al_chunks: ov.al_chunks || q.al_chunks,
+        yt_expressions_used: ov.yt_expressions_used || q.yt_expressions_used,
+        version: ov.version || q.version,
+        evolution_log: (q.evolution_log || []).concat(ov.log_entry ? [ov.log_entry] : [])
+      });
+    });
     var extra = (th.al_variants || []).map(function(v, i){
       return { qid: v.id || ("var_" + i), qtype: "✨ " + (v.angle || "추가 AL"), question: v.question || "", ih_draft: th.ih_script || "", slide_ref: "AI 추가 생성", yt_expressions_used: v.key_expressions || [], version: "v1.0 AI", al_chunks: v.chunks || [], evolution_log: [{date:v.created||"", version:"AI", note:v.angle||""}], _ai:true };
     });
@@ -508,8 +556,85 @@
     document.getElementById("btn-blur").textContent = {full:"👁️ 암기: 전체", keywords:"🧩 암기: 키워드", blind:"🙈 암기: Blind"}[blurMode];
     renderView();
   };
-  window.toggleAiGenBox = function(){ document.getElementById("ai-gen-box").classList.toggle("open"); };
-  window.toggleCustomQaBox = function(){ document.getElementById("custom-qa-box").classList.toggle("open"); };
+  function populateThemeSelects(){
+    ["yt-theme-sel", "ed-theme-sel", "cqa-theme-sel"].forEach(function(id){
+      var sel = document.getElementById(id);
+      if(!sel) return;
+      var curVal = currentTheme ? currentTheme.id : (themes[0] && themes[0].id);
+      sel.innerHTML = themes.map(function(t){
+        return '<option value="' + esc(t.id) + '">' + esc(t.topic.split("(")[0].trim()) + ' (' + getThemeQuestions(t).length + '문항)</option>';
+      }).join("");
+      if(curVal) sel.value = curVal;
+    });
+    populateQuestionSelect("yt-theme-sel", "yt-q-sel");
+    populateQuestionSelect("ed-theme-sel", "ed-q-sel");
+  }
+
+  window.populateQuestionSelect = function(themeSelId, qSelId){
+    var tId = (document.getElementById(themeSelId) || {}).value;
+    var th = themes.find(function(t){ return t.id === tId; }) || currentTheme;
+    var qSel = document.getElementById(qSelId);
+    if(!qSel || !th) return;
+    var qs = getThemeQuestions(th);
+    qSel.innerHTML = qs.map(function(q){
+      return '<option value="' + esc(q.qid) + '">' + esc(q.qtype) + ' — ' + esc((q.question || "").slice(0, 48)) + '</option>';
+    }).join("");
+    if(currentTheme && th.id === currentTheme.id && currentQ()){
+      qSel.value = currentQ().qid;
+    }
+  };
+
+  function closeAllPanels(exceptId){
+    ["yt-transplant-box", "edit-diff-box", "custom-qa-box"].forEach(function(id){
+      if(id !== exceptId){
+        var el = document.getElementById(id);
+        if(el) el.classList.remove("open");
+      }
+    });
+  }
+
+  window.toggleYtTransplantBox = function(){
+    closeAllPanels("yt-transplant-box");
+    var el = document.getElementById("yt-transplant-box");
+    el.classList.toggle("open");
+    if(el.classList.contains("open")){
+      populateThemeSelects();
+      renderYtPickList(document.getElementById("yt-expr-search").value || "");
+    }
+  };
+
+  window.toggleEditDiffBox = function(){
+    closeAllPanels("edit-diff-box");
+    var el = document.getElementById("edit-diff-box");
+    el.classList.toggle("open");
+    if(el.classList.contains("open")) populateThemeSelects();
+  };
+
+  window.toggleCustomQaBox = function(){
+    closeAllPanels("custom-qa-box");
+    var el = document.getElementById("custom-qa-box");
+    el.classList.toggle("open");
+    if(el.classList.contains("open")) populateThemeSelects();
+  };
+
+  window.renderYtPickList = function(q){
+    var kw = (q || "").trim().toLowerCase();
+    var all = (window.OPIC_OVERALL_DATA && window.OPIC_OVERALL_DATA.expressions) || [];
+    var filtered = !kw ? all.slice(0, 35) : all.filter(function(e){
+      return (e.good || "").toLowerCase().indexOf(kw) !== -1 ||
+             (e.note || "").toLowerCase().indexOf(kw) !== -1 ||
+             (e.func || "").toLowerCase().indexOf(kw) !== -1;
+    }).slice(0, 35);
+    var box = document.getElementById("yt-pick-list");
+    if(!box) return;
+    if(!filtered.length){
+      box.innerHTML = '<span style="font-size:12px;color:#64748b;">일치하는 YouTube 표현이 없습니다.</span>';
+      return;
+    }
+    box.innerHTML = filtered.map(function(e){
+      return '<label class="yt-pick-item" title="' + esc(e.note || "") + '"><input type="checkbox" class="yt-expr-chk" value="' + esc(e.good) + '"> <span>' + esc(e.good) + '</span></label>';
+    }).join("");
+  };
 
   function splitPastedEnglish(enText, koText){
     var paras = (enText || "").trim().split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
@@ -529,13 +654,15 @@
   }
 
   window.addCustomQaInstant = function(){
-    if(!currentTheme) return;
+    var tId = (document.getElementById("cqa-theme-sel") || {}).value || (currentTheme && currentTheme.id);
+    var targetTh = themes.find(function(t){ return t.id === tId; }) || currentTheme;
+    if(!targetTh) return;
     var enVal = (document.getElementById("cqa-en").value || "").trim();
     var stEl = document.getElementById("cqa-status");
     if(!enVal){ stEl.textContent = "⚠️ 영어 답변을 붙여넣어 주세요."; return; }
     var lbl = (document.getElementById("cqa-label").value || "").trim() || ("💬 " + document.getElementById("cqa-source").value + " Q&A");
     var src = document.getElementById("cqa-source").value;
-    var qVal = (document.getElementById("cqa-question").value || "").trim() || ("Custom AL Question (" + currentTheme.topic.split("(")[0].trim() + ")");
+    var qVal = (document.getElementById("cqa-question").value || "").trim() || ("Custom AL Question (" + targetTh.topic.split("(")[0].trim() + ")");
     var koVal = (document.getElementById("cqa-ko").value || "").trim();
     var entry = {
       qid: "cqa_" + Date.now(),
@@ -545,10 +672,11 @@
       al_chunks: splitPastedEnglish(enVal, koVal),
       created: new Date().toISOString().slice(0,10)
     };
-    customQas[currentTheme.id] = (customQas[currentTheme.id] || []).concat([entry]);
+    customQas[targetTh.id] = (customQas[targetTh.id] || []).concat([entry]);
     try { localStorage.setItem(CUSTOM_QA_KEY, JSON.stringify(customQas)); } catch(e) {}
-    activeQIdx = getThemeQuestions(currentTheme).length - 1;
-    stEl.innerHTML = "✅ <strong>즉시 추가 완료!</strong> 아래 탭에서 바로 6대 쉐도잉 &amp; 전체 연속 연습이 가능합니다.";
+    currentTheme = targetTh;
+    activeQIdx = getThemeQuestions(targetTh).length - 1;
+    stEl.innerHTML = "✅ <strong>[" + esc(targetTh.topic.split("(")[0].trim()) + "]에 즉시 추가 완료!</strong> 바로 쉐도잉하세요.";
     document.getElementById("cqa-label").value = "";
     document.getElementById("cqa-question").value = "";
     document.getElementById("cqa-en").value = "";
@@ -565,7 +693,9 @@
   };
 
   window.saveCustomQaCloud = function(){
-    if(!currentTheme) return;
+    var tId = (document.getElementById("cqa-theme-sel") || {}).value || (currentTheme && currentTheme.id);
+    var targetTh = themes.find(function(t){ return t.id === tId; }) || currentTheme;
+    if(!targetTh) return;
     var enVal = (document.getElementById("cqa-en").value || "").trim();
     var stEl = document.getElementById("cqa-status");
     if(!enVal){ stEl.textContent = "⚠️ 영구 저장할 영어 답변을 먼저 붙여넣어 주세요."; return; }
@@ -573,64 +703,163 @@
     var src = document.getElementById("cqa-source").value;
     var qVal = (document.getElementById("cqa-question").value || "").trim();
     var koVal = (document.getElementById("cqa-ko").value || "").trim();
-    var body = "[직접추가] mode: add-custom-qa\n대상: " + currentTheme.id + "\n라벨: " + lbl + "\n출처: " + src + "\n질문: " + qVal + "\n영어 답변:\n" + enVal + (koVal ? "\n한글 해석:\n" + koVal : "");
-    if(window.openQuickCapture) window.openQuickCapture("mystory", body);
-  };
-
-  window.openQuestionUpdate = function(){
-    var qObj = currentQ();
-    if(window.openQuickCapture && currentTheme && qObj){
-      window.openQuickCapture("mystory", "대상: " + currentTheme.id + " / " + qObj.qid + " (" + qObj.qtype + ")\n업데이트할 내 생각 또는 새 강의 표현: ");
-    }
-  };
-
-  window.generateAlCloud = function(){
-    if(!currentTheme) return;
-    var angle = document.getElementById("ai-angle").value;
-    var hint = (document.getElementById("ai-hint").value || "").trim();
-    var body = "[AL생성] mode: generate-al\n대상 스토리: " + currentTheme.id + " (" + currentTheme.topic + ")\n유형: " + angle + (hint ? "\n개인 힌트: " + hint : "");
+    var body = "[직접추가] mode: add-custom-qa\n대상: " + targetTh.id + "\n라벨: " + lbl + "\n출처: " + src + "\n질문: " + qVal + "\n영어 답변:\n" + enVal + (koVal ? "\n한글 해석:\n" + koVal : "");
     if(window.openQuickCapture) window.openQuickCapture("mystory", body);
   };
 
   window.configureGeminiKey = function(){
     var cur = localStorage.getItem(GEMINI_KEY_STORE) || "";
-    var v = prompt("브라우저 즉석 생성용 Gemini API Key 입력 (로컬 브라우저에만 저장):", cur);
+    var v = prompt("As-Is / To-Be 미리보기용 Gemini API Key 입력 (내 브라우저에만 저장):", cur);
     if(v === null) return;
     if(v.trim()) localStorage.setItem(GEMINI_KEY_STORE, v.trim()); else localStorage.removeItem(GEMINI_KEY_STORE);
   };
 
-  window.generateAlInstant = function(){
+  var pendingHitl = null;
+
+  function renderHitlDiff(kind, themeObj, qObj, toBeChunks, summary, addedExprs){
+    pendingHitl = { kind:kind, themeId:themeObj.id, qid:qObj.qid, qObj:qObj, chunks:toBeChunks, summary:summary, addedExprs:addedExprs || [] };
+    var area = document.getElementById(kind === "yt" ? "yt-diff-area" : "ed-diff-area");
+    var asIsHtml = (qObj.al_chunks || []).map(function(c, i){
+      return '<div style="margin-bottom:6px;"><strong>' + (i+1) + '. [' + esc(c.label) + ']</strong><br>' + esc(c.en) + '</div>';
+    }).join("");
+    var toBeText = toBeChunks.map(function(c){ return c.en; }).join("\n\n");
+    var toBeKo = toBeChunks.map(function(c){ return c.ko; }).join("\n\n");
+    area.style.display = "block";
+    area.innerHTML =
+      '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;"><strong>📋 변경 리포트 요약:</strong> ' + esc(summary) + '</div>' +
+      '<div class="diff-grid">' +
+        '<div class="diff-col asis"><h5>As-Is (현재 스크립트)</h5>' + asIsHtml + '</div>' +
+        '<div class="diff-col tobe"><h5>To-Be (변경안 — 직접 손수정 가능)</h5>' +
+          '<textarea id="hitl-tobe-en-' + kind + '" rows="7" style="font-size:12.8px;line-height:1.55;">' + esc(toBeText) + '</textarea>' +
+          '<textarea id="hitl-tobe-ko-' + kind + '" rows="3" style="font-size:12.3px;" placeholder="한글 해석 (문단 구분)">' + esc(toBeKo) + '</textarea>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn primary" style="background:#047857;border-color:#047857;" onclick="approveHitlApply(\'' + kind + '\')">✅ 승인 및 영구 반영 (즉시 적용 + GitHub/MyWiki)</button>' +
+        '<button type="button" class="btn danger" onclick="cancelHitlDiff(\'' + kind + '\')">❌ 취소</button>' +
+      '</div>';
+  }
+
+  window.cancelHitlDiff = function(kind){
+    pendingHitl = null;
+    var area = document.getElementById(kind === "yt" ? "yt-diff-area" : "ed-diff-area");
+    if(area){ area.style.display = "none"; area.innerHTML = ""; }
+  };
+
+  window.openManualToBeEditor = function(){
+    var tId = document.getElementById("ed-theme-sel").value;
+    var qId = document.getElementById("ed-q-sel").value;
+    var th = themes.find(function(t){ return t.id === tId; }) || currentTheme;
+    var qObj = getThemeQuestions(th).find(function(q){ return q.qid === qId; }) || currentQ();
+    if(!th || !qObj) return;
+    var note = (document.getElementById("ed-note").value || "").trim() || "사용자 직접 수정/보완";
+    renderHitlDiff("edit", th, qObj, qObj.al_chunks || [], note, []);
+  };
+
+  window.runHitlPreview = function(kind){
     var apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || "").trim();
-    var stEl = document.getElementById("ai-gen-status");
-    if(!apiKey){ stEl.innerHTML = '⚠️ <strong>[🔑 Gemini 키 설정]</strong>을 1회 입력하시거나, 키 없이 바로 되는 <strong>[🚀 클라우드 AI 생성]</strong>을 눌러주세요!'; return; }
-    var angle = document.getElementById("ai-angle").value;
-    var hint = (document.getElementById("ai-hint").value || "").trim();
-    var btn = document.getElementById("btn-instant-ai");
-    btn.disabled = true; btn.textContent = "⏳ 생성 중...";
-    var promptText = "You are an OPIc AL Native American English coach. Generate ONE NEW AL answer for persona Kai based on their theme.\nReturn ONLY JSON: {\"angle\":\"" + angle + "\",\"question\":\"...\",\"chunks\":[{\"label\":\"...\",\"en\":\"...\",\"ko\":\"...\"}],\"key_expressions\":[\"...\"]}\nTheme: " + currentTheme.topic + "\nOutline: " + currentTheme.korean_outline + "\nAngle: " + angle + "\nHint: " + hint;
+    var stEl = document.getElementById(kind === "yt" ? "yt-status" : "ed-status");
+    var tId = document.getElementById(kind === "yt" ? "yt-theme-sel" : "ed-theme-sel").value;
+    var qId = document.getElementById(kind === "yt" ? "yt-q-sel" : "ed-q-sel").value;
+    var th = themes.find(function(t){ return t.id === tId; }) || currentTheme;
+    var qObj = getThemeQuestions(th).find(function(q){ return q.qid === qId; }) || currentQ();
+    if(!th || !qObj) return;
+
+    var selectedExprs = [];
+    var instruction = "";
+    if(kind === "yt"){
+      selectedExprs = Array.from(document.querySelectorAll(".yt-expr-chk:checked")).map(function(c){ return c.value; });
+      if(!selectedExprs.length){
+        stEl.textContent = "⚠️ 이식할 YouTube 표현을 1개 이상 체크해 주세요.";
+        return;
+      }
+      instruction = "Naturally weave these YouTube AL expressions into the existing answer while preserving the user's personal story: " + selectedExprs.join(" | ");
+    } else {
+      instruction = (document.getElementById("ed-note").value || "").trim();
+      if(!instruction){
+        stEl.textContent = "⚠️ 수정/보완할 내용을 입력하거나 [✍️ To-Be 직접 손수정]을 눌러주세요.";
+        return;
+      }
+    }
+
+    if(!apiKey){
+      stEl.innerHTML = '⚠️ 상단 <strong>[🔑 Gemini 키]</strong>를 1회 등록하시면 2초 만에 AI 비교 리포트가 생성됩니다. (키 없이 쓰려면 [✍️ To-Be 직접 손수정] 사용)';
+      return;
+    }
+
+    var btn = document.getElementById(kind === "yt" ? "btn-yt-preview" : "btn-ed-preview");
+    var origLbl = btn.textContent;
+    btn.disabled = true; btn.textContent = "⏳ 변경 리포트 생성 중...";
+    stEl.textContent = "";
+
+    var asIsJson = JSON.stringify(qObj.al_chunks || []);
+    var promptText = "You are an OPIc AL Native American English editor. Revise the As-Is chunks according to the instruction, keeping persona Kai's real story intact and highlighting key AL phrases in [brackets].\n" +
+      'Return ONLY JSON: {"summary":"Korean 1-line summary of what changed","chunks":[{"label":"...","en":"...","ko":"..."}]}\n' +
+      "Question: " + qObj.question + "\nAs-Is Chunks: " + asIsJson + "\nInstruction: " + instruction;
+
     var models = ["gemini-3.5-flash-lite", "gemini-flash-latest"];
     function tryModel(mIdx){
       if(mIdx >= models.length){
-        btn.disabled = false; btn.textContent = "⚡ 5초 즉석 생성 (브라우저 Gemini)";
-        stEl.textContent = "❌ 실패: 모든 모델 응답 실패 (API 키 권한 또는 일시적 트래픽 과부하)";
+        btn.disabled = false; btn.textContent = origLbl;
+        stEl.textContent = "❌ 모델 응답 실패 (API 키 확인 또는 잠시 후 재시도)";
         return;
       }
       fetch("https://generativelanguage.googleapis.com/v1beta/models/" + models[mIdx] + ":generateContent?key=" + encodeURIComponent(apiKey), {
         method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({contents:[{parts:[{text:promptText}]}], generationConfig:{temperature:0.45, responseMimeType:"application/json"}})
+        body: JSON.stringify({contents:[{parts:[{text:promptText}]}], generationConfig:{temperature:0.35, responseMimeType:"application/json"}})
       }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, data:d}; }); }).then(function(res){
         var raw = res.ok && res.data && res.data.candidates && res.data.candidates[0] && res.data.candidates[0].content && res.data.candidates[0].content.parts[0].text;
         if(!raw){ tryModel(mIdx + 1); return; }
-        btn.disabled = false; btn.textContent = "⚡ 5초 즉석 생성 (브라우저 Gemini)";
-        var parsed = JSON.parse(raw); parsed.created = new Date().toISOString().slice(0,10);
-        localVars[currentTheme.id] = (localVars[currentTheme.id] || []).concat([parsed]);
-        try { localStorage.setItem(LOCAL_VAR_KEY, JSON.stringify(localVars)); } catch(e) {}
-        activeQIdx = getThemeQuestions(currentTheme).length - 1;
-        stEl.innerHTML = "✅ 생성 완료 (" + models[mIdx] + ")! 바로 쉐도잉하세요.";
-        renderPicker();
+        btn.disabled = false; btn.textContent = origLbl;
+        var parsed = JSON.parse(raw);
+        renderHitlDiff(kind, th, qObj, parsed.chunks || qObj.al_chunks, parsed.summary || instruction, selectedExprs);
       }).catch(function(){ tryModel(mIdx + 1); });
     }
     tryModel(0);
+  };
+
+  window.approveHitlApply = function(kind){
+    if(!pendingHitl) return;
+    var enRaw = (document.getElementById("hitl-tobe-en-" + kind).value || "").trim();
+    var koRaw = (document.getElementById("hitl-tobe-ko-" + kind).value || "").trim();
+    if(!enRaw) return;
+    var enParas = enRaw.split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var koParas = koRaw.split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var finalChunks = enParas.map(function(en, i){
+      var origLbl = (pendingHitl.chunks[i] && pendingHitl.chunks[i].label) || ("Part " + (i+1));
+      return { label: origLbl, en: en, ko: koParas[i] || (pendingHitl.chunks[i] && pendingHitl.chunks[i].ko) || "" };
+    });
+
+    // 1. Apply immediately to local browser storage so user sees it right away
+    var key = pendingHitl.themeId + "::" + pendingHitl.qid;
+    var mergedExprs = (pendingHitl.qObj.yt_expressions_used || []).slice();
+    (pendingHitl.addedExprs || []).forEach(function(e){
+      var tag = e.indexOf("(YT)") === -1 ? (e + " (YT)") : e;
+      if(mergedExprs.indexOf(tag) === -1) mergedExprs.push(tag);
+    });
+    approvedEdits[key] = {
+      al_chunks: finalChunks,
+      yt_expressions_used: mergedExprs,
+      version: "v2.1 승인반영",
+      log_entry: { date: new Date().toISOString().slice(0,10), version: "승인반영", note: "✅ " + pendingHitl.summary }
+    };
+    try { localStorage.setItem(APPROVED_KEY, JSON.stringify(approvedEdits)); } catch(e) {}
+
+    var body = "[승인반영] mode: apply-approved\n대상 테마: " + pendingHitl.themeId +
+      "\n대상 질문: " + pendingHitl.qid +
+      "\n사유: " + pendingHitl.summary +
+      (pendingHitl.addedExprs.length ? "\n추가 표현: " + pendingHitl.addedExprs.map(function(e){ return e + " (YT)"; }).join(", ") : "") +
+      "\n승인 JSON:\n" + JSON.stringify(finalChunks);
+
+    var targetTh = themes.find(function(t){ return t.id === pendingHitl.themeId; });
+    if(targetTh){
+      currentTheme = targetTh;
+      var qIdx = getThemeQuestions(targetTh).findIndex(function(q){ return q.qid === pendingHitl.qid; });
+      if(qIdx >= 0) activeQIdx = qIdx;
+    }
+    cancelHitlDiff(kind);
+    renderPicker();
+    if(window.openQuickCapture) window.openQuickCapture("mystory", body);
   };
 
   window.toggleRecord = function(idx){
