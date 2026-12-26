@@ -63,6 +63,19 @@
   .custom-qa-box { display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-left:4px solid var(--emerald); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
   .custom-qa-box.open { display:block; }
   .custom-qa-box input, .custom-qa-box textarea, .custom-qa-box select { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13.5px; background:#fff; margin-bottom:8px; }
+  .strategy-box { margin-bottom:14px; border:1px solid #fde68a; background:#fffbeb; border-radius:10px; overflow:hidden; }
+  .strategy-box summary { padding:10px 14px; font-size:13.5px; font-weight:700; color:#92400e; cursor:pointer; user-select:none; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .strategy-box summary::-webkit-details-marker { display:none; }
+  .strategy-body { padding:0 14px 14px; display:flex; flex-direction:column; gap:12px; font-size:13px; color:#1e293b; }
+  .strat-sec h4 { margin:0 0 6px; font-size:12.5px; color:#b45309; text-transform:uppercase; letter-spacing:0.02em; }
+  .strat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; }
+  .strat-card { background:#fff; border:1px solid #fde68a; border-radius:8px; padding:9px 11px; }
+  .strat-card strong { display:block; color:#0f172a; margin-bottom:3px; font-size:13px; }
+  .strat-card .apply { display:inline-block; margin-top:4px; font-size:11px; font-weight:700; color:#1d4ed8; background:#eff6ff; padding:1px 7px; border-radius:999px; }
+  .power-list { display:flex; flex-direction:column; gap:5px; }
+  .power-item { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:7px 10px; }
+  .power-en { font-weight:700; color:#1e3a8a; font-size:13.3px; }
+  .power-ko { color:#475569; font-size:12.3px; }
   .chunk-card { border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:11px; background:#fff; }
   .chunk-card.active-chunk { border:2px solid var(--accent); background:#f4f6ff; }
   .chunk-label { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:5px; display:flex; justify-content:space-between; }
@@ -194,6 +207,11 @@
         </div>
         <div id="ai-gen-status" style="margin-top:8px;font-size:12.5px;color:#4c1d95;"></div>
       </div>
+
+      <details class="strategy-box" id="strategy-box" style="display:none;">
+        <summary><span>🧭 이 테마의 AL 전략 · 핵심 스토리 · 만능 문장 치트시트</span><span style="font-size:11.5px;color:#b45309;">펼치기 / 접기 ▾</span></summary>
+        <div class="strategy-body" id="strategy-body"></div>
+      </details>
 
       <div class="q-tabs" id="q-tabs"></div>
 
@@ -399,6 +417,41 @@
     document.getElementById("st-ver").textContent = (currentTheme.source_priority ? currentTheme.source_priority + " · " : "") + qObj.version + " · " + currentTheme.bucket_label;
     document.getElementById("st-title").textContent = currentTheme.topic;
     document.getElementById("st-outline").textContent = "💡 테마 뼈대: " + currentTheme.korean_outline;
+
+    var sBox = document.getElementById("strategy-box");
+    var sBody = document.getElementById("strategy-body");
+    var sh = currentTheme.strategy_sheet;
+    if(sh){
+      sBox.style.display = "block";
+      var html = "";
+      if(sh.study_strategy && sh.study_strategy.length){
+        html += '<div class="strat-sec"><h4>🎯 최종 학습 전략 &amp; AL 공식</h4><ul style="margin:0;padding-left:18px;">' +
+          sh.study_strategy.map(function(t){ return '<li style="margin-bottom:3px;">' + esc(t) + '</li>'; }).join("") + '</ul></div>';
+      }
+      if(sh.core_stories && sh.core_stories.length){
+        html += '<div class="strat-sec"><h4>📌 테마 관통 핵심 스토리</h4><div class="strat-grid">' +
+          sh.core_stories.map(function(cs){
+            return '<div class="strat-card"><strong>' + esc(cs.title) + '</strong><div>' + esc(cs.summary) + '</div>' +
+              (cs.apply_to ? '<span class="apply">활용: ' + esc(cs.apply_to) + '</span>' : '') + '</div>';
+          }).join("") + '</div></div>';
+      }
+      if(sh.power_sentences && sh.power_sentences.length){
+        html += '<div class="strat-sec"><h4>✨ 만능 AL 핵심 문장 (🔊 클릭 청취)</h4><div class="power-list">' +
+          sh.power_sentences.map(function(ps){
+            var safeEn = (ps.en || "").replace(/'/g, "\\'");
+            return '<div class="power-item"><div><div class="power-en">' + esc(ps.en) + '</div><div class="power-ko">' + esc(ps.ko) + '</div></div>' +
+              '<button type="button" class="btn" style="padding:3px 8px;font-size:11.5px;flex-shrink:0;" onclick="speakDictWord(\'' + safeEn + '\')">🔊</button></div>';
+          }).join("") + '</div></div>';
+      }
+      if(sh.applied_questions && sh.applied_questions.length){
+        html += '<div class="strat-sec"><h4>🔀 돌발 · 응용 질문 재활용 매핑</h4><ul style="margin:0;padding-left:18px;">' +
+          sh.applied_questions.map(function(aq){ return '<li><strong>' + esc(aq.q) + '</strong> ➔ ' + esc(aq.angle) + '</li>'; }).join("") + '</ul></div>';
+      }
+      sBody.innerHTML = html;
+    } else {
+      sBox.style.display = "none";
+      sBody.innerHTML = "";
+    }
 
     var qt = document.getElementById("q-tabs");
     qt.innerHTML = qs.map(function(item, i){

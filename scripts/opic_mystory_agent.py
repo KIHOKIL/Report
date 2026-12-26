@@ -298,6 +298,26 @@ def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
             f"- **테마 뼈대:** {st.get('korean_outline', '')}",
             "",
         ])
+        sheet = st.get("strategy_sheet")
+        if sheet:
+            lines.append("### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트")
+            if sheet.get("core_stories"):
+                lines.append("#### 📌 테마 관통 핵심 스토리")
+                for cs in sheet["core_stories"]:
+                    lines.append(f"- **{cs['title']}** (`{cs.get('apply_to', '')}`): {cs['summary']}")
+            if sheet.get("power_sentences"):
+                lines.append("#### ✨ 만능 AL 핵심 문장")
+                for ps in sheet["power_sentences"]:
+                    lines.append(f"- **{ps['en']}** — *{ps['ko']}*")
+            if sheet.get("applied_questions"):
+                lines.append("#### 🔀 돌발·응용 질문 재활용 매핑")
+                for aq in sheet["applied_questions"]:
+                    lines.append(f"- `{aq['q']}` ➔ {aq['angle']}")
+            if sheet.get("study_strategy"):
+                lines.append("#### 🎯 최종 학습 전략")
+                for tip in sheet["study_strategy"]:
+                    lines.append(f"- {tip}")
+            lines.append("")
         if st.get("questions"):
             for item in st["questions"]:
                 lines.append(f"### {item['qtype']} (`{item.get('version', 'v1.0 AL')}` · 오픽노잼 `{item.get('slide_ref', '')}`)")

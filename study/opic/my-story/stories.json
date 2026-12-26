@@ -157,7 +157,43 @@
           "note": "오픽노잼 S005·S011 IH 원본 + 유튜브 7강 AL 표현 결합 1차 AL Baseline 생성"
         }
       ],
-      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "1분 AL 자기소개 4단 구조",
+            "summary": "직업·팀 리딩(모바일 통신 SW) ➔ 가족 중심 일상(아내·두 아들) ➔ 취미(퇴근 후 클래식 음악·사이클링) ➔ 커리어와 휴식의 균형 마무리",
+            "apply_to": "Q1 자기소개"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "I'm really into classical music.",
+            "ko": "클래식 음악에 푹 빠져 있어요."
+          },
+          {
+            "en": "I enjoy working with talented people from different backgrounds.",
+            "ko": "다양한 배경을 가진 유능한 사람들과 일하는 걸 즐깁니다."
+          },
+          {
+            "en": "Outside of work, I'm a family-oriented person.",
+            "ko": "일 밖에서는 가족 중심적인 사람이에요."
+          },
+          {
+            "en": "It helps me unwind and clear my mind.",
+            "ko": "긴장을 풀고(태엽을 풀듯) 머리를 식히는 데 도움이 돼요."
+          },
+          {
+            "en": "I love riding my bike when I need to take a break from my busy work schedule.",
+            "ko": "바쁜 업무 일정에서 잠시 벗어나고 싶을 때 자전거 타는 걸 좋아해요."
+          }
+        ],
+        "applied_questions": [],
+        "study_strategy": [
+          "핵심 표현 포인트: unwind = wind up(태엽을 감다)의 반대말로 '감긴 태엽을 풀다 ➔ 퇴근 후 긴장을 풀다' 뉘앙스 살리기.",
+          "이름은 발음하기 쉬운 'Kai'로 통일해 첫인상을 깔끔하게 전달."
+        ]
+      }
     },
     {
       "id": "survey-movie",
@@ -841,7 +877,57 @@
             "tend to gravitate toward action-packed blockbuster movies"
           ]
         }
-      ]
+      ],
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "Story 1. Avengers: Endgame",
+            "summary": "두 아들과 집 근처 극장에서 본 영화. 화려한 액션과 영웅들의 희생·팀워크 메시지 ➔ 최근 본 영화/좋아하는 영화/추천",
+            "apply_to": "Q1, Q5, Q9"
+          },
+          {
+            "title": "Story 2. 크리스마스 영화관 추첨 이벤트★",
+            "summary": "관람 후 추첨(raffle)에서 미니어처 슈퍼히어로 피규어 당첨 ➔ 아들에게 선물하며 느낀 행복 ➔ 기억에 남는 경험 최우선!",
+            "apply_to": "Q6"
+          },
+          {
+            "title": "Story 3. Die Hard ➔ OTT 변화",
+            "summary": "중학교 시절 친구와 극장에서 본 '다이하드'로 액션 영화 입문 ➔ 현재 넷플릭스/디즈니+ 변화",
+            "apply_to": "Q7, Q10, Q15"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "I'm not a huge movie fan, so I go maybe two or three times a year.",
+            "ko": "영화광은 아니라서 연 2~3회 정도만 가요."
+          },
+          {
+            "en": "The fast-paced scenes really keep me on the edge of my seat.",
+            "ko": "빠른 전개 장면이 손에 땀을 쥐며 긴장하게 만들어요."
+          },
+          {
+            "en": "My number was called, and I won a miniature superhero figure!",
+            "ko": "제 번호가 호명되어 미니어처 슈퍼히어로 피규어에 당첨됐어요!"
+          },
+          {
+            "en": "Seeing their happy faces made me feel even better than winning the prize itself.",
+            "ko": "아이들의 환한 표정을 보니 당첨 자체보다 훨씬 더 기뻤어요."
+          },
+          {
+            "en": "Nothing beats watching a great action movie on the big screen.",
+            "ko": "큰 화면으로 멋진 액션 영화를 보는 것만 한 게 없어요."
+          },
+          {
+            "en": "Watching movies is a great way to broaden our perspective.",
+            "ko": "영화 관람은 시야를 넓히는 훌륭한 방법이에요."
+          }
+        ],
+        "applied_questions": [],
+        "study_strategy": [
+          "최우선 연습: Q6 크리스마스 추첨 이벤트! 예상치 못한 당첨 ➔ 아들 선물 ➔ 아이 반응 ➔ 감정으로 이어지는 완벽한 AL 스토리.",
+          "참고: 최근 본 영화(Q5)는 실제 최근 관람작이 바뀌면 영화 제목만 교체해서 그대로 활용 가능."
+        ]
+      }
     },
     {
       "id": "survey-park",
@@ -1470,7 +1556,57 @@
           "note": "1순위 Merge 규칙 적용: ChatGPT 공원 15대 AL 질문(5 Categories) + 유튜브 AL 표현 결합 완료"
         }
       ],
-      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "Story 1. 가족과 공원에서 보내는 주말",
+            "summary": "집 10분 거리 동네 공원 · 아이들과 자전거/배드민턴/캐치볼 + 집에서 챙겨온 간식",
+            "apply_to": "Q1, Q4, Q6, Q9"
+          },
+          {
+            "title": "Story 2. 클래식 피아노 음악 분수 쇼★",
+            "summary": "클래식 피아노 리듬에 맞춰 춤추는 물줄기와 야간 조명 — 음악 주제와 Cross-Topic 연결되는 최강 스토리!",
+            "apply_to": "Q5, Q7, Q13"
+          },
+          {
+            "title": "Story 3. 도시 속 공원의 가치 & 워라밸",
+            "summary": "바쁜 직장 생활에서 벗어나 걷고 운동하며 재충전하는 무료 도심 휴식처",
+            "apply_to": "Q7, Q10, Q12, Q14, Q15"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "The whole place started to look almost magical.",
+            "ko": "(핵심 암기 문장) 공간 전체가 마치 마법처럼 아름답게 변하기 시작했어요."
+          },
+          {
+            "en": "Going to a park is the easiest way to recharge both physically and mentally.",
+            "ko": "공원은 몸과 마음을 동시에 재충전하는 가장 쉬운 방법이에요."
+          },
+          {
+            "en": "Even in a busy residential area, it feels like a little escape from city life.",
+            "ko": "번화한 주거지 안에서도 도시 생활에서 벗어나는 작은 도피처 같아요."
+          },
+          {
+            "en": "Whenever I visit a park, I try to leave my work behind and enjoy the moment.",
+            "ko": "공원에 가면 일을 잠시 내려놓고 그 순간을 즐기려고 해요."
+          },
+          {
+            "en": "My family takes pictures together when the cherry blossoms are in full bloom.",
+            "ko": "벚꽃이 활짝 만개할 때 가족들과 사진을 찍어요."
+          },
+          {
+            "en": "I don't need anything too fancy.",
+            "ko": "특별하거나 화려할 필요는 없어요."
+          }
+        ],
+        "applied_questions": [],
+        "study_strategy": [
+          "최우선 추천: Q5 음악 분수 쇼! ① 구체적 사건, ② 음악·물·조명·관객 반응의 오감 묘사, ③ 클래식 음악 Survey와 자연스러운 시너지.",
+          "핵심 문장 'The whole place started to look almost magical.'은 공원·해변·여행 야경 어디든 재활용 가능!"
+        ]
+      }
     },
     {
       "id": "survey-beach",
@@ -2123,7 +2259,57 @@
           "note": "1순위 Merge 규칙 적용: ChatGPT 해변 15대 AL 질문(5 Categories) + 유튜브 AL 표현 결합 완료"
         }
       ],
-      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "Story 1. 해운대 가족 바비큐 & 불꽃놀이★",
+            "summary": "가족과 바비큐 중 밤하늘을 수놓은 불꽃놀이와 바다 수면 반사 · 해외 리조트 같은 감동",
+            "apply_to": "Q7, Q8, Q9"
+          },
+          {
+            "title": "Story 2. 학생 시절 즉흥 여행 vs 현재 가족 여행",
+            "summary": "예전엔 친구들과 무계획 즉흥 방문 ➔ 지금은 맛집·시장·박물관까지 미리 계획하는 체계적 가족 여행",
+            "apply_to": "Q10, Q11, Q12"
+          },
+          {
+            "title": "Story 3. 해운대 자동차 키 분실 사건★",
+            "summary": "분실 ➔ 경찰·안전요원 도움 요청·동선 되짚기 ➔ 포기 직전 해산물 식당 전화로 극적 해결 ➔ 침착함 교훈",
+            "apply_to": "Q13"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "I was about to give up, but something unexpected happened.",
+            "ko": "(극적 전환 필수 문장) 막 포기하려던 찰나 예상치 못한 일이 일어났어요."
+          },
+          {
+            "en": "It's one of my favorite places to unwind and clear my head.",
+            "ko": "긴장을 풀고 머리를 식히기에 가장 좋아하는 곳 중 하나예요."
+          },
+          {
+            "en": "The beach has a wide stretch of golden sand and a cool sea breeze.",
+            "ko": "넓게 펼쳐진 황금빛 모래사장과 시원한 바닷바람이 있어요."
+          },
+          {
+            "en": "The fireworks lit up the night sky, and the reflection on the ocean looked absolutely magical.",
+            "ko": "불꽃이 밤하늘을 밝혔고 바다에 비친 모습이 정말 마법 같았어요."
+          },
+          {
+            "en": "We tried to retrace our steps, and when the restaurant called, I was so relieved.",
+            "ko": "왔던 길을 되짚어 봤고, 식당에서 전화가 왔을 때 정말 안도했어요."
+          },
+          {
+            "en": "There's nothing better than watching the sunset and listening to the waves.",
+            "ko": "파도 소리를 들으며 노을을 보는 것만큼 좋은 건 없어요."
+          }
+        ],
+        "applied_questions": [],
+        "study_strategy": [
+          "최우선 연습 2문항: Q7 불꽃놀이(장면·가족 반응·감정 묘사) + Q13 자동차 키 분실(문제 발생 ➔ 해결 시도 ➔ 극적 전환 ➔ 교훈).",
+          "Q13의 'I was about to give up, but something unexpected happened.'는 돌발/문제해결 모든 주제에 쓰는 만능 전환 문장!"
+        ]
+      }
     },
     {
       "id": "survey-house-staycation",
@@ -3191,7 +3377,138 @@
           "note": "1순위 Merge 규칙 적용: ChatGPT 클래식 애호가 20대 AL 질문(7 Combos) + 유튜브 AL 표현 결합 완료"
         }
       ],
-      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "1. The Beginning",
+            "summary": "바흐의 골드베르크 변주곡 음반을 선물받으면서 클래식 음악에 관심을 갖게 된 계기",
+            "apply_to": "Q4, Q5, Q20"
+          },
+          {
+            "title": "2. My Musical Taste",
+            "summary": "베토벤(교향곡 5번·황제 협주곡), 바흐, 말러, 브루크너의 각기 다른 스타일 탐구",
+            "apply_to": "Q1, Q6, Q7"
+          },
+          {
+            "title": "3. My Daily Routine",
+            "summary": "평일 퇴근 후 1~2시간, 주말에는 온종일 교향곡 전 악장을 감상하는 생활",
+            "apply_to": "Q2, Q3, Q18"
+          },
+          {
+            "title": "4. My Personal Space",
+            "summary": "거실 TV를 없애고 JBL 4312G 스피커·오디오 시스템·LP/CD 책장으로 꾸민 나만의 안식처",
+            "apply_to": "Q8, Q9, Q10, Q11"
+          },
+          {
+            "title": "5. Sharing Music",
+            "summary": "가족에게 자연스럽게 음악을 들려주고, 친한 친구와 음식·위스키·클래식을 나누는 저녁",
+            "apply_to": "Q12, Q13, Q14"
+          },
+          {
+            "title": "6. My Philosophy",
+            "summary": "바쁜 직장 생활에서 스위치를 끄고(switch off) 삶의 균형을 찾게 해주는 좋은 친구 같은 존재",
+            "apply_to": "Q15, Q16, Q17, Q19"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "I'm really into classical music.",
+            "ko": "클래식 음악에 푹 빠져 있어."
+          },
+          {
+            "en": "It's become part of my daily routine.",
+            "ko": "일상의 일부가 되었어."
+          },
+          {
+            "en": "I never get tired of it.",
+            "ko": "아무리 들어도 질리지 않아."
+          },
+          {
+            "en": "It grabs my attention right away.",
+            "ko": "처음부터 단번에 내 관심을 사로잡아."
+          },
+          {
+            "en": "It gives me goosebumps.",
+            "ko": "소름이 돋을 정도야."
+          },
+          {
+            "en": "It takes me to another world.",
+            "ko": "나를 다른 세계로 데려가."
+          },
+          {
+            "en": "It helps me unwind and clear my head.",
+            "ko": "긴장을 풀고 머리를 맑게 해줘."
+          },
+          {
+            "en": "It gives me a boost of energy.",
+            "ko": "에너지를 북돋워 줘."
+          },
+          {
+            "en": "It's hard to put into words.",
+            "ko": "말로 표현하기 어려워."
+          },
+          {
+            "en": "It holds a special place in my heart.",
+            "ko": "내 마음속에 특별한 의미가 있어."
+          },
+          {
+            "en": "There's something special about it.",
+            "ko": "거기에는 특별한 무언가가 있어."
+          },
+          {
+            "en": "I can't think of a better way to relax.",
+            "ko": "이보다 더 좋은 휴식 방법은 생각나지 않아."
+          },
+          {
+            "en": "It has its own charm.",
+            "ko": "나름의 매력이 있어."
+          },
+          {
+            "en": "I genuinely enjoy every moment of it.",
+            "ko": "매 순간을 진심으로 즐겨."
+          },
+          {
+            "en": "After a hectic day at work, I just want to sit back, put on my favorite symphony, and let the music take me away.",
+            "ko": "(AL 업그레이드 예문) 바쁜 하루 끝에 편히 앉아 최애 교향곡을 틀고 음악에 푹 빠지고 싶어."
+          }
+        ],
+        "applied_questions": [
+          {
+            "q": "Tell me about a musician you admire.",
+            "angle": "Q6 Beethoven의 인간적 감정과 음악적 특징 재활용"
+          },
+          {
+            "q": "What was the last album you bought?",
+            "angle": "Q8 CD/LP 실물 음반 수집 & 해설지·해석 비교"
+          },
+          {
+            "q": "Do you listen to music while working?",
+            "angle": "Q18 업무 집중 vs 퇴근 후 스위치 오프 휴식"
+          },
+          {
+            "q": "Have you ever recommended music to someone?",
+            "angle": "Q20 베토벤 5번·바흐 골드베르크 입문자 추천"
+          },
+          {
+            "q": "What makes a good musical performance?",
+            "angle": "Q8 지휘자·오케스트라·녹음 품질과 해석의 차이"
+          },
+          {
+            "q": "How do you discover new music?",
+            "angle": "Q17 스트리밍 탐색 ➔ 마음에 들면 CD/LP 소장"
+          },
+          {
+            "q": "Why do people enjoy music?",
+            "angle": "Q19 감정 공유·위로·스트레스 해소"
+          }
+        ],
+        "study_strategy": [
+          "최우선 암기 (★ 6문항): Q1 음악 취향 · Q4 빠진 계기(골드베르크) · Q6 좋아하는 작곡가(베토벤) · Q9 감상 공간(TV 제거/JBL) · Q14 기억 경험(친구·위스키) · Q19 음악과 감정.",
+          "확장 연습 (6문항): Q5 취향 변화 · Q8 음반 수집 · Q10 오디오 장비 · Q15 집 vs 공연장 · Q16 감상 방식 변화 · Q18 일상 역할.",
+          "AL 핵심 비결: 어려운 단어 대신 구체적 상황+감정 연결. 20개를 따로 외우지 말고 6단계 통합 스토리를 변형해 2분간 자연스럽게 말하기."
+        ]
+      }
     },
     {
       "id": "survey-overseas-travel",
@@ -3930,7 +4247,70 @@
           "note": "1순위 Merge 규칙 적용: ChatGPT 카페 12대 AL 질문(혼자/동료/가족 + 10년 만의 재회★★ + RP 2종) + 유튜브 표현 결합 완료"
         }
       ],
-      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL (카페 12 + 요리 PPT)"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL (카페 12 + 요리 PPT)",
+      "strategy_sheet": {
+        "core_stories": [
+          {
+            "title": "Story 1. My Coffee, My Time (혼자)",
+            "summary": "아메리카노·핸드드립(pour-over)·원두 산지/풍미 정보·조용한 스페셜티 카페에서 나만의 의식(little ritual)",
+            "apply_to": "Q1, Q2, Q3, Q4, Q10, Q11"
+          },
+          {
+            "title": "Story 2. Coffee and Connection (동료 & 10년 만의 친구★★)",
+            "summary": "비슷한 보직 그룹장 동료와 업무 고민·해결책 공감 + 미국 유학 후 10년 만에 재회한 AI 그룹장 친구와 번아웃 공감·위로",
+            "apply_to": "Q5, Q6, Q8"
+          },
+          {
+            "title": "Story 3. Coffee and Family Time (가족 & 여행)",
+            "summary": "케이크·빵을 좋아하는 아내와 아이들을 위한 예쁘고 아늑한 디저트 카페 · 여행 중 관광 후 힐링",
+            "apply_to": "Q3, Q4, Q7, Q10"
+          }
+        ],
+        "power_sentences": [
+          {
+            "en": "It's more about the experience than the coffee itself.",
+            "ko": "커피 자체보다 그 경험이 더 중요하다."
+          },
+          {
+            "en": "I really enjoy the rich aroma of freshly brewed coffee.",
+            "ko": "갓 내린 커피의 풍부한 향을 정말 좋아한다."
+          },
+          {
+            "en": "We can openly share the challenges we're facing at work.",
+            "ko": "직장에서 겪는 어려움을 솔직하게 공유할 수 있다."
+          },
+          {
+            "en": "We could really relate to each other's situations.",
+            "ko": "우리는 서로의 상황에 깊이 공감할 수 있었다."
+          },
+          {
+            "en": "It was comforting to know that I wasn't alone.",
+            "ko": "나만 그런 것이 아니라는 사실이 위로가 되었다."
+          },
+          {
+            "en": "We had almost ten years of stories to catch up on.",
+            "ko": "거의 10년 동안 쌓인 이야기가 있었다."
+          },
+          {
+            "en": "It's a nice way to unwind and recharge.",
+            "ko": "긴장을 풀고 재충전하기 좋은 방법이다."
+          },
+          {
+            "en": "It's all about creating little memories with my family.",
+            "ko": "가족과 소소한 추억을 만드는 것이 전부다."
+          }
+        ],
+        "applied_questions": [
+          {
+            "q": "친구 / 사람들과의 만남 / 스트레스 해소 / 기억에 남는 대화",
+            "angle": "Q6 '10년 만의 재회 ➔ AI/통신 기술 ➔ 번아웃 공감 ➔ 위로' 5단 스토리 그대로 재활용!"
+          }
+        ],
+        "study_strategy": [
+          "최강 1순위 암기: Q6 '10년 만의 재회' 5단 공식 ➔ Situation(10년 만의 재회) ➔ Connection(AI/통신 그룹장) ➔ Conversation(기술·가족) ➔ Turning Point(비슷한 번아웃) ➔ Feeling(이해·위로·용기).",
+          "캐릭터 차별화: '누구와 가느냐(혼자 / 동료 / 가족)'에 따라 카페 선택 기준과 경험이 달라지는 3-Persona 구조가 AL 고득점 포인트!"
+        ]
+      }
     },
     {
       "id": "unexpected-pack",
