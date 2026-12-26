@@ -913,8 +913,8 @@ def render_lesson_html(data: Dict[str, Any], folder_name: str) -> str:
 var LESSON_DATA = {data_json};
 OpicTrainer.init(LESSON_DATA, "{html.escape(folder_name)}");
 </script>
-<link rel="stylesheet" href="../../../assets/pwa_shell.css">
-<script src="../../../assets/pwa_shell.js"></script>
+<link rel="stylesheet" href="../../../../assets/pwa_shell.css">
+<script src="../../../../assets/pwa_shell.js"></script>
 </body>
 </html>
 """

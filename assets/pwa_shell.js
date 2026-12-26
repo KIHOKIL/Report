@@ -13,7 +13,8 @@
   // Determine base prefix relative to /Report/
   var path = window.location.pathname || "";
   var base = "";
-  if (path.indexOf("/study/opic/lessons/") !== -1 || path.indexOf("/study/opic/my-story/") !== -1) base = "../../../";
+  if (path.indexOf("/study/opic/lessons/") !== -1) base = "../../../../";
+  else if (path.indexOf("/study/opic/my-story/") !== -1) base = "../../../";
   else if (path.indexOf("/study/opic/") !== -1 || path.indexOf("/study/opic-my-story/") !== -1 || path.indexOf("/tech-research/modem-cpu-opt/") !== -1 || path.indexOf("/tech-research/pre6g-mimo/") !== -1) base = "../../";
   else if (path.indexOf("/tech-research/studies/") !== -1) base = "../../../";
   else if (path.indexOf("/tech-research/") !== -1) base = "../";

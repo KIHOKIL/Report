@@ -1,4 +1,4 @@
-const CACHE_NAME = "kihokil-lab-v1";
+const CACHE_NAME = "kihokil-lab-v2";
 const CORE_ASSETS = [
   "/Report/",
   "/Report/index.html",
