@@ -1102,5 +1102,77 @@ window.OPIC_DICTIONARY = [
     "ko": "오작동하다 · 고장 나다",
     "topic": "집·휴가",
     "ex": "The building's fire alarm system had malfunctioned."
+  },
+  {
+    "en": "run like clockwork",
+    "ko": "시계처럼 한 치의 오차도 없이 정확히 돌아가다",
+    "topic": "여행",
+    "ex": "Public transportation in Japan seemed to run like clockwork."
+  },
+  {
+    "en": "laid-back atmosphere",
+    "ko": "여유롭고 느긋한 분위기",
+    "topic": "여행",
+    "ex": "I really love the laid-back atmosphere in Vietnam."
+  },
+  {
+    "en": "rush around",
+    "ko": "여기저기 정신없이 바쁘게 돌아다니다",
+    "topic": "여행",
+    "ex": "I don't always want to rush around when I travel."
+  },
+  {
+    "en": "squeeze everything into a short trip",
+    "ko": "짧은 여행에 모든 일정을 욱여넣다",
+    "topic": "여행",
+    "ex": "I used to try to squeeze everything into a short trip."
+  },
+  {
+    "en": "stick to a tight schedule",
+    "ko": "빡빡한 일정에 얽매이다 · 고수하다",
+    "topic": "여행",
+    "ex": "Honestly, I don't like sticking to a tight schedule anymore."
+  },
+  {
+    "en": "check off a list",
+    "ko": "목록의 항목을 하나씩 지우며 완료하다",
+    "topic": "여행",
+    "ex": "Travel is about enjoying the moment rather than checking off a list."
+  },
+  {
+    "en": "get our message across",
+    "ko": "의사를 정확히 전달하다 · 말이 통하게 하다",
+    "topic": "여행",
+    "ex": "We tried explaining, but we just couldn't get our message across."
+  },
+  {
+    "en": "head in the right direction",
+    "ko": "올바른 방향으로 가다",
+    "topic": "여행",
+    "ex": "I used Google Maps to make sure we were heading in the right direction."
+  },
+  {
+    "en": "language barrier",
+    "ko": "언어 장벽",
+    "topic": "여행",
+    "ex": "Language barriers aren't as difficult to deal with thanks to translation apps."
+  },
+  {
+    "en": "break away from my routine",
+    "ko": "반복되는 일상에서 벗어나다",
+    "topic": "여행",
+    "ex": "When I feel like breaking away from my routine, overseas travel is appealing."
+  },
+  {
+    "en": "easy to navigate",
+    "ko": "길이나 교통을 파악하고 이동하기 쉽다",
+    "topic": "여행",
+    "ex": "Japan is convenient and relatively easy to navigate."
+  },
+  {
+    "en": "I didn't see that coming",
+    "ko": "그건 정말 예상 못 했다 (즉흥 리액션)",
+    "topic": "여행 · 돌발",
+    "ex": "To be honest, I didn't see that coming at all!"
   }
 ];
