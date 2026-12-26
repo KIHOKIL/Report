@@ -759,7 +759,7 @@ window.OPIC_MY_STORIES = {
           ]
         }
       ],
-      "version": "v2.0 ChatGPT+YT AL",
+      "version": "v2.1 AL",
       "ih_script": "To be honest, I don't watch movies that often. Maybe two or three times a year. I usually go with my sons. We live right next to a department store, and there's a movie theater inside, so it's pretty convenient.",
       "al_chunks": [
         {
@@ -804,9 +804,44 @@ window.OPIC_MY_STORIES = {
           "date": "2026-12-26",
           "version": "v2.0 ChatGPT+YT AL",
           "note": "1순위 Merge 규칙 적용: ChatGPT 영화 15대 AL 질문(5 Categories) + 유튜브 AL 표현 결합 완료"
+        },
+        {
+          "date": "2026-12-26",
+          "version": "v2.1 AL",
+          "note": "✨ AI AL 답변 추가 생성 (영화 관람 습관 심화 묘사)"
         }
       ],
-      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL"
+      "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
+      "al_variants": [
+        {
+          "id": "var_20261226_1",
+          "angle": "영화 관람 습관 심화 묘사",
+          "created": "2026-12-26",
+          "question": "How often do you usually go to the movies, and what kind of movies do you and your movie companions typically enjoy watching together?",
+          "chunks": [
+            {
+              "label": " 도입 및 빈도 언급",
+              "en": "To be completely honest with you, / [I don't get to go to the movies all that often] these days, / maybe just two or three times a year at most. /",
+              "ko": "솔직히 말씀드리면, 요즘 영화관에 그렇게 자주 가지는 못해요, 기해봐야 일년에 두세 번 정도죠."
+            },
+            {
+              "label": " 동반자 및 장소 설명",
+              "en": "Whenever I do go, / [I'm almost always accompanied by my two boys], / since we live right next to a department store that has a fantastic theater inside. /",
+              "ko": "영화관에 갈 때마다, 거의 항상 두 아들과 함께 가요, 백화점 바로 옆에 살고 그 안에 멋진 영화관이 있거든요."
+            },
+            {
+              "label": " 선호하는 장르 및 변화",
+              "en": "We [tend to gravitate toward action-packed blockbuster movies] like superhero flicks, / though we've also started streaming a lot more content at home lately. /",
+              "ko": "우리는 슈퍼히어로 영화 같은 액션 블록버스터에 끌리는 편이에요, 물론 요즘은 집에서 스트리밍으로 콘텐츠를 훨씬 더 많이 보게 되었지만요."
+            }
+          ],
+          "key_expressions": [
+            "I don't get to go to the movies all that often",
+            "I'm almost always accompanied by my two boys",
+            "tend to gravitate toward action-packed blockbuster movies"
+          ]
+        }
+      ]
     },
     {
       "id": "survey-park",
