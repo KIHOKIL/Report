@@ -27,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import opic_youtube_agent as yt_agent
 
-MYSTORY_ROOT = REPO_ROOT / "study" / "opic-my-story"
+MYSTORY_ROOT = REPO_ROOT / "study" / "opic" / "my-story"
 STORIES_JSON = MYSTORY_ROOT / "stories.json"
 STORIES_JS = MYSTORY_ROOT / "stories_data.js"
 
@@ -152,7 +152,7 @@ def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
         "  - visibility/public",
         "sources:",
         '  - "오픽노잼 (1).pptx (134 slides, 1차 IH 대본 정제)"',
-        '  - "https://kihokil.github.io/Report/study/opic-my-story/"',
+        '  - "https://kihokil.github.io/Report/study/opic/my-story/"',
         f"created: {today}",
         f"updated: {today}",
         'summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점진적으로 결합해 진화하는 나의 OPIc 스토리북."',
@@ -160,7 +160,7 @@ def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
         "",
         "# 📖 나의 OPIc 스토리북 (My OPIc Story Bank — IH ➔ AL)",
         "",
-        "> 🌐 **독립 2-모드 쉐도잉 웹앱 (GitHub Pages):** [https://kihokil.github.io/Report/study/opic-my-story/](https://kihokil.github.io/Report/study/opic-my-story/)",
+        "> 🌐 **독립 2-모드 쉐도잉 웹앱 (GitHub Pages):** [https://kihokil.github.io/Report/study/opic/my-story/](https://kihokil.github.io/Report/study/opic/my-story/)",
         "",
         "## 🎯 나의 Background Survey 선택 항목",
         f"- **배경:** {' / '.join(prof.get('background', []))}",
@@ -241,7 +241,7 @@ def apply_mystory_update(
         "version": new_ver,
         "change_summary": target["evolution_log"][-1]["note"],
         "grammar_fixes": len(grammar_notes),
-        "pages_url": "https://kihokil.github.io/Report/study/opic-my-story/",
+        "pages_url": "https://kihokil.github.io/Report/study/opic/my-story/",
         "mywiki_path": mywiki_rel,
     }
 

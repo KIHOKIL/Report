@@ -74,7 +74,7 @@ def test_gate4_mystory_evolution_and_pii_guard():
         tmp = Path(td)
         sj = tmp / "stories.json"
         sjs = tmp / "stories_data.js"
-        shutil.copy(REPO_ROOT / "study" / "opic-my-story" / "stories.json", sj)
+        shutil.copy(REPO_ROOT / "study" / "opic" / "my-story" / "stories.json", sj)
         before = json.loads(sj.read_text(encoding="utf-8"))
         cafe_before = next(s for s in before["stories"] if s["id"] == "survey-cafe-cooking")
         orig_ih = cafe_before["ih_script"]
@@ -118,7 +118,7 @@ def test_gate5_pwa_and_non_interference():
         REPO_ROOT / "assets" / "icon-512.png",
         REPO_ROOT / "assets" / "pwa_shell.css",
         REPO_ROOT / "assets" / "pwa_shell.js",
-        REPO_ROOT / "study" / "opic-my-story" / "index.html",
+        REPO_ROOT / "study" / "opic" / "my-story" / "index.html",
     ]:
         assert p.exists() and p.stat().st_size > 0, f"Missing PWA/App file: {p}"
     wf_opic = (REPO_ROOT / ".github" / "workflows" / "agent_opic_study.yml").read_text(encoding="utf-8")

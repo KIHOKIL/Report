@@ -7,7 +7,7 @@ const CORE_ASSETS = [
   "/Report/assets/pwa_shell.js",
   "/Report/study/opic/index.html",
   "/Report/study/opic/overall.html",
-  "/Report/study/opic-my-story/index.html"
+  "/Report/study/opic/my-story/index.html"
 ];
 
 self.addEventListener("install", (event) => {

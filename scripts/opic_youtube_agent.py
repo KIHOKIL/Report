@@ -303,7 +303,7 @@ def rebuild_overall_expressions_page(catalog: Optional[Dict[str, Any]] = None) -
   <nav class="nav">
     <a href="index.html" style="font-weight:700;color:#0f172a;">← OPIc 강의 허브</a>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../opic-my-story/index.html" style="font-weight:700;">📖 나의 OPIc 스토리북 →</a>
+      <a href="my-story/index.html" style="font-weight:700;">📖 나의 OPIc 스토리북 →</a>
       <a href="../../index.html">🏠 메인 허브</a>
     </div>
   </nav>
@@ -402,7 +402,7 @@ def rebuild_overall_expressions_page(catalog: Optional[Dict[str, Any]] = None) -
     if(window.openQuickCapture){{
       window.openQuickCapture("mystory", "강의 표현 이식: \\"" + exprText + "\\" (" + noteText + ") -> 내 관련 스토리에 자연스럽게 녹여줘");
     }} else {{
-      location.href = "../opic-my-story/index.html";
+      location.href = "my-story/index.html";
     }}
   }};
 
@@ -1075,9 +1075,9 @@ def render_opic_hub_html(catalog: Dict[str, Any]) -> str:
       <h1>OPIc 강의 &amp; 강화 쉐도잉 허브</h1>
       <p>유튜브 OPIc 강의를 모바일 GitHub Issue에 링크만 올려 자동 정리하고, <strong>원어민 TTS · 에코 반복 · 마이크 녹음 A/B 비교 · AI 실시간 발음 채점(STT) · Blur 암기 모드</strong>로 바로 쉐도잉할 수 있는 개인 학습실입니다.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn-pill primary" href="overall.html">📚 전체 강의 Overall 표현 연습실</a>
-        <a class="btn-pill" href="../opic-my-story/index.html" style="border-color:#2e5bff;color:#2e5bff;font-weight:700;">📖 나의 OPIc 스토리북 (IH➔AL)</a>
-        <a class="btn-pill" href="https://github.com/KIHOKIL/Report/issues/new?template=opic_youtube.md" target="_blank">+ 새 YouTube 강의 추가</a>
+        <a class="btn-pill primary" href="my-story/index.html" style="background:#047857;border-color:#047857;">📖 My IH➔AL 스토리북 (2모드 쉐도잉)</a>
+        <a class="btn-pill primary" href="overall.html">📚 Overall 표현 은행 (전 강의 통합)</a>
+        <button type="button" class="btn-pill" onclick="openQuickCapture('opic')" style="cursor:pointer;">+ 1초 YouTube 강의 추가</button>
       </div>
     </div>
     <div class="stats">

@@ -13,7 +13,7 @@
   // Determine base prefix relative to /Report/
   var path = window.location.pathname || "";
   var base = "";
-  if (path.indexOf("/study/opic/lessons/") !== -1) base = "../../../";
+  if (path.indexOf("/study/opic/lessons/") !== -1 || path.indexOf("/study/opic/my-story/") !== -1) base = "../../../";
   else if (path.indexOf("/study/opic/") !== -1 || path.indexOf("/study/opic-my-story/") !== -1 || path.indexOf("/tech-research/modem-cpu-opt/") !== -1 || path.indexOf("/tech-research/pre6g-mimo/") !== -1) base = "../../";
   else if (path.indexOf("/tech-research/studies/") !== -1) base = "../../../";
   else if (path.indexOf("/tech-research/") !== -1) base = "../";
@@ -26,9 +26,9 @@
 
   // Inject Bottom 5-Tab Navigation Bar
   var isHome = path.endsWith("/Report/") || path.endsWith("/Report/index.html") || path === "/" || path.endsWith("/index.html") && base === "";
-  var isLecture = path.indexOf("/study/opic/") !== -1 && path.indexOf("overall.html") === -1;
+  var isLecture = path.indexOf("/study/opic/") !== -1 && path.indexOf("overall.html") === -1 && path.indexOf("/my-story/") === -1;
   var isOverall = path.indexOf("overall.html") !== -1;
-  var isMyStory = path.indexOf("/study/opic-my-story/") !== -1;
+  var isMyStory = path.indexOf("/study/opic/my-story/") !== -1 || path.indexOf("/study/opic-my-story/") !== -1;
 
   var nav = document.createElement("nav");
   nav.className = "pwa-bottom-nav";
@@ -37,7 +37,7 @@
     '<a class="pwa-nav-item ' + (isHome ? "active" : "") + '" href="' + base + 'index.html"><span class="ico">🏠</span><span>홈</span></a>' +
     '<a class="pwa-nav-item ' + (isLecture ? "active" : "") + '" href="' + base + 'study/opic/index.html"><span class="ico">🎙️</span><span>강의</span></a>' +
     '<a class="pwa-nav-item ' + (isOverall ? "active" : "") + '" href="' + base + 'study/opic/overall.html"><span class="ico">📚</span><span>표현</span></a>' +
-    '<a class="pwa-nav-item ' + (isMyStory ? "active" : "") + '" href="' + base + 'study/opic-my-story/index.html"><span class="ico">📖</span><span>내 스토리</span></a>' +
+    '<a class="pwa-nav-item ' + (isMyStory ? "active" : "") + '" href="' + base + 'study/opic/my-story/index.html"><span class="ico">📖</span><span>내 스토리</span></a>' +
     '<button type="button" class="pwa-nav-item cta" onclick="openQuickCapture(\'opic\')"><span class="ico">➕</span><span>빠른 입력</span></button>';
   document.body.appendChild(nav);
 

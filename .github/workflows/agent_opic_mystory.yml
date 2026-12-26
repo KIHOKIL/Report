@@ -80,7 +80,7 @@ jobs:
         run: |
           git config user.name "KIHOKIL"
           git config user.email "129119428+KIHOKIL@users.noreply.github.com"
-          git add study/opic-my-story
+          git add study/opic/my-story
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
@@ -103,7 +103,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, "scripts")
           import opic_mystory_agent as agent
-          payload = json.loads(Path("study/opic-my-story/stories.json").read_text(encoding="utf-8"))
+          payload = json.loads(Path("study/opic/my-story/stories.json").read_text(encoding="utf-8"))
           rel = agent.export_mystory_to_mywiki(payload, Path("/tmp/mywiki"))
           res = json.loads(Path("/tmp/mystory_result.json").read_text(encoding="utf-8"))
           res["mywiki_path"] = rel
