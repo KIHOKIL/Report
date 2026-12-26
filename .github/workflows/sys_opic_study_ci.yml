@@ -1,23 +1,40 @@
-name: "OPIc Study EDD & Maintenance CI Gatekeeper"
+name: "Report EDD & Maintenance CI Gatekeeper"
 
 on:
   push:
     paths:
-      - ".github/workflows/agent_opic_study.yml"
-      - ".github/workflows/sys_opic_study_ci.yml"
-      - ".github/ISSUE_TEMPLATE/opic_youtube.md"
+      - ".github/workflows/**"
+      - ".github/ISSUE_TEMPLATE/**"
       - "scripts/opic_youtube_agent.py"
-      - "study/opic/assets/**"
-      - "study/opic/catalog.json"
-      - "study/opic/index.html"
+      - "scripts/opic_mystory_agent.py"
+      - "scripts/tech_study_agent.py"
+      - "assets/**"
+      - "manifest.json"
+      - "sw.js"
       - "index.html"
+      - "study/opic/**"
+      - "study/opic-my-story/**"
+      - "tech-research/**"
       - "tests/test_opic_study_edd.py"
+      - "tests/test_opic_upgrade_edd.py"
+      - "tests/test_tech_study_edd.py"
   pull_request:
     paths:
       - ".github/workflows/**"
+      - ".github/ISSUE_TEMPLATE/**"
       - "scripts/opic_youtube_agent.py"
+      - "scripts/opic_mystory_agent.py"
+      - "scripts/tech_study_agent.py"
+      - "assets/**"
+      - "manifest.json"
+      - "sw.js"
+      - "index.html"
       - "study/opic/**"
+      - "study/opic-my-story/**"
+      - "tech-research/**"
       - "tests/test_opic_study_edd.py"
+      - "tests/test_opic_upgrade_edd.py"
+      - "tests/test_tech_study_edd.py"
   schedule:
     # Weekly Maintenance Loop health check (Every Sunday 09:00 KST / 00:00 UTC)
     - cron: "0 0 * * 0"
@@ -42,7 +59,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Setup Node.js 20 (for shadowing_engine.js syntax check)
+      - name: Setup Node.js 20 (for JS syntax checks)
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -55,3 +72,11 @@ jobs:
       - name: Run 15-TC OPIc EDD Suite & 5-Pillar 100-Pt Rubric Judge
         run: |
           PYTHONIOENCODING=utf-8 python tests/test_opic_study_edd.py
+
+      - name: Run 7-Gate OPIc v3.0 Upgrade EDD Suite (Dup / Grammar / MyStory / PWA)
+        run: |
+          PYTHONIOENCODING=utf-8 python tests/test_opic_upgrade_edd.py
+
+      - name: Run 5-Gate TechStudy EDD Suite (Mermaid / Lightbox / Glossary)
+        run: |
+          PYTHONIOENCODING=utf-8 python tests/test_tech_study_edd.py
