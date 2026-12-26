@@ -243,14 +243,24 @@ def export_mystory_to_mywiki(payload: Dict[str, Any], mywiki_root: Path) -> str:
     ]
     for st in payload.get("stories", []):
         lines.extend([
-            f"## {st['bucket_label']} {st['topic']} (`{st['version']}`)",
-            f"- **핵심 한글 뼈대:** {st['korean_outline']}",
-            f"- **AL 핵심 표현:** `{'` · `'.join(st.get('key_expressions', []))}`",
+            f"## {st['bucket_label']} {st['topic']}",
+            f"- **테마 뼈대:** {st.get('korean_outline', '')}",
             "",
         ])
-        for idx, ch in enumerate(st.get("al_chunks", []), 1):
-            lines.append(f"{idx}. **[{ch['label']}]** {ch['en']}  ")
-            lines.append(f"   - *{ch['ko']}*")
+        if st.get("questions"):
+            for item in st["questions"]:
+                lines.append(f"### {item['qtype']} (`{item.get('version', 'v1.0 AL')}` · 오픽노잼 `{item.get('slide_ref', '')}`)")
+                lines.append(f"> **Q:** {item['question']}")
+                if item.get("yt_expressions_used"):
+                    lines.append(f"- **결합 AL 표현:** `{'` · `'.join(item['yt_expressions_used'])}`")
+                for idx, ch in enumerate(item.get("al_chunks", []), 1):
+                    lines.append(f"{idx}. **[{ch['label']}]** {ch['en']}  ")
+                    lines.append(f"   - *{ch['ko']}*")
+                lines.append("")
+        else:
+            for idx, ch in enumerate(st.get("al_chunks", []), 1):
+                lines.append(f"{idx}. **[{ch['label']}]** {ch['en']}  ")
+                lines.append(f"   - *{ch['ko']}*")
         for v_idx, var in enumerate(st.get("al_variants") or [], 1):
             lines.append("")
             lines.append(f"### ✨ 추가 AL 답변 #{v_idx}: {var.get('angle', 'AL 심화')} (`{var.get('created', today)}`)")
@@ -339,6 +349,16 @@ def apply_mystory_update(
             "version": new_ver,
             "note": change_summary,
         })
+        # Also update matching expected question (qid) inside target["questions"] if present
+        if target.get("questions"):
+            q_match = next((qi for qi in target["questions"] if qi.get("qid", "").lower() in combined.lower()), target["questions"][0])
+            q_match["version"] = bump_version(q_match.get("version", "v1.0 AL"))
+            q_match["al_chunks"] = cleaned_chunks
+            q_match.setdefault("evolution_log", []).append({
+                "date": today,
+                "version": q_match["version"],
+                "note": change_summary,
+            })
 
     payload["updated"] = today
     stories_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

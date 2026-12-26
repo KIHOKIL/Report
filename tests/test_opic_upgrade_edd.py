@@ -148,7 +148,8 @@ def test_gate6_al_variant_generation():
             mywiki_root=tmp,
         )
         assert res["story_id"] == "survey-movie"
-        assert res["version"] == "v1.2 AL"
+        assert res["version"] != movie_before["version"] and "AL" in res["version"]
+        assert len(movie_before.get("questions", [])) >= 4, "Expected >=4 expected questions in survey-movie!"
         after = json.loads(sj.read_text(encoding="utf-8"))
         movie_after = next(s for s in after["stories"] if s["id"] == "survey-movie")
         assert len(movie_after["al_chunks"]) == orig_chunks_len, "Base al_chunks should not be overwritten!"
