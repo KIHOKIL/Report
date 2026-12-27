@@ -270,6 +270,7 @@
       <div class="controls">
         <button class="btn primary" onclick="playCurrentQuestionContinuous()" id="btn-story-cont">▶ 전체 듣기</button>
         <button class="btn" style="border-color:#2563eb;color:#1d4ed8;" onclick="playCurrentQuestionEcho()" id="btn-story-echo">🔁 에코</button>
+        <button class="btn" onclick="restartCurrentQuestion()" title="1번 청크부터 다시 재생">⏮ 처음부터</button>
         <button class="btn" onclick="cycleBlurMode()" id="btn-blur">👁️ 전체</button>
         <button class="btn" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openDictionary('')">📖 사전</button>
         <select id="focus-rate" aria-label="재생 속도" style="padding:5px 7px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;">
@@ -302,15 +303,19 @@
     </div>
 
     <div class="controls">
-      <button class="btn primary" id="btn-pl-toggle" onclick="toggleFullPlaylist()">▶ 전체 연속 쉐도잉 시작</button>
+      <button class="btn primary" id="btn-pl-toggle" onclick="toggleFullPlaylist()">▶ 연속 재생</button>
+      <button class="btn" onclick="restartFullPlaylist()" title="선택된 목록의 처음부터 재생">⏮ 처음부터</button>
+      <button class="btn" onclick="stepPlaylist(-1)" title="이전 청크">◀</button>
+      <button class="btn" onclick="stepPlaylist(1)" title="다음 청크">▶</button>
+      <select id="pl-start-select" aria-label="시작 지점 선택" onchange="jumpPlaylistTo(parseInt(this.value,10))" style="flex:1;min-width:180px;padding:5px 9px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;"></select>
+      <select id="pl-gap" aria-label="에코 갭" style="padding:5px 7px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;">
+        <option value="300">갭 없음(쭉)</option><option value="2500">에코 2.5초</option><option value="3500" selected>에코 3.5초</option><option value="5000">에코 5초</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
       <button class="btn" onclick="selectPreset('all')">전체 선택</button>
       <button class="btn" onclick="selectPreset('survey')">🎯 Survey만</button>
       <button class="btn" onclick="selectPreset('defense')">⚡ 돌발 + RP</button>
-      <label style="font-size:12.5px;font-weight:600;margin-left:auto;">에코 갭:
-        <select id="pl-gap" style="padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;">
-          <option value="2500">2.5초</option><option value="3500" selected>3.5초</option><option value="5000">5초</option>
-        </select>
-      </label>
     </div>
 
     <div class="check-grid" id="pl-checklist"></div>
@@ -455,7 +460,7 @@
       b.className = "s-pill" + (currentTheme && th.id === currentTheme.id ? " active" : "");
       var qcnt = getThemeQuestions(th).length;
       b.textContent = th.topic.split("(")[0].trim() + " (" + qcnt + ")";
-      b.onclick = function(){ currentTheme = th; activeQIdx = 0; stopAllAudio(); renderPicker(); renderView(); };
+      b.onclick = function(){ currentTheme = th; activeQIdx = 0; focusCursorIdx = 0; stopAllAudio(); renderPicker(); renderView(); };
       pk.appendChild(b);
     });
     renderView();
@@ -532,6 +537,7 @@
         '<div class="ko-line">' + esc(ch.ko) + '</div>' +
         '<div class="chunk-actions">' +
           '<button class="btn primary" onclick="playChunk(' + idx + ')">🔊 듣기</button>' +
+          '<button class="btn" style="border-color:#93c5fd;color:#1d4ed8;" onclick="playFromChunk(' + idx + ')" title="이 청크부터 끝까지 연속 재생">▶ 여기서부터</button>' +
           '<button class="btn" onclick="toggleRecord(' + idx + ')" id="rec-btn-' + idx + '">🎙️ 녹음</button>' +
           (hasRec ? '<button class="btn emerald" onclick="playRec(' + idx + ')">▶️ 내 녹음</button>' : '') +
           '<button class="btn" onclick="runStt(' + idx + ')">🤖 STT 채점</button>' +
@@ -547,7 +553,7 @@
     document.getElementById("rep-total").textContent = "🔥 누적 " + tot + "회";
   }
 
-  window.selectQ = function(i){ activeQIdx = i; stopAllAudio(); renderView(); };
+  window.selectQ = function(i){ activeQIdx = i; focusCursorIdx = 0; stopAllAudio(); renderView(); };
   window.playCurrentQuestion = function(){ var qObj = currentQ(); if(qObj) speak(qObj.question, 0.95); };
   window.playChunk = function(idx){
     var qObj = currentQ(); if(!qObj) return;
@@ -904,88 +910,236 @@
     rec.start();
   };
 
+  var focusCursorIdx = 0;
+  var focusModeKind = "cont"; // cont | echo
+  var PL_IDX_KEY = "opic_mystory_pl_idx_v1";
+  try { plIdx = parseInt(localStorage.getItem(PL_IDX_KEY) || "0", 10) || 0; } catch(e) { plIdx = 0; }
+
+  function updateFocusButtons(){
+    var qObj = currentQ();
+    var total = (qObj && qObj.al_chunks) ? qObj.al_chunks.length : 0;
+    var cBtn = document.getElementById("btn-story-cont");
+    var eBtn = document.getElementById("btn-story-echo");
+    if(storyEchoOn){
+      if(cBtn) cBtn.textContent = focusModeKind === "cont" ? "⏸ 일시정지" : "▶ 전체 듣기";
+      if(eBtn) eBtn.textContent = focusModeKind === "echo" ? "⏸ 에코 정지" : "🔁 에코";
+    } else if(focusCursorIdx > 0 && focusCursorIdx < total){
+      if(cBtn) cBtn.textContent = "▶ 이어 듣기 (" + (focusCursorIdx + 1) + "/" + total + ")";
+      if(eBtn) eBtn.textContent = "🔁 이어 에코 (" + (focusCursorIdx + 1) + "/" + total + ")";
+    } else {
+      if(cBtn) cBtn.textContent = "▶ 전체 듣기";
+      if(eBtn) eBtn.textContent = "🔁 에코";
+    }
+  }
+
+  function updatePlButton(){
+    var pBtn = document.getElementById("btn-pl-toggle");
+    if(!pBtn) return;
+    if(fullPlOn){
+      pBtn.textContent = "⏸ 일시정지";
+    } else if(plQueue.length && plIdx > 0 && plIdx < plQueue.length){
+      pBtn.textContent = "▶ 이어 재생 (" + (plIdx + 1) + "/" + plQueue.length + ")";
+    } else {
+      pBtn.textContent = "▶ 연속 재생";
+    }
+  }
+
   function stopAllAudio(){
     storyEchoOn = false; fullPlOn = false; clearTimeout(echoTimer);
     if(window.speechSynthesis) window.speechSynthesis.cancel();
-    var cBtn = document.getElementById("btn-story-cont");
-    if(cBtn) cBtn.textContent = "▶ 전체 쭉 듣기";
-    document.getElementById("btn-story-echo").textContent = "🔁 끊어 따라하기 (에코)";
-    document.getElementById("btn-pl-toggle").textContent = "▶ 전체 연속 쉐도잉 시작";
+    updateFocusButtons();
+    updatePlButton();
     document.querySelectorAll(".chunk-card").forEach(function(c){ c.classList.remove("active-chunk"); });
   }
 
-  function playCurrentQuestionSequence(gapMs, activeBtnId, stopLabel){
-    if(storyEchoOn){ stopAllAudio(); return; }
-    stopAllAudio(); storyEchoOn = true;
-    var activeBtn = document.getElementById(activeBtnId);
-    if(activeBtn) activeBtn.textContent = stopLabel;
-    var qObj = currentQ(); var chunks = qObj ? qObj.al_chunks : []; var idx = 0;
+  function playCurrentQuestionSequence(gapMs, kind, startIdx){
+    if(storyEchoOn && focusModeKind === kind && typeof startIdx !== "number"){
+      stopAllAudio();
+      return;
+    }
+    stopAllAudio();
+    var qObj = currentQ(); var chunks = qObj ? qObj.al_chunks : [];
+    if(!chunks.length) return;
+    if(typeof startIdx === "number"){
+      focusCursorIdx = Math.max(0, Math.min(startIdx, chunks.length - 1));
+    } else if(focusCursorIdx >= chunks.length){
+      focusCursorIdx = 0;
+    }
+    storyEchoOn = true;
+    focusModeKind = kind;
+    updateFocusButtons();
     function next(){
-      if(!storyEchoOn || idx >= chunks.length){ stopAllAudio(); return; }
+      if(!storyEchoOn) return;
+      if(focusCursorIdx >= chunks.length){
+        focusCursorIdx = 0;
+        stopAllAudio();
+        return;
+      }
+      var idx = focusCursorIdx;
       document.querySelectorAll(".chunk-card").forEach(function(c){ c.classList.remove("active-chunk"); });
       var el = document.getElementById("ch-" + idx);
       if(el){ el.classList.add("active-chunk"); el.scrollIntoView({behavior:"smooth", block:"center"}); }
       var rate = parseFloat(document.getElementById("focus-rate").value || "1.0");
       incRep(qObj.qid + "_" + idx);
-      speak(chunks[idx].en, rate, function(){ if(storyEchoOn) echoTimer = setTimeout(function(){ idx++; next(); }, gapMs); });
+      speak(chunks[idx].en, rate, function(){
+        if(!storyEchoOn) return;
+        echoTimer = setTimeout(function(){
+          if(!storyEchoOn) return;
+          focusCursorIdx++;
+          next();
+        }, gapMs);
+      });
     }
     next();
   }
 
   window.playCurrentQuestionContinuous = function(){
-    playCurrentQuestionSequence(250, "btn-story-cont", "⏹ 재생 정지");
+    playCurrentQuestionSequence(250, "cont");
   };
 
   window.playCurrentQuestionEcho = function(){
-    playCurrentQuestionSequence(3000, "btn-story-echo", "⏹ 에코 정지");
+    playCurrentQuestionSequence(3000, "echo");
   };
 
-  // Mode 2: Full Playlist across all selected themes & questions
+  window.restartCurrentQuestion = function(){
+    focusCursorIdx = 0;
+    playCurrentQuestionSequence(focusModeKind === "echo" ? 3000 : 250, focusModeKind, 0);
+  };
+
+  window.playFromChunk = function(idx){
+    playCurrentQuestionSequence(focusModeKind === "echo" ? 3000 : 250, focusModeKind, idx);
+  };
+
+  // Mode 2: Full Playlist with Resume, Start-Point Selector & Restart
   var clBox = document.getElementById("pl-checklist");
   themes.forEach(function(th){
     var lbl = document.createElement("label"); lbl.className = "chk-item";
-    lbl.innerHTML = '<input type="checkbox" class="pl-chk" value="' + esc(th.id) + '" data-bucket="' + esc(th.bucket) + '" checked> <span><strong>' + esc(th.bucket_label) + '</strong> ' + esc(th.topic.split("(")[0].trim()) + ' (' + getThemeQuestions(th).length + '문항)</span>';
+    lbl.innerHTML = '<input type="checkbox" class="pl-chk" value="' + esc(th.id) + '" data-bucket="' + esc(th.bucket) + '" checked onchange="rebuildPlaylistQueue()"> <span><strong>' + esc(th.bucket_label) + '</strong> ' + esc(th.topic.split("(")[0].trim()) + ' (' + getThemeQuestions(th).length + '문항)</span>';
     clBox.appendChild(lbl);
   });
+
+  window.rebuildPlaylistQueue = function(){
+    var ids = new Set(Array.from(document.querySelectorAll(".pl-chk:checked")).map(function(c){ return c.value; }));
+    plQueue = [];
+    var startOpts = [];
+    themes.forEach(function(th){
+      if(!ids.has(th.id)) return;
+      var tName = th.topic.split("(")[0].trim();
+      getThemeQuestions(th).forEach(function(qObj){
+        var startPos = plQueue.length;
+        startOpts.push({ idx: startPos, label: tName + " · " + qObj.qtype });
+        (qObj.al_chunks || []).forEach(function(ch){
+          plQueue.push({ topic: tName + " · " + qObj.qtype, q: qObj.question, label: ch.label, en: ch.en, ko: ch.ko });
+        });
+      });
+    });
+    var sel = document.getElementById("pl-start-select");
+    if(sel){
+      sel.innerHTML = startOpts.map(function(o){
+        return '<option value="' + o.idx + '">📍 ' + esc(o.label) + '</option>';
+      }).join("");
+    }
+    if(plIdx >= plQueue.length) plIdx = 0;
+    previewPlStage();
+    updatePlButton();
+  };
+
+  function previewPlStage(){
+    if(!plQueue.length) return;
+    var it = plQueue[Math.min(plIdx, plQueue.length - 1)];
+    document.getElementById("pl-topic").textContent = "[" + (plIdx+1) + "/" + plQueue.length + "] " + it.topic + " — " + it.label;
+    document.getElementById("pl-q").textContent = "Q: " + it.q;
+    document.getElementById("pl-en").textContent = strip(it.en);
+    document.getElementById("pl-ko").textContent = it.ko;
+    var sel = document.getElementById("pl-start-select");
+    if(sel){
+      var best = 0;
+      Array.from(sel.options).forEach(function(opt){
+        var v = parseInt(opt.value, 10);
+        if(v <= plIdx) best = v;
+      });
+      sel.value = String(best);
+    }
+  }
+
+  function runPl(){
+    if(!fullPlOn || !plQueue.length) return;
+    if(plIdx >= plQueue.length){
+      plIdx = 0;
+      try { localStorage.setItem(PL_IDX_KEY, "0"); } catch(e) {}
+      stopAllAudio();
+      document.getElementById("pl-status").textContent = "🎉 전체 1회 완주 완료!";
+      return;
+    }
+    try { localStorage.setItem(PL_IDX_KEY, String(plIdx)); } catch(e) {}
+    previewPlStage();
+    var it = plQueue[plIdx];
+    document.getElementById("pl-status").textContent = "🔊 원어민 음성 재생 중... (" + (plIdx+1) + "/" + plQueue.length + ")";
+    var gap = parseInt(document.getElementById("pl-gap").value || "3500", 10);
+    var rate = parseFloat((document.getElementById("focus-rate") || {}).value || "1.0");
+    speak(it.en, rate, function(){
+      if(!fullPlOn) return;
+      document.getElementById("pl-status").textContent = gap > 500 ? ("🗣️ 따라 말해보세요 (" + (gap/1000) + "초 에코)...") : "⏭ 다음 문장으로 이동...";
+      echoTimer = setTimeout(function(){
+        if(!fullPlOn) return;
+        plIdx++;
+        runPl();
+      }, gap);
+    });
+  }
+
   window.selectPreset = function(kind){
     document.querySelectorAll(".pl-chk").forEach(function(c){
       var b = c.getAttribute("data-bucket");
       c.checked = (kind==="all") || (kind==="survey" && b==="survey") || (kind==="defense" && b!=="survey");
     });
+    stopAllAudio();
+    plIdx = 0;
+    rebuildPlaylistQueue();
   };
+
   window.toggleFullPlaylist = function(){
-    if(fullPlOn){ stopAllAudio(); document.getElementById("pl-status").textContent = "정지됨"; return; }
-    var ids = new Set(Array.from(document.querySelectorAll(".pl-chk:checked")).map(function(c){ return c.value; }));
-    plQueue = [];
-    themes.forEach(function(th){
-      if(!ids.has(th.id)) return;
-      getThemeQuestions(th).forEach(function(qObj){
-        (qObj.al_chunks || []).forEach(function(ch){
-          plQueue.push({ topic: th.topic.split("(")[0].trim() + " · " + qObj.qtype, q: qObj.question, label: ch.label, en: ch.en, ko: ch.ko });
-        });
-      });
-    });
-    if(!plQueue.length){ alert("연습할 테마를 1개 이상 선택해 주세요."); return; }
-    stopAllAudio(); fullPlOn = true; plIdx = 0;
-    document.getElementById("btn-pl-toggle").textContent = "⏹ 전체 연속 쉐도잉 정지";
-    function runPl(){
-      if(!fullPlOn) return;
-      if(plIdx >= plQueue.length) plIdx = 0;
-      var it = plQueue[plIdx];
-      document.getElementById("pl-topic").textContent = "[" + (plIdx+1) + "/" + plQueue.length + "] " + it.topic + " — " + it.label;
-      document.getElementById("pl-q").textContent = "Q: " + it.q;
-      document.getElementById("pl-en").textContent = strip(it.en);
-      document.getElementById("pl-ko").textContent = it.ko;
-      document.getElementById("pl-status").textContent = "🔊 원어민 음성 재생 중...";
-      var gap = parseInt(document.getElementById("pl-gap").value || "3500", 10);
-      speak(it.en, 0.95, function(){
-        if(!fullPlOn) return;
-        document.getElementById("pl-status").textContent = "🗣️ 따라 말해보세요 (" + (gap/1000) + "초 에코 갭)...";
-        echoTimer = setTimeout(function(){ plIdx++; runPl(); }, gap);
-      });
+    if(fullPlOn){
+      stopAllAudio();
+      document.getElementById("pl-status").textContent = "⏸ 일시정지됨 (" + (plIdx+1) + "/" + plQueue.length + " 지점에서 이어 재생 가능)";
+      return;
     }
+    if(!plQueue.length) rebuildPlaylistQueue();
+    if(!plQueue.length){ alert("연습할 테마를 1개 이상 선택해 주세요."); return; }
+    stopAllAudio();
+    fullPlOn = true;
+    updatePlButton();
     runPl();
   };
+
+  window.restartFullPlaylist = function(){
+    if(!plQueue.length) rebuildPlaylistQueue();
+    if(!plQueue.length){ alert("연습할 테마를 1개 이상 선택해 주세요."); return; }
+    stopAllAudio();
+    plIdx = 0;
+    fullPlOn = true;
+    updatePlButton();
+    runPl();
+  };
+
+  window.jumpPlaylistTo = function(idx){
+    if(!plQueue.length) rebuildPlaylistQueue();
+    var wasPlaying = fullPlOn;
+    stopAllAudio();
+    plIdx = Math.max(0, Math.min(idx || 0, Math.max(0, plQueue.length - 1)));
+    try { localStorage.setItem(PL_IDX_KEY, String(plIdx)); } catch(e) {}
+    previewPlStage();
+    updatePlButton();
+    document.getElementById("pl-status").textContent = "📍 시작 지점 설정됨 (" + (plIdx+1) + "/" + plQueue.length + ")";
+    if(wasPlaying){ fullPlOn = true; updatePlButton(); runPl(); }
+  };
+
+  window.stepPlaylist = function(delta){
+    if(!plQueue.length) rebuildPlaylistQueue();
+    jumpPlaylistTo(plIdx + delta);
+  };
+
+  rebuildPlaylistQueue();
 
   window.switchMode = function(mode){
     stopAllAudio();

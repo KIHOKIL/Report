@@ -289,8 +289,9 @@ def test_gate9_app_pages_render_and_features_smoke():
     ms_html = (REPO_ROOT / "study" / "opic" / "my-story" / "index.html").read_text(encoding="utf-8")
     for required_tok in [
         "yt-transplant-box", "edit-diff-box", "custom-qa-box", "dict-modal", "strategy-box",
-        "playCurrentQuestionContinuous", "playCurrentQuestionEcho", "openDictionary",
-        "runHitlPreview", "approveHitlApply", "addCustomQaInstant", "dictionary_data.js", "overall_data.js",
+        "playCurrentQuestionContinuous", "playCurrentQuestionEcho", "restartCurrentQuestion",
+        "playFromChunk", "restartFullPlaylist", "jumpPlaylistTo", "stepPlaylist", "pl-start-select",
+        "openDictionary", "runHitlPreview", "approveHitlApply", "addCustomQaInstant", "dictionary_data.js", "overall_data.js",
     ]:
         assert required_tok in ms_html, f"Missing expected feature '{required_tok}' in my-story/index.html"
     assert "ai-gen-box" not in ms_html, "Removed legacy 'ai-gen-box' still present in my-story/index.html"
