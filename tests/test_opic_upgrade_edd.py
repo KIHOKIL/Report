@@ -248,6 +248,74 @@ def test_gate8_approved_as_is_to_be_apply():
     print("✅ PASS | Gate 8: Human-in-the-Loop Approved As-Is/To-Be Apply (Preserves Approved Wording · Grammar QA · 0% PII)")
 
 
+def test_gate9_app_pages_render_and_features_smoke():
+    """Verify every app HTML page renders all expected features, zero broken local assets, and valid JS."""
+    import re
+    import subprocess
+
+    # 1. Check all core pages + all lesson pages for broken local refs & JS syntax
+    pages = [
+        REPO_ROOT / "index.html",
+        REPO_ROOT / "study" / "opic" / "index.html",
+        REPO_ROOT / "study" / "opic" / "overall.html",
+        REPO_ROOT / "study" / "opic" / "my-story" / "index.html",
+    ] + sorted((REPO_ROOT / "study" / "opic" / "lessons").glob("*/index.html"))
+    assert len(pages) >= 10, f"Expected >=10 app pages, got {len(pages)}"
+
+    for page in pages:
+        txt = page.read_text(encoding="utf-8")
+        assert len(txt) > 500, f"Page looks empty: {page}"
+        # Local CSS/JS/manifest refs must exist
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', txt):
+            if ref.startswith(("http", "https", "#", "data:", "javascript:", "mailto:")) or "' +" in ref:
+                continue
+            clean = ref.split("?")[0].split("#")[0]
+            if not clean:
+                continue
+            target = (page.parent / clean).resolve()
+            assert target.exists(), f"Broken local ref in {page.relative_to(REPO_ROOT)}: {ref}"
+        # Inline JS syntax check via node --check
+        for idx, sc in enumerate(re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", txt, re.S)):
+            if not sc.strip():
+                continue
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+                tf.write(sc)
+                tp = tf.name
+            r = subprocess.run(["node", "--check", tp], capture_output=True, text=True)
+            Path(tp).unlink(missing_ok=True)
+            assert r.returncode == 0, f"Inline JS syntax error in {page.relative_to(REPO_ROOT)} #{idx}: {r.stderr}"
+
+    # 2. Verify expected features on each key app page
+    ms_html = (REPO_ROOT / "study" / "opic" / "my-story" / "index.html").read_text(encoding="utf-8")
+    for required_tok in [
+        "yt-transplant-box", "edit-diff-box", "custom-qa-box", "dict-modal", "strategy-box",
+        "playCurrentQuestionContinuous", "playCurrentQuestionEcho", "openDictionary",
+        "runHitlPreview", "approveHitlApply", "addCustomQaInstant", "dictionary_data.js", "overall_data.js",
+    ]:
+        assert required_tok in ms_html, f"Missing expected feature '{required_tok}' in my-story/index.html"
+    assert "ai-gen-box" not in ms_html, "Removed legacy 'ai-gen-box' still present in my-story/index.html"
+
+    opic_hub = (REPO_ROOT / "study" / "opic" / "index.html").read_text(encoding="utf-8")
+    for required_tok in ["쉐도잉 훈련 시작", "my-story/index.html", "overall.html", "forceRefreshApp"]:
+        assert required_tok in opic_hub, f"Missing '{required_tok}' in study/opic/index.html"
+
+    # 3. Execute data bundles in Node to guarantee runtime hydration of all app pages
+    node_probe = (
+        "global.window = global;"
+        "require('./study/opic/my-story/stories_data.js');"
+        "require('./study/opic/my-story/dictionary_data.js');"
+        "require('./study/opic/overall_data.js');"
+        "if(!window.OPIC_MY_STORIES || window.OPIC_MY_STORIES.stories.length < 11) process.exit(11);"
+        "if(window.OPIC_MY_STORIES.total_questions < 100) process.exit(12);"
+        "if(!window.OPIC_DICTIONARY || window.OPIC_DICTIONARY.length < 150) process.exit(13);"
+        "if(!window.OPIC_OVERALL_DATA || window.OPIC_OVERALL_DATA.expressions.length < 60) process.exit(14);"
+        "console.log('HYDRATION_OK:' + window.OPIC_MY_STORIES.total_questions + 'qs/' + window.OPIC_DICTIONARY.length + 'dict/' + window.OPIC_OVERALL_DATA.expressions.length + 'yt');"
+    )
+    res = subprocess.run(["node", "-e", node_probe], cwd=str(REPO_ROOT), capture_output=True, text=True)
+    assert res.returncode == 0 and "HYDRATION_OK:" in res.stdout, f"Node data hydration failed: {res.stdout} {res.stderr}"
+    print(f"✅ PASS | Gate 9: All {len(pages)} App Pages Render, Zero Broken Assets, Feature DOM & Runtime Hydration ({res.stdout.strip()})")
+
+
 if __name__ == "__main__":
     test_gate1_duplicate_video_blocking()
     test_gate2_grammar_qa()
@@ -257,4 +325,5 @@ if __name__ == "__main__":
     test_gate6_al_variant_generation()
     test_gate7_custom_qa_import()
     test_gate8_approved_as_is_to_be_apply()
-    print("\n🎉 ALL 8 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")
+    test_gate9_app_pages_render_and_features_smoke()
+    print("\n🎉 ALL 9 OPIC UPGRADE EDD GATES PASSED (100% GREEN)!")
