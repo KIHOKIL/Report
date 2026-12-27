@@ -34,7 +34,7 @@
     }
     if ("serviceWorker" in navigator) {
       tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
-        return Promise.all(regs.map(function (r) { return r.update(); }));
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
       }));
     }
     Promise.all(tasks).finally(function () {
