@@ -291,6 +291,7 @@ def test_gate9_app_pages_render_and_features_smoke():
         "yt-transplant-box", "edit-diff-box", "custom-qa-box", "dict-modal", "strategy-box",
         "playCurrentQuestionContinuous", "playCurrentQuestionEcho", "restartCurrentQuestion",
         "playFromChunk", "restartFullPlaylist", "jumpPlaylistTo", "stepPlaylist", "pl-start-select",
+        "pl-seek", "pl-queue-list", "cyclePlLoop", "togglePlShuffle", "setPlSleepTimer", "togglePlBookmarkFilter",
         "openDictionary", "runHitlPreview", "approveHitlApply", "addCustomQaInstant", "dictionary_data.js", "overall_data.js",
     ]:
         assert required_tok in ms_html, f"Missing expected feature '{required_tok}' in my-story/index.html"

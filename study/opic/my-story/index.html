@@ -119,14 +119,34 @@
   .chunk-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
   .stt-box { margin-top:8px; font-size:13px; padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid var(--border); display:none; }
   .evo-list { margin:0; padding-left:18px; font-size:12.8px; color:var(--text-2); }
-  .playlist-stage { background:#0f172a; color:#f8fafc; border-radius:12px; padding:22px; margin-bottom:14px; text-align:center; }
-  .playlist-stage .p-topic { font-size:13px; color:#93c5fd; font-weight:700; margin-bottom:6px; }
-  .playlist-stage .p-q { font-size:13px; color:#fde68a; margin-bottom:10px; }
-  .playlist-stage .p-en { font-size:clamp(17px,2.7vw,23px); font-weight:700; line-height:1.5; margin-bottom:9px; }
-  .playlist-stage .p-ko { font-size:14px; color:#cbd5e1; margin-bottom:12px; }
-  .playlist-stage .p-status { display:inline-block; background:rgba(46,91,255,0.28); border:1px solid #60a5fa; color:#dbeafe; padding:4px 12px; border-radius:9999px; font-size:12.5px; font-weight:700; }
-  .check-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; margin-bottom:14px; }
-  .chk-item { display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:13px; cursor:pointer; }
+  .playlist-stage { background:linear-gradient(155deg,#0f172a 0%,#1e293b 100%); color:#f8fafc; border-radius:14px; padding:18px 18px 14px; margin-bottom:12px; text-align:center; box-shadow:0 8px 24px rgba(15,23,42,0.16); }
+  .playlist-stage .p-topic { font-size:12.5px; color:#93c5fd; font-weight:700; margin-bottom:5px; }
+  .playlist-stage .p-q { font-size:12.5px; color:#fde68a; margin-bottom:8px; }
+  .playlist-stage .p-en { font-size:clamp(16px,2.5vw,21px); font-weight:700; line-height:1.5; margin-bottom:7px; }
+  .playlist-stage .p-ko { font-size:13.3px; color:#cbd5e1; margin-bottom:10px; }
+  .playlist-stage .p-status { display:inline-block; background:rgba(46,91,255,0.28); border:1px solid #60a5fa; color:#dbeafe; padding:3px 11px; border-radius:9999px; font-size:12px; font-weight:700; }
+  .pl-seek-wrap { margin-top:12px; padding-top:10px; border-top:1px solid rgba(148,163,184,0.2); }
+  .pl-seek-meta { display:flex; justify-content:space-between; font-size:11.5px; color:#94a3b8; margin-bottom:4px; font-weight:600; }
+  #pl-seek { width:100%; accent-color:#3b82f6; cursor:pointer; height:6px; }
+  .pl-transport { display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .pl-tbtn { border:1px solid rgba(148,163,184,0.35); background:rgba(255,255,255,0.08); color:#f8fafc; border-radius:9999px; padding:7px 13px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; min-height:36px; }
+  .pl-tbtn:hover { background:rgba(255,255,255,0.16); }
+  .pl-tbtn.main { background:#2e5bff; border-color:#2e5bff; padding:8px 20px; font-size:13.5px; }
+  .pl-tbtn.on { background:#047857; border-color:#10b981; color:#fff; }
+  .pl-queue-box { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:14px; }
+  .pl-queue-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 13px; background:var(--surface); border-bottom:1px solid var(--border); }
+  .pl-queue-list { max-height:320px; overflow-y:auto; }
+  .pl-row { display:flex; align-items:center; gap:9px; padding:9px 12px; border-bottom:1px solid #f1f5f9; cursor:pointer; transition:background 0.12s; }
+  .pl-row:hover { background:#f8fafc; }
+  .pl-row.playing { background:#eff6ff; border-left:4px solid var(--accent); }
+  .pl-row-num { width:34px; text-align:center; font-size:11.5px; font-weight:700; color:#64748b; flex-shrink:0; }
+  .pl-row.playing .pl-row-num { color:var(--accent); }
+  .pl-row-body { flex:1; min-width:0; }
+  .pl-row-title { font-size:12.3px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pl-row-sub { font-size:11.8px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pl-star { border:none; background:transparent; font-size:16px; cursor:pointer; padding:4px; line-height:1; }
+  .check-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:7px; margin-top:8px; }
+  .chk-item { display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:12.5px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -292,33 +312,68 @@
     </div>
   </div>
 
-  <!-- MODE 2 -->
+  <!-- MODE 2: PRO AUDIO PLAYER & PLAYLIST -->
   <div id="view-playlist" style="display:none;">
     <div class="playlist-stage">
       <div class="p-topic" id="pl-topic">전체 연속 연습 대기 중</div>
       <div class="p-q" id="pl-q"></div>
-      <div class="p-en" id="pl-en">연습할 테마를 고르고 [▶ 전체 연속 쉐도잉 시작]을 누르세요.</div>
-      <div class="p-ko" id="pl-ko">Eva 질문 ➔ 1차 AL 답변 청크별 TTS ➔ 에코 갭 ➔ 다음 질문으로 자동 진행됩니다.</div>
+      <div class="p-en" id="pl-en">아래 재생 목록에서 시작 위치를 고르거나 [▶ 재생]을 누르세요.</div>
+      <div class="p-ko" id="pl-ko">뮤직/팟캐스트 플레이어처럼 탐색 바·반복·셔플·북마크·취침 타이머를 지원합니다.</div>
       <div class="p-status" id="pl-status">준비 완료</div>
+
+      <div class="pl-seek-wrap">
+        <div class="pl-seek-meta">
+          <span id="pl-pos-left">트랙 1 / 1</span>
+          <span id="pl-sleep-badge" style="color:#fde68a;"></span>
+          <span id="pl-pos-pct">0%</span>
+        </div>
+        <input type="range" id="pl-seek" min="0" max="0" value="0" oninput="jumpPlaylistTo(parseInt(this.value,10))">
+      </div>
+
+      <div class="pl-transport">
+        <button class="pl-tbtn" onclick="restartFullPlaylist()" title="처음부터">⏮</button>
+        <button class="pl-tbtn" onclick="stepPlaylist(-1)" title="이전 트랙">◀</button>
+        <button class="pl-tbtn main" id="btn-pl-toggle" onclick="toggleFullPlaylist()">▶ 재생</button>
+        <button class="pl-tbtn" onclick="stepPlaylist(1)" title="다음 트랙">▶</button>
+        <button class="pl-tbtn" id="btn-pl-loop" onclick="cyclePlLoop()" title="반복 모드">🔁 전체</button>
+        <button class="pl-tbtn" id="btn-pl-shuf" onclick="togglePlShuffle()" title="셔플">🔀</button>
+        <button class="pl-tbtn" id="btn-pl-star" onclick="toggleCurrentPlBookmark()" title="현재 트랙 북마크">☆</button>
+      </div>
     </div>
 
     <div class="controls">
-      <button class="btn primary" id="btn-pl-toggle" onclick="toggleFullPlaylist()">▶ 연속 재생</button>
-      <button class="btn" onclick="restartFullPlaylist()" title="선택된 목록의 처음부터 재생">⏮ 처음부터</button>
-      <button class="btn" onclick="stepPlaylist(-1)" title="이전 청크">◀</button>
-      <button class="btn" onclick="stepPlaylist(1)" title="다음 청크">▶</button>
-      <select id="pl-start-select" aria-label="시작 지점 선택" onchange="jumpPlaylistTo(parseInt(this.value,10))" style="flex:1;min-width:180px;padding:5px 9px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;"></select>
+      <select id="pl-start-select" aria-label="질문 바로 이동" onchange="jumpPlaylistTo(parseInt(this.value,10))" style="flex:1;min-width:160px;padding:5px 9px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;"></select>
+      <select id="pl-rate" aria-label="재생 속도" style="padding:5px 7px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;">
+        <option value="0.75">0.75x</option><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.1">1.1x</option><option value="1.25">1.25x</option>
+      </select>
       <select id="pl-gap" aria-label="에코 갭" style="padding:5px 7px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;">
         <option value="300">갭 없음(쭉)</option><option value="2500">에코 2.5초</option><option value="3500" selected>에코 3.5초</option><option value="5000">에코 5초</option>
       </select>
-    </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-      <button class="btn" onclick="selectPreset('all')">전체 선택</button>
-      <button class="btn" onclick="selectPreset('survey')">🎯 Survey만</button>
-      <button class="btn" onclick="selectPreset('defense')">⚡ 돌발 + RP</button>
+      <select id="pl-sleep" aria-label="취침 타이머" onchange="setPlSleepTimer(parseInt(this.value,10))" style="padding:5px 7px;border-radius:9999px;border:1px solid #cbd5e1;font-size:12px;font-weight:600;background:#fff;">
+        <option value="0">⏱️ 타이머 끔</option><option value="10">⏱️ 10분</option><option value="20">⏱️ 20분</option><option value="30">⏱️ 30분</option>
+      </select>
     </div>
 
-    <div class="check-grid" id="pl-checklist"></div>
+    <div class="pl-queue-box">
+      <div class="pl-queue-head">
+        <strong style="font-size:13px;" id="pl-queue-title">📋 현재 재생 목록 (0트랙)</strong>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <input type="search" id="pl-queue-search" placeholder="재생 목록 검색..." oninput="renderPlQueueList()" style="padding:4px 9px;border:1px solid #cbd5e1;border-radius:9999px;font-size:12px;width:140px;">
+          <button type="button" class="btn" id="btn-pl-only-star" style="padding:4px 9px;min-height:28px;font-size:11.5px;" onclick="togglePlBookmarkFilter()">⭐ 북마크만</button>
+        </div>
+      </div>
+      <div class="pl-queue-list" id="pl-queue-list"></div>
+    </div>
+
+    <details style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 13px;">
+      <summary style="font-size:13px;font-weight:700;cursor:pointer;">🎛️ 재생할 테마 선택 / 프리셋 (전체 · Survey · 돌발/RP) ▾</summary>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn" onclick="selectPreset('all')">전체 선택</button>
+        <button class="btn" onclick="selectPreset('survey')">🎯 Survey만</button>
+        <button class="btn" onclick="selectPreset('defense')">⚡ 돌발 + RP</button>
+      </div>
+      <div class="check-grid" id="pl-checklist"></div>
+    </details>
   </div>
 </div>
 
@@ -1010,7 +1065,15 @@
     playCurrentQuestionSequence(focusModeKind === "echo" ? 3000 : 250, focusModeKind, idx);
   };
 
-  // Mode 2: Full Playlist with Resume, Start-Point Selector & Restart
+  // Mode 2: Pro Audio Player with Seek Bar, Queue List, Loop, Shuffle, Bookmarks & Sleep Timer
+  var PL_BM_KEY = "opic_mystory_pl_bookmarks_v1";
+  var plBookmarks = {};
+  try { plBookmarks = JSON.parse(localStorage.getItem(PL_BM_KEY) || "{}"); } catch(e) {}
+  var plLoopMode = "all"; // all | one | off
+  var plShuffleOn = false;
+  var plOnlyBookmarks = false;
+  var plSleepEnd = 0, plSleepInt = null;
+
   var clBox = document.getElementById("pl-checklist");
   themes.forEach(function(th){
     var lbl = document.createElement("label"); lbl.className = "chk-item";
@@ -1026,33 +1089,160 @@
       if(!ids.has(th.id)) return;
       var tName = th.topic.split("(")[0].trim();
       getThemeQuestions(th).forEach(function(qObj){
-        var startPos = plQueue.length;
-        startOpts.push({ idx: startPos, label: tName + " · " + qObj.qtype });
-        (qObj.al_chunks || []).forEach(function(ch){
-          plQueue.push({ topic: tName + " · " + qObj.qtype, q: qObj.question, label: ch.label, en: ch.en, ko: ch.ko });
+        var qItems = [];
+        (qObj.al_chunks || []).forEach(function(ch, ci){
+          var tid = th.id + "::" + qObj.qid + "::" + ci;
+          if(plOnlyBookmarks && !plBookmarks[tid]) return;
+          qItems.push({ tid: tid, topic: tName + " · " + qObj.qtype, q: qObj.question, label: ch.label, en: ch.en, ko: ch.ko });
         });
+        if(qItems.length){
+          startOpts.push({ idx: plQueue.length, label: tName + " · " + qObj.qtype });
+          plQueue = plQueue.concat(qItems);
+        }
       });
     });
+    if(plShuffleOn && plQueue.length > 1){
+      for(var i = plQueue.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = plQueue[i]; plQueue[i] = plQueue[j]; plQueue[j] = tmp;
+      }
+    }
     var sel = document.getElementById("pl-start-select");
     if(sel){
-      sel.innerHTML = startOpts.map(function(o){
+      sel.innerHTML = startOpts.length ? startOpts.map(function(o){
         return '<option value="' + o.idx + '">📍 ' + esc(o.label) + '</option>';
-      }).join("");
+      }).join("") : '<option value="0">재생 목록 없음</option>';
     }
+    var seek = document.getElementById("pl-seek");
+    if(seek){ seek.max = Math.max(0, plQueue.length - 1); }
     if(plIdx >= plQueue.length) plIdx = 0;
     previewPlStage();
+    renderPlQueueList();
     updatePlButton();
   };
 
-  function previewPlStage(){
+  window.renderPlQueueList = function(){
+    var listEl = document.getElementById("pl-queue-list");
+    var titleEl = document.getElementById("pl-queue-title");
+    if(!listEl) return;
+    var kw = ((document.getElementById("pl-queue-search") || {}).value || "").trim().toLowerCase();
+    if(titleEl) titleEl.textContent = "📋 현재 재생 목록 (" + plQueue.length + "트랙" + (plShuffleOn ? " · 셔플" : "") + (plOnlyBookmarks ? " · ⭐북마크" : "") + ")";
+    if(!plQueue.length){
+      listEl.innerHTML = '<div style="padding:18px;text-align:center;color:#64748b;font-size:13px;">표시할 트랙이 없습니다. (테마를 선택하거나 ⭐ 북마크 필터를 해제해 보세요)</div>';
+      return;
+    }
+    var html = [];
+    for(var i = 0; i < plQueue.length; i++){
+      var it = plQueue[i];
+      if(kw && (it.topic + " " + it.en + " " + it.ko).toLowerCase().indexOf(kw) === -1) continue;
+      var active = (i === plIdx);
+      var starred = !!plBookmarks[it.tid];
+      html.push(
+        '<div class="pl-row' + (active ? ' playing' : '') + '" id="pl-row-' + i + '" onclick="playQueueRow(' + i + ')">' +
+          '<div class="pl-row-num">' + (active && fullPlOn ? '🔊' : (i + 1)) + '</div>' +
+          '<div class="pl-row-body">' +
+            '<div class="pl-row-title">' + esc(it.topic) + ' · ' + esc(it.label) + '</div>' +
+            '<div class="pl-row-sub">' + esc(strip(it.en)) + '</div>' +
+          '</div>' +
+          '<button type="button" class="pl-star" onclick="event.stopPropagation(); toggleTrackBookmark(\'' + esc(it.tid) + '\')" title="북마크">' + (starred ? '⭐' : '☆') + '</button>' +
+        '</div>'
+      );
+    }
+    listEl.innerHTML = html.join("") || '<div style="padding:14px;text-align:center;color:#64748b;font-size:12.5px;">검색 결과가 없습니다.</div>';
+  };
+
+  window.playQueueRow = function(idx){
+    stopAllAudio();
+    plIdx = Math.max(0, Math.min(idx, plQueue.length - 1));
+    fullPlOn = true;
+    updatePlButton();
+    runPl();
+  };
+
+  window.toggleTrackBookmark = function(tid){
+    if(plBookmarks[tid]) delete plBookmarks[tid]; else plBookmarks[tid] = true;
+    try { localStorage.setItem(PL_BM_KEY, JSON.stringify(plBookmarks)); } catch(e) {}
+    if(plOnlyBookmarks){ rebuildPlaylistQueue(); return; }
+    previewPlStage();
+    renderPlQueueList();
+  };
+
+  window.toggleCurrentPlBookmark = function(){
     if(!plQueue.length) return;
+    toggleTrackBookmark(plQueue[plIdx].tid);
+  };
+
+  window.togglePlBookmarkFilter = function(){
+    plOnlyBookmarks = !plOnlyBookmarks;
+    var btn = document.getElementById("btn-pl-only-star");
+    if(btn){ btn.classList.toggle("primary", plOnlyBookmarks); }
+    stopAllAudio();
+    plIdx = 0;
+    rebuildPlaylistQueue();
+  };
+
+  window.cyclePlLoop = function(){
+    plLoopMode = plLoopMode === "all" ? "one" : (plLoopMode === "one" ? "off" : "all");
+    var btn = document.getElementById("btn-pl-loop");
+    if(btn){
+      btn.textContent = { all:"🔁 전체", one:"🔂 1트랙", off:"➡️ 1회" }[plLoopMode];
+      btn.classList.toggle("on", plLoopMode !== "off");
+    }
+  };
+
+  window.togglePlShuffle = function(){
+    plShuffleOn = !plShuffleOn;
+    var btn = document.getElementById("btn-pl-shuf");
+    if(btn) btn.classList.toggle("on", plShuffleOn);
+    stopAllAudio();
+    plIdx = 0;
+    rebuildPlaylistQueue();
+  };
+
+  window.setPlSleepTimer = function(mins){
+    clearInterval(plSleepInt);
+    var badge = document.getElementById("pl-sleep-badge");
+    if(!mins){ plSleepEnd = 0; if(badge) badge.textContent = ""; return; }
+    plSleepEnd = Date.now() + mins * 60000;
+    function tick(){
+      var rem = Math.max(0, plSleepEnd - Date.now());
+      if(rem <= 0){
+        clearInterval(plSleepInt);
+        if(badge) badge.textContent = "";
+        var sel = document.getElementById("pl-sleep");
+        if(sel) sel.value = "0";
+        stopAllAudio();
+        document.getElementById("pl-status").textContent = "🌙 취침 타이머 종료로 자동 정지됨";
+        return;
+      }
+      var m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
+      if(badge) badge.textContent = "🌙 " + m + ":" + (s < 10 ? "0" : "") + s + " 후 정지";
+    }
+    tick();
+    plSleepInt = setInterval(tick, 1000);
+  };
+
+  function previewPlStage(){
+    var seek = document.getElementById("pl-seek");
+    var left = document.getElementById("pl-pos-left");
+    var pctEl = document.getElementById("pl-pos-pct");
+    var starBtn = document.getElementById("btn-pl-star");
+    if(!plQueue.length){
+      if(left) left.textContent = "트랙 0 / 0";
+      if(pctEl) pctEl.textContent = "0%";
+      return;
+    }
     var it = plQueue[Math.min(plIdx, plQueue.length - 1)];
     document.getElementById("pl-topic").textContent = "[" + (plIdx+1) + "/" + plQueue.length + "] " + it.topic + " — " + it.label;
     document.getElementById("pl-q").textContent = "Q: " + it.q;
     document.getElementById("pl-en").textContent = strip(it.en);
     document.getElementById("pl-ko").textContent = it.ko;
+    if(seek) seek.value = String(plIdx);
+    if(left) left.textContent = "트랙 " + (plIdx + 1) + " / " + plQueue.length;
+    if(pctEl) pctEl.textContent = Math.round(((plIdx + 1) / plQueue.length) * 100) + "%";
+    if(starBtn) starBtn.textContent = plBookmarks[it.tid] ? "⭐" : "☆";
     var sel = document.getElementById("pl-start-select");
-    if(sel){
+    if(sel && !plShuffleOn){
       var best = 0;
       Array.from(sel.options).forEach(function(opt){
         var v = parseInt(opt.value, 10);
@@ -1060,29 +1250,44 @@
       });
       sel.value = String(best);
     }
+    document.querySelectorAll(".pl-row.playing").forEach(function(r){ r.classList.remove("playing"); });
+    var activeRow = document.getElementById("pl-row-" + plIdx);
+    if(activeRow){
+      activeRow.classList.add("playing");
+      var num = activeRow.querySelector(".pl-row-num");
+      if(num) num.textContent = fullPlOn ? "🔊" : String(plIdx + 1);
+      if(fullPlOn) activeRow.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
   }
 
   function runPl(){
     if(!fullPlOn || !plQueue.length) return;
     if(plIdx >= plQueue.length){
-      plIdx = 0;
-      try { localStorage.setItem(PL_IDX_KEY, "0"); } catch(e) {}
-      stopAllAudio();
-      document.getElementById("pl-status").textContent = "🎉 전체 1회 완주 완료!";
-      return;
+      if(plLoopMode === "all"){
+        plIdx = 0;
+      } else {
+        plIdx = 0;
+        try { localStorage.setItem(PL_IDX_KEY, "0"); } catch(e) {}
+        stopAllAudio();
+        document.getElementById("pl-status").textContent = "🎉 전체 1회 완주 완료!";
+        return;
+      }
     }
     try { localStorage.setItem(PL_IDX_KEY, String(plIdx)); } catch(e) {}
     previewPlStage();
+    renderPlQueueList();
+    var activeRow = document.getElementById("pl-row-" + plIdx);
+    if(activeRow) activeRow.scrollIntoView({ behavior:"smooth", block:"nearest" });
     var it = plQueue[plIdx];
-    document.getElementById("pl-status").textContent = "🔊 원어민 음성 재생 중... (" + (plIdx+1) + "/" + plQueue.length + ")";
+    document.getElementById("pl-status").textContent = "🔊 재생 중 (" + (plIdx+1) + "/" + plQueue.length + ")";
     var gap = parseInt(document.getElementById("pl-gap").value || "3500", 10);
-    var rate = parseFloat((document.getElementById("focus-rate") || {}).value || "1.0");
+    var rate = parseFloat((document.getElementById("pl-rate") || {}).value || "1.0");
     speak(it.en, rate, function(){
       if(!fullPlOn) return;
-      document.getElementById("pl-status").textContent = gap > 500 ? ("🗣️ 따라 말해보세요 (" + (gap/1000) + "초 에코)...") : "⏭ 다음 문장으로 이동...";
+      document.getElementById("pl-status").textContent = gap > 500 ? ("🗣️ 따라 말해보세요 (" + (gap/1000) + "초 에코)...") : "⏭ 다음 트랙...";
       echoTimer = setTimeout(function(){
         if(!fullPlOn) return;
-        plIdx++;
+        if(plLoopMode !== "one") plIdx++;
         runPl();
       }, gap);
     });
