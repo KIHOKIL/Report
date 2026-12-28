@@ -1174,5 +1174,35 @@ window.OPIC_DICTIONARY = [
     "ko": "그건 정말 예상 못 했다 (즉흥 리액션)",
     "topic": "여행 · 돌발",
     "ex": "To be honest, I didn't see that coming at all!"
+  },
+  {
+    "en": "tropical getaway",
+    "ko": "열대 휴양지 여행 · 일상 탈출 휴가",
+    "topic": "국내여행",
+    "ex": "Jeju feels like a tropical getaway without language barriers."
+  },
+  {
+    "en": "road trip",
+    "ko": "자동차 장거리 여행 · 드라이브 여행",
+    "topic": "국내여행",
+    "ex": "We went on a weekend road trip to Gangwon-do."
+  },
+  {
+    "en": "without much hassle",
+    "ko": "별다른 번거로움 없이",
+    "topic": "국내여행",
+    "ex": "We packed our bags and headed east without much hassle."
+  },
+  {
+    "en": "scenic coastal drive",
+    "ko": "경치 좋은 해안 도로 드라이브",
+    "topic": "국내여행",
+    "ex": "What I really enjoyed was the scenic coastal drive along the East Sea."
+  },
+  {
+    "en": "portable charger",
+    "ko": "보조배터리",
+    "topic": "국내여행",
+    "ex": "I always pack a portable charger and snacks for the kids."
   }
 ];

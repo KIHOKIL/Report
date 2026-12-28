@@ -1,8 +1,8 @@
 window.OPIC_MY_STORIES = {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "schema_version": "2.0-theme-questions",
   "total_themes": 11,
-  "total_questions": 111,
+  "total_questions": 116,
   "survey_profile": {
     "persona_name": "Kai",
     "background": [
@@ -3982,8 +3982,8 @@ window.OPIC_MY_STORIES = {
       "id": "survey-overseas-travel",
       "bucket": "survey",
       "bucket_label": "🎯 Survey 핵심",
-      "topic": "해외·국내여행 (Overseas & Domestic Travel — 6대 AL 질문)",
-      "korean_outline": "첫 해외여행지 일본 추천 시, 대중교통의 편리함과 USJ 등의 다양한 매력뿐만 아니라 택시 이용 중 과다 청구(overcharged)를 겪었으나 우버 앱을 통해 보상을 신청해 해결했던 에피소드를 더해 현실적인 팁까지 전달함.",
+      "topic": "해외·국내여행 (Overseas 6 + Domestic 5 — 11대 AL 질문)",
+      "korean_outline": "[해외 6] 일본 가족여행(USJ 슈퍼닌텐도월드) · 베트남 비치 리조트/마사지 · 베트남 택시 언어장벽 번역앱 해결 · 해외 vs 국내 비교 | [국내 5] 최애 제주도(1시간 비행/오션뷰 카페) · 강원도 동해안 드라이브 · 가족 여행 준비/클래식 플리 · 부산 해운대 불꽃놀이★ · 차키 분실 해결★.",
       "questions": [
         {
           "qid": "travel-q1",
@@ -4256,6 +4256,224 @@ window.OPIC_MY_STORIES = {
               "note": "일본 여행 중 택시 과다 청구(overcharged) 경험과 우버 앱을 통한 환급 신청 에피소드를 Q6 답변에 자연스럽게 녹여내어 생생한 현지 팁을 보완함."
             }
           ]
+        },
+        {
+          "qid": "travel-q7",
+          "qtype": "국내·Q7 최애 국내여행지(제주도)★",
+          "question": "Tell me about your favorite domestic travel destination in Korea. Why do you like it?",
+          "ih_draft": "(국내여행 보강 AL 스크립트 — 내 기존 제주/강원/부산/카페 스토리 통합 + YouTube AL 표현)",
+          "slide_ref": "Domestic AL + YT",
+          "yt_expressions_used": [
+            "breathtaking (YT)",
+            "On top of that (YT)",
+            "tropical getaway",
+            "language barriers",
+            "spend quality time (YT)"
+          ],
+          "version": "v2.0 AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "If I had to pick my favorite domestic travel destination, I'd definitely say Jeju Island. It's only about a one-hour flight from Seoul, so it's super easy to get there with my family.",
+              "ko": "가장 좋아하는 국내여행지는 서울에서 비행기로 1시간이면 갈 수 있는 제주도예요."
+            },
+            {
+              "label": "구체적 활동 · 디테일",
+              "en": "What I love most about Jeju is its [breathtaking] natural scenery. You can see emerald beaches, dramatic volcanic coastlines, and lush green hills all in one place.",
+              "ko": "에메랄드빛 바다와 화산 해안선, 푸른 오름 같은 숨 막히는 자연 풍경(breathtaking)을 한곳에서 볼 수 있다는 점이 최고입니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "On top of that, there are so many cozy ocean-view cafés and great local restaurants. My wife and kids love trying sweet pastries and cakes at pretty cafés, while I enjoy fresh seafood and a good cup of coffee.",
+              "ko": "게다가(On top of that) 예쁜 오션뷰 카페와 맛집이 많아 아내와 아이들은 디저트를, 저는 신선한 해산물과 커피를 즐겨요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "Honestly, Jeju feels like a tropical getaway without having to worry about [language barriers] or currency exchange. It's the perfect place to slow down and [spend quality time] with my family.",
+              "ko": "언어 장벽이나 환전 걱정 없이 해외 휴양지(tropical getaway)에 온 기분으로 가족과 소중한 시간을 보낼 수 있는 완벽한 곳입니다."
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-28",
+              "version": "v2.0 AL",
+              "note": "국내여행 단독 콤보 보강: 제주도 접근성 + 자연 풍경 + 가족 카페 취향 + 무장벽 휴양지 매력"
+            }
+          ]
+        },
+        {
+          "qid": "travel-q8",
+          "qtype": "국내·Q8 최근 국내여행(강원도 드라이브)",
+          "question": "Tell me about the last domestic trip you took. Where did you go and what did you do?",
+          "ih_draft": "(국내여행 보강 AL 스크립트 — 내 기존 제주/강원/부산/카페 스토리 통합 + YouTube AL 표현)",
+          "slide_ref": "Domestic AL + YT",
+          "yt_expressions_used": [
+            "road trip",
+            "without much hassle",
+            "scenic coastal drive",
+            "take a break from sightseeing",
+            "feel fully recharged (YT)"
+          ],
+          "version": "v2.0 AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "The last domestic trip I took was a weekend [road trip] to Gangwon-do with my wife and two sons. Since we didn't have to book flights or plan anything complicated, we simply packed our bags, loaded the car, and headed east [without much hassle].",
+              "ko": "가장 최근 국내여행은 가족과 함께한 강원도 주말 자동차 여행(road trip)이었어요. 복잡한 예약 없이 번거로움 없이(without much hassle) 짐만 실어 동해안으로 떠났습니다."
+            },
+            {
+              "label": "구체적 활동 · 디테일",
+              "en": "What I really enjoyed was the [scenic coastal drive] along the East Sea. The ocean looked so clear and blue, and just breathing in the cool sea breeze made me feel instantly refreshed.",
+              "ko": "동해안을 따라 달리는 해안 드라이브(scenic coastal drive)와 시원한 바닷바람만으로도 단번에 상쾌해졌어요."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "We took a relaxing walk along the beach, tried some fresh local seafood, and stopped by a cozy bakery café to [take a break from sightseeing]. My kids loved the cakes, and I got to enjoy a freshly brewed Americano while looking out at the ocean.",
+              "ko": "해변 산책과 신선한 해산물 식사 후 아늑한 베이커리 카페에서 바다를 보며 커피와 케이크로 쉬었습니다."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "We didn't stick to a [tight schedule] at all. It was just a short two-day trip, but coming back home, I felt fully recharged and ready for the week ahead.",
+              "ko": "빡빡한 일정 없이 보낸 짧은 1박 2일이었지만 완벽히 재충전(feel fully recharged)되어 돌아왔어요."
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-28",
+              "version": "v2.0 AL",
+              "note": "국내여행 단독 콤보 보강: 강원도 주말 드라이브 + 동해안 해변 + 베이커리 카페 힐링"
+            }
+          ]
+        },
+        {
+          "qid": "travel-q9",
+          "qtype": "국내·Q9 국내여행 준비·짐 싸기",
+          "question": "What do you usually do to prepare for a domestic trip? What do you pack?",
+          "ih_draft": "(국내여행 보강 AL 스크립트 — 내 기존 제주/강원/부산/카페 스토리 통합 + YouTube AL 표현)",
+          "slide_ref": "Domestic AL + YT",
+          "yt_expressions_used": [
+            "in advance",
+            "look up (YT)",
+            "portable charger",
+            "without much planning"
+          ],
+          "version": "v2.0 AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "Well, when I was younger, I used to go on domestic trips [without much planning]. But now that I travel with my family, I tend to prepare a few things [in advance] so everyone can have a smooth and comfortable trip.",
+              "ko": "어릴 땐 무계획으로 떠났지만 이제는 가족 여행이라 모두가 편하도록 몇 가지를 미리(in advance) 준비해요."
+            },
+            {
+              "label": "구체적 활동 · 디테일",
+              "en": "First, I book a clean, family-friendly hotel or resort, and I [look up] a couple of good local restaurants and pretty dessert cafés nearby. I don't make a super [tight schedule], though—I just pick two or three main spots.",
+              "ko": "깨끗한 가족 숙소를 예약하고 근처 현지 맛집과 예쁜 디저트 카페 몇 곳을 찾아보지만(look up), 빡빡한 일정은 짜지 않습니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "As for packing, I keep it pretty simple. I pack comfortable casual clothes, toiletries, a [portable charger], and some snacks for the kids in the car.",
+              "ko": "짐은 편한 캐주얼 옷·세면도구·보조배터리(portable charger)·아이들 차 안 간식 정도로 단출하게 챙겨요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "Oh, and one thing I never forget is downloading a playlist of my favorite classical music for the drive. Good music makes even a long highway drive feel relaxing and enjoyable.",
+              "ko": "그리고 장거리 운전도 즐겁게 만들어 주는 클래식 음악 플레이리스트는 절대 빼놓지 않습니다."
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-28",
+              "version": "v2.0 AL",
+              "note": "국내여행 단독 콤보 보강: 과거 무계획 vs 현재 체계적 가족 준비 + 클래식 드라이브 플레이리스트 연결"
+            }
+          ]
+        },
+        {
+          "qid": "travel-q10",
+          "qtype": "국내·Q10 기억에 남는 국내여행(부산 불꽃놀이)★",
+          "question": "Tell me about a memorable domestic trip you had with your family or friends.",
+          "ih_draft": "(국내여행 보강 AL 스크립트 — 내 기존 제주/강원/부산/카페 스토리 통합 + YouTube AL 표현)",
+          "slide_ref": "Domestic AL + YT",
+          "yt_expressions_used": [
+            "incredibly relaxing (YT)",
+            "lit up the night sky",
+            "absolutely magical",
+            "Looking back (YT)"
+          ],
+          "version": "v2.0 AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "One domestic trip I will never forget was a summer vacation to Haeundae Beach in Busan with my family.",
+              "ko": "결코 잊지 못할 국내여행은 가족과 함께한 부산 해운대 여름휴가였어요."
+            },
+            {
+              "label": "구체적 활동 · 디테일",
+              "en": "During the day, we walked along the wide sandy beach, took tons of family photos, and enjoyed fresh seafood at a local restaurant. We didn't have to rush anywhere, which made the whole trip incredibly relaxing.",
+              "ko": "낮에는 넓은 모래사장을 걷고 사진을 잔뜩 찍으며 신선한 해산물을 여유롭게(incredibly relaxing) 즐겼습니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "What made the trip truly unforgettable happened in the evening. We were having a barbecue near the beach when a spectacular fireworks show suddenly [lit up the night sky]. The colorful [reflection on the ocean] looked absolutely magical.",
+              "ko": "저녁에 바비큐를 먹던 중 화려한 불꽃놀이가 갑자기 밤하늘을 밝히고 바다에 비친 모습이 마법처럼(absolutely magical) 아름다웠어요."
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "My two sons were running around and cheering with excitement. Looking back, I felt like we were at a famous overseas resort, and it reminded me how precious those simple family moments are.",
+              "ko": "돌이켜 보면(Looking back) 두 아들이 환호하던 그 순간이 해외 리조트 못지않은 소중한 가족 추억이 되었습니다."
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-28",
+              "version": "v2.0 AL",
+              "note": "국내여행 단독 콤보 보강: 해변 Q7 불꽃놀이 스토리를 국내여행 기억 경험으로 완벽 연결"
+            }
+          ]
+        },
+        {
+          "qid": "travel-q11",
+          "qtype": "국내·Q11 국내여행 돌발 문제(차키 분실)★",
+          "question": "Have you ever experienced an unexpected problem during a domestic trip? How did you handle it?",
+          "ih_draft": "(국내여행 보강 AL 스크립트 — 내 기존 제주/강원/부산/카페 스토리 통합 + YouTube AL 표현)",
+          "slide_ref": "Domestic AL + YT",
+          "yt_expressions_used": [
+            "retrace our steps",
+            "about to give up",
+            "It turned out (YT)",
+            "I was so relieved",
+            "stay calm"
+          ],
+          "version": "v2.0 AL",
+          "al_chunks": [
+            {
+              "label": "도입 · 핵심 답변",
+              "en": "Oh, yes! I once had a pretty stressful experience during a family trip to Busan. I actually lost my car keys somewhere around Haeundae Beach.",
+              "ko": "부산 가족 여행 중 해운대 근처에서 자동차 키를 잃어버린 아찔한 경험이 있어요."
+            },
+            {
+              "label": "구체적 활동 · 디테일",
+              "en": "At first, we tried to [retrace our steps] and searched everywhere we had visited, even asking the lifeguards and local police for help. Hours passed, and I started getting really anxious because we had to drive all the way back home.",
+              "ko": "왔던 길을 되짚어 보고(retrace our steps) 안전요원과 경찰에게도 도움을 청했지만 찾지 못해 집에 돌아갈 길이 막막했습니다."
+            },
+            {
+              "label": "감정 · 차별화 포인트",
+              "en": "I was [about to give up], but something unexpected happened. Later that evening, a seafood restaurant we had visited for lunch called my phone! It [turned out] that I had left my keys on the table, and luckily, I had my phone number written on the keychain.",
+              "ko": "막 포기하려던 찰나(about to give up) 점심에 갔던 해산물 식당에서 전화가 왔는데, 알고 보니(It turned out) 열쇠고리에 적어둔 번호를 보고 연락해 주신 거였어요!"
+            },
+            {
+              "label": "AL 마무리 · 정리",
+              "en": "[I was so relieved] when I finally got them back. That incident taught me to double-check my belongings when traveling and to [stay calm] even when things don't go as planned.",
+              "ko": "정말 안도했고(so relieved), 여행 중 소지품을 꼭 재확인하고 계획대로 안 돼도 침착함을 유지해야 한다는 교훈을 얻었습니다."
+            }
+          ],
+          "evolution_log": [
+            {
+              "date": "2026-12-28",
+              "version": "v2.0 AL",
+              "note": "국내여행 단독 콤보 보강: 해변 Q13 자동차 키 분실 사건을 국내여행 돌발 문제 해결로 완벽 연결"
+            }
+          ]
         }
       ],
       "version": "v2.1 AL",
@@ -4310,6 +4528,11 @@ window.OPIC_MY_STORIES = {
           "date": "2026-12-26",
           "version": "v2.1 AL",
           "note": "일본 여행 중 택시 과다 청구(overcharged) 경험과 우버 앱을 통한 환급 신청 에피소드를 Q6 답변에 자연스럽게 녹여내어 생생한 현지 팁을 보완함."
+        },
+        {
+          "date": "2026-12-28",
+          "version": "v2.1 AL",
+          "note": "국내여행 단독 콤보 5문항(Q7 제주도 · Q8 강원도 드라이브 · Q9 준비물 · Q10 부산 불꽃놀이 · Q11 차키 분실) 보강 완료"
         }
       ],
       "source_priority": "🥇 Priority 1 · ChatGPT + YT AL",
@@ -4334,6 +4557,16 @@ window.OPIC_MY_STORIES = {
             "title": "Story 4. 국내(제주/강원) vs 해외 비교 철학",
             "summary": "편안한 휴식 = 국내(언어/환전 걱정 무) · 새로운 문화/일상 탈출 = 해외 ➔ 기분과 필요에 따라 선택",
             "apply_to": "Q3, Q5"
+          },
+          {
+            "title": "Story 5. 최애 제주도 & 강원도 드라이브 (국내)★",
+            "summary": "언어·환전 걱정 없는 1시간 제주도(오션뷰 디저트 카페) + 주말 강원도 동해안 드라이브",
+            "apply_to": "Q7, Q8, Q9"
+          },
+          {
+            "title": "Story 6. 부산 해운대 불꽃놀이 & 차키 분실 (국내)★",
+            "summary": "해변 테마의 핵심 에피소드 2종을 국내여행 기억/돌발 질문에 100% 교차 재활용!",
+            "apply_to": "Q10, Q11"
           }
         ],
         "power_sentences": [
