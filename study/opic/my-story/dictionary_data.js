@@ -1204,5 +1204,95 @@ window.OPIC_DICTIONARY = [
     "ko": "보조배터리",
     "topic": "국내여행",
     "ex": "I always pack a portable charger and snacks for the kids."
+  },
+  {
+    "en": "freeze that moment in time",
+    "ko": "그 순간을 영원히 멈춰두다",
+    "topic": "국내여행 · 강원도",
+    "ex": "I was so happy that I wished I could freeze that moment in time."
+  },
+  {
+    "en": "the only downside",
+    "ko": "유일한 단점 · 아쉬운 점",
+    "topic": "국내여행",
+    "ex": "The only downside was the terrible traffic on our way home."
+  },
+  {
+    "en": "hold on to",
+    "ko": "소중히 간직하다 · 붙잡다",
+    "topic": "국내여행",
+    "ex": "It was a simple family moment that you really want to hold on to."
+  },
+  {
+    "en": "hands-on activities",
+    "ko": "직접 참여하는 체험 활동",
+    "topic": "국내여행",
+    "ex": "We enjoy places where we can participate in hands-on activities."
+  },
+  {
+    "en": "get out of my comfort zone",
+    "ko": "익숙한 안전지대에서 벗어나다",
+    "topic": "여행 비교",
+    "ex": "When I feel like getting out of my comfort zone, I choose overseas travel."
+  },
+  {
+    "en": "we had a blast",
+    "ko": "정말 신나게 즐겼다",
+    "topic": "해외여행 · 일본",
+    "ex": "We had a blast riding thrilling attractions at USJ."
+  },
+  {
+    "en": "great value for money",
+    "ko": "가격 대비 만족도가 높다 (가성비 최고)",
+    "topic": "해외여행 · 베트남",
+    "ex": "What makes Vietnam special is its great value for money."
+  },
+  {
+    "en": "get rid of travel fatigue",
+    "ko": "여행 피로를 말끔히 풀다",
+    "topic": "해외여행 · 베트남",
+    "ex": "Traditional massages help me get rid of all the travel fatigue."
+  },
+  {
+    "en": "the weather changed dramatically",
+    "ko": "날씨가 극적으로 바뀌었다",
+    "topic": "해외여행 · 대만",
+    "ex": "Luckily, the weather changed dramatically on the third day."
+  },
+  {
+    "en": "looked like a postcard",
+    "ko": "엽서에 나올 법하게 아름다웠다",
+    "topic": "해외여행 · 대만",
+    "ex": "Every picture we took in Jiufen looked like a postcard."
+  },
+  {
+    "en": "clean and refreshing",
+    "ko": "깔끔하고 상쾌한",
+    "topic": "해외여행 · 대만",
+    "ex": "Taiwanese oolong tea tasted clean and refreshing."
+  },
+  {
+    "en": "adjust our plans",
+    "ko": "계획을 상황에 맞게 조정하다",
+    "topic": "해외여행 · 대만",
+    "ex": "Because of the rain, we had to adjust our plans a little."
+  },
+  {
+    "en": "make the most of the situation",
+    "ko": "주어진 상황을 최대한 활용하고 즐기다",
+    "topic": "해외여행 · 돌발",
+    "ex": "You can still have a great time if you make the most of the situation."
+  },
+  {
+    "en": "focus on the present moment",
+    "ko": "지금 이 순간에 온전히 집중하다",
+    "topic": "해외여행 · 대만",
+    "ex": "I decided to focus on the present moment with my family."
+  },
+  {
+    "en": "tackle challenging projects",
+    "ko": "어렵고 도전적인 프로젝트에 맞서다",
+    "topic": "해외여행 · 직장",
+    "ex": "I want to feel refreshed and ready to tackle challenging projects."
   }
 ];
